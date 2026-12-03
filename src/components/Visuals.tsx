@@ -1,4 +1,5 @@
 import type { CardPart, Visual } from '../content/types';
+import { SceneArt } from './SceneArt';
 import { parse, format, evaluate, hasBag } from '../engine/expr';
 import { toLin, rNum } from '../engine/linear';
 import css from './Visuals.module.css';
@@ -181,9 +182,7 @@ export function Pouch({ label, marbles = 0, total }: { label?: string; marbles?:
 export function Scene({ emoji, tag }: { emoji: string; tag: string }) {
   return (
     <div className={css.scene}>
-      <span className={css.sceneEmoji} aria-hidden>
-        {emoji}
-      </span>
+      <SceneArt name={emoji} />
       {tag && <span className={css.sceneTag}>{tag}</span>}
     </div>
   );

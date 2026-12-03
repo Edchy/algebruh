@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CloseIcon } from '../components/Icons';
 import { BikePicture } from '../components/BikeRow';
 import { ExprPad } from '../components/ExprPad';
 import { NumberPad } from '../components/NumberPad';
@@ -59,7 +60,7 @@ export function Bikes({ onClose }: { onClose: () => void }) {
     <main className="floor">
       <header className="playTop">
         <button type="button" className="iconBtn" onClick={onClose} aria-label={t.ui.toMap}>
-          ×
+          <CloseIcon />
         </button>
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((i / (script.length - 1)) * 100)}>
           <span style={{ width: `${Math.max(i / (script.length - 1), 0.04) * 100}%` }} />

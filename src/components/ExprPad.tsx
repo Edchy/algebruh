@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { DeleteIcon } from './Icons';
 import { useStrings } from '../i18n';
 import css from './NumberPad.module.css';
 
@@ -71,7 +72,7 @@ export function ExprPad({ onSubmit, equation, answer }: Props) {
           </button>
         )}
         <button type="button" className={`${css.key} ${css.last}`} aria-label="delete" onClick={() => press('del')}>
-          ⌫
+          <DeleteIcon />
         </button>
         <button type="button" className={`${css.key} ${css.ok}`} onClick={() => press('ok')} disabled={value === ''}>
           {t.ui.ok}

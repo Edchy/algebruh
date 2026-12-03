@@ -1,6 +1,7 @@
 // Pieces shared by the Watch and Problem screens.
 
 import type { Floor } from '../content/types';
+import { BackIcon } from '../components/Icons';
 import type { Problem } from '../engine/generators';
 import type { Step } from '../engine/solver';
 import { type Equation, format, formatEquation } from '../engine/expr';
@@ -126,7 +127,7 @@ export function StepView({ step, box }: { step: Step; box?: boolean }) {
 export function CheckLine({ problemEquation, x }: { problemEquation: Problem['equation']; x: number }) {
   return (
     <p className="checkLine">
-      {formatEquation(problemEquation, { xValue: x })} <span aria-label="checked">✓</span>
+      {formatEquation(problemEquation, { xValue: x })}
     </p>
   );
 }
@@ -149,7 +150,7 @@ export function NavRow({
   return (
     <div className="navRow">
       <button type="button" className="iconBtn iconBtnRound" onClick={onPrev} disabled={!canGoBack} aria-label={t.ui.prev}>
-        ‹
+        <BackIcon />
       </button>
       <button type="button" className="btn btn-primary btn-wide" onClick={onNext} disabled={nextDisabled}>
         {nextLabel}

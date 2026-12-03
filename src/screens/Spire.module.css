@@ -55,7 +55,7 @@
   opacity: 0.35;
   transform-box: fill-box;
   transform-origin: center;
-  animation: breathe 2.4s ease-in-out infinite;
+  animation: breathe 2.4s ease-in-out 2;
 }
 @keyframes breathe {
   0%, 100% { transform: scale(0.92); opacity: 0.45; }
@@ -88,3 +88,4 @@
 }
 
 .extra { color: var(--ink); font-weight: 600; border: 1.5px solid var(--line); margin-right: 6px; }
+.link, .previewCleared { display: inline-flex; align-items: center; gap: 6px; }

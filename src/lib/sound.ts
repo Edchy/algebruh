@@ -52,8 +52,28 @@ export function play(name: Sound) {
   }
 }
 
-/** A soft tick whenever a button that can be pressed is pressed. */
+const KEY_LABELS: Record<string, string[]> = { '-': ['−', '(−)'], '*': ['×', '·'], '/': ['÷'], Enter: ['OK'] };
+
+/** The on-screen key a typed key stands for, if one is showing. */
+function keyFor(key: string): HTMLButtonElement | undefined {
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
+  if (key === 'Backspace') return buttons.find((b) => b.getAttribute('aria-label') === 'delete');
+  const labels = KEY_LABELS[key] ?? [key];
+  return buttons.find((b) => labels.includes(b.textContent?.trim() ?? ''));
+}
+
+/** A soft tick whenever a button that can be pressed is pressed, by pointer or keyboard. */
 export function installTapSound() {
+  document.addEventListener('keydown', (e) => {
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!/^[0-9x+\-*/=]$/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Enter') return;
+    if ((e.target as Element | null)?.closest?.('input, textarea')) return;
+    const b = keyFor(e.key);
+    if (!b) return;
+    play('tap');
+    b.setAttribute('data-pressed', '');
+    setTimeout(() => b.removeAttribute('data-pressed'), 130);
+  });
   document.addEventListener('pointerdown', (e) => {
     const b = (e.target as Element | null)?.closest?.('button');
     if (b && !(b as HTMLButtonElement).disabled) play('tap');

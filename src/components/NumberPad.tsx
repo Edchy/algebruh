@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { DeleteIcon } from './Icons';
 import { MINUS } from '../engine/expr';
 import { useStrings } from '../i18n';
 import css from './NumberPad.module.css';
@@ -63,7 +64,7 @@ export function NumberPad({ value, onChange, onSubmit, negatives, disabled, comp
             <span key={i} />
           ) : (
             <button key={i} type="button" className={css.key} onClick={() => press(k)} disabled={disabled} aria-label={k === 'del' ? 'delete' : k === '-' ? 'minus' : k}>
-              {k === 'del' ? '⌫' : k === '-' ? MINUS : k}
+              {k === 'del' ? <DeleteIcon /> : k === '-' ? MINUS : k}
             </button>
           ),
         )}

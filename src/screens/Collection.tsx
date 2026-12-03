@@ -1,4 +1,5 @@
 import { FLOORS } from '../content/floors';
+import { BackIcon } from '../components/Icons';
 import { CreatureCard } from '../components/Creature';
 import { fill, useStrings } from '../i18n';
 import css from './Pages.module.css';
@@ -10,7 +11,7 @@ export function Collection({ earned, onClose }: { earned: number; onClose: () =>
     <main className={css.page}>
       <header className={css.head}>
         <button type="button" className={css.back} onClick={onClose}>
-          ‹ {t.ui.back}
+          <BackIcon size={18} /> {t.ui.back}
         </button>
         <h1 className={css.title}>{t.cards.title}</h1>
         <p className={css.sub}>{fill(t.cards.count, { n: earned, total: FLOORS.length })}</p>

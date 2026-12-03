@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { CloseIcon } from '../components/Icons';
 import { FLOORS, getFloor } from '../content/floors';
 import { generate, type Problem } from '../engine/generators';
 import { type Equation, formatEquation } from '../engine/expr';
@@ -174,7 +175,7 @@ export function FloorScreen({ session, lastKey, lastAttempt, history, dispatch }
     <main className="floor">
       <header className="playTop">
         <button type="button" className="iconBtn" onClick={() => dispatch({ type: 'leave' })} aria-label={t.ui.toMap}>
-          ×
+          <CloseIcon />
         </button>
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
           <span style={{ width: `${Math.max(progress, 0.04) * 100}%` }} />

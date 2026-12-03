@@ -58,6 +58,8 @@ body {
 }
 ::selection { background: var(--accent-soft); color: var(--ink); }
 button { font: inherit; color: inherit; cursor: pointer; }
+/* A key pressed on the physical keyboard dips like a clicked one. */
+button[data-pressed] { transform: translateY(2px); box-shadow: 0 0 0 var(--line-deep) !important; background: var(--surface); }
 button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* ---------- Buttons ---------- */
@@ -254,10 +256,10 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
 
 /* ---------- wide screens: picture on the left, keypad on the right ---------- */
 @media (min-width: 1000px) {
-  .floor { max-width: 1080px; padding: 20px 40px 36px 72px; }
+  .floor { position: relative; max-width: 1080px; padding: 20px 40px 36px 72px; }
 
   .rail {
-    position: fixed; left: 28px; top: 50%; transform: translateY(-50%);
+    position: absolute; left: 22px; top: 50dvh; transform: translateY(-50%);
     display: flex; flex-direction: column-reverse; align-items: center; gap: 10px;
     margin: 0; padding: 0; list-style: none;
   }
@@ -273,23 +275,22 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
   .stage:has(> :is(.answerArea, .quiz, .openBags, .feedback)) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 360px;
-    /* a spacer row, up to eight rows of content, a spacer row, then the back/next row */
-    grid-template-rows: 1fr repeat(8, auto) 1fr auto;
+    /* up to eight rows of content from a fixed top, a spacer row, then the back/next row.
+       Nothing on the left moves when the panel on the right changes height. */
+    grid-template-rows: repeat(8, auto) 1fr auto;
+    padding-top: clamp(32px, 13vh, 132px);
     column-gap: 80px;
     row-gap: 0;
     justify-items: start;
-    padding-top: 0;
   }
-  .stage.solve::before,
-  .stage:has(> :is(.answerArea, .quiz, .openBags, .feedback))::before { content: ''; grid-column: 1; grid-row: 1; }
   .stage.solve > *,
   .stage:has(> :is(.answerArea, .quiz, .openBags, .feedback)) > * { grid-column: 1; margin-bottom: 24px; }
   .stage > :is(.answerArea, .quiz, .openBags, .feedback, [class*='picker']) {
-    grid-column: 2; grid-row: 2 / span 8;
-    align-self: center; justify-self: stretch; margin-bottom: 0;
+    grid-column: 2; grid-row: 1 / span 8;
+    align-self: start; justify-self: stretch; margin-bottom: 0;
   }
   .stage.solve > .navRow,
-  .stage:has(> :is(.answerArea, .quiz, .openBags, .feedback)) > .navRow { grid-column: 1 / -1; grid-row: 11; margin: 0; }
+  .stage:has(> :is(.answerArea, .quiz, .openBags, .feedback)) > .navRow { grid-column: 1 / -1; grid-row: 10; margin: 0; }
 
   /* The left column reads from the left edge. */
   .stage.solve > :is(.solveEq, .scaleWrap),

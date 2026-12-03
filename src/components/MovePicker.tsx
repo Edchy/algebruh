@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { type Equation, MINUS, formatEquation, numbersOf } from '../engine/expr';
+import { DeleteIcon } from './Icons';
+import { type Equation, MINUS, format, numbersOf } from '../engine/expr';
 import { toLin, rIsZero, rNum } from '../engine/linear';
 import { type Move, type Op, OP_SYMBOL, wrapSide } from '../engine/moves';
 import { useStrings } from '../i18n';
@@ -88,16 +89,33 @@ export function MovePicker({ equation, onMove }: Props) {
           </button>
         )}
         <button type="button" className={`${css.key} ${css.del}`} aria-label="delete" onClick={() => press('del')}>
-          ⌫
+          <DeleteIcon />
         </button>
       </div>
       <p className={css.preview} aria-live="polite">
-        {preview ? formatEquation(preview) : ' '}
+        {preview ? (
+          <>
+            <Side before={format(equation.left)} after={format(preview.left)} /> = <Side before={format(equation.right)} after={format(preview.right)} />
+          </>
+        ) : (
+          ' '
+        )}
       </p>
       <button type="button" className="btn btn-primary btn-wide" disabled={!move} onClick={() => move && onMove(move)}>
         {t.ui.doMove}
       </button>
     </div>
+  );
+}
+
+/** One side of the preview, with the part the move adds shown in the accent colour. */
+function Side({ before, after }: { before: string; after: string }) {
+  if (!after.startsWith(before)) return <>{after}</>;
+  return (
+    <>
+      {before}
+      <em className={css.added}>{after.slice(before.length)}</em>
+    </>
   );
 }
 

@@ -24,7 +24,7 @@ A tower map with 20 floors. Each floor runs lesson cards, a worked example, prac
 - Answers are typed on on-screen keypads (numbers, expressions, equations); a physical keyboard also works.
 - Terms the app uses: "ta bort" (never "ångra"), "få x ensamt", "låda" for x, "påse" for brackets, "gångra" for multiply.
 - No read-aloud voice (removed on request; do not add back).
-- Small quiet sound effects are wanted (soft taps, a gentle tone on a right answer) with an off switch. Not built yet.
+- Small quiet sound effects are wanted (soft taps, a gentle tone on a right answer) with an off switch (built: `src/lib/sound.ts`, switch on the map).
 - Creatures on the cards are original drawings, not existing characters.
 
 ## Brand Commitments

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { CheckIcon, SoundIcon } from '../components/Icons';
 import { setSound, soundOn } from '../lib/sound';
 import { FLOORS } from '../content/floors';
 import type { Progress } from '../state/floorLoop';
@@ -86,7 +87,7 @@ export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onC
               setSoundState(!sound);
             }}
           >
-            {sound ? t.ui.soundOn : t.ui.soundOff}
+            <SoundIcon on={sound} size={18} /> {sound ? t.ui.soundOn : t.ui.soundOff}
           </button>
           <button type="button" className={css.link} onClick={onToggleLang}>
             {t.ui.language}
@@ -192,7 +193,11 @@ export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onC
                   {canResume ? t.ui.resume : t.ui.start}
                 </button>
               ) : (
-                <p className={css.previewCleared}>{state(pf.id) === 'cleared' ? `${t.ui.cleared} ✓` : ''}</p>
+                <p className={css.previewCleared}>{state(pf.id) === 'cleared' && (
+                    <>
+                      <CheckIcon size={18} /> {t.ui.cleared}
+                    </>
+                  )}</p>
               )}
               <button type="button" className="btn btn-quiet" onClick={() => setPreview(null)}>
                 {t.ui.close}

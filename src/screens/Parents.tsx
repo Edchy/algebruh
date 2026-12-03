@@ -1,4 +1,5 @@
 import type { MistakeType } from '../engine/mistakes';
+import { BackIcon } from '../components/Icons';
 import { HISTORY_MAX, type Progress } from '../state/floorLoop';
 import { fill, useStrings } from '../i18n';
 import css from './Pages.module.css';
@@ -20,7 +21,7 @@ export function Parents({ progress, onClose }: { progress: Progress; onClose: ()
     <main className={css.page}>
       <header className={css.head}>
         <button type="button" className={css.back} onClick={onClose}>
-          ‹ {t.ui.back}
+          <BackIcon size={18} /> {t.ui.back}
         </button>
         <h1 className={css.title}>{t.parent.title}</h1>
         <p className={css.sub}>{fill(t.parent.note, { n: HISTORY_MAX })}</p>

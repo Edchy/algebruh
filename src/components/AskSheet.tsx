@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { CloseIcon } from './Icons';
 import { askAI, type ChatMessage, type ExplainContext } from '../ai/client';
 import { useStrings } from '../i18n';
 import css from './AskSheet.module.css';
@@ -57,7 +58,7 @@ export function AskSheet({ context, messages, setMessages, chips, fallbacks, act
         <header className={css.head}>
           <h2 className={css.title}>{t.ui.askTitle}</h2>
           <button type="button" className="iconBtn" onClick={onClose} aria-label={t.ui.close}>
-            ×
+            <CloseIcon />
           </button>
         </header>
 
