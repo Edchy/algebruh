@@ -4,6 +4,8 @@ import type { Problem } from '../engine/generators';
 import { classifyAnswer, type MistakeType } from '../engine/mistakes';
 import { type Equation, formatEquation } from '../engine/expr';
 import type { Attempt } from '../state/floorLoop';
+import { ExprPad } from '../components/ExprPad';
+import { whichChoice } from '../engine/typed';
 import { NumberPad } from '../components/NumberPad';
 import { EquationText } from '../components/Visuals';
 import { useStrings } from '../i18n';
@@ -77,7 +79,17 @@ function AnswerProblem({ floor, stage, problem, onAttempt, onNext, onAskWhy, pra
               </button>
             </div>
           )}
-          {floor.mode === 'pick' && problem.choices && (
+          {floor.mode === 'pick' && problem.choices && problem.expr && (
+            // Type the shorter way to write it. Anything that is none of the known slips counts as a slip in the counting.
+            <ExprPad
+              answer={problem.choices[problem.answer]}
+              onSubmit={(v) => {
+                const i = whichChoice(v, problem.choices!);
+                submit(i >= 0 ? i : problem.choices!.length + 7);
+              }}
+            />
+          )}
+          {floor.mode === 'pick' && problem.choices && !problem.expr && (
             <div className="choiceList">
               {problem.choices.map((c, i) => (
                 <button key={c} type="button" className="btn btn-equation" onClick={() => submit(i)}>

@@ -23,10 +23,19 @@ const textOf = (el: Element) => [...el.children].map((s, i, all) => s.textConten
 const eqText = () => textOf(document.querySelector('[class*=equation]')!);
 const same = (a, b) => [1, 2, 3, 5].every((v) => Math.abs(E.evaluate(a, v) - E.evaluate(b, v)) < 1e-9);
 
+/** Tap out an expression such as "2x + 8" on the expression pad. */
+async function typeExpr(pad: Element) {
+  for (const ch of pad.getAttribute('data-expr')!.replace(/\s/g, '').replace(/[×*]/g, '·')) { click(btn(ch, pad)); await w(20); }
+  await w(40);
+  click(btn('OK', pad));
+}
+
 async function answer() {
   const story = document.querySelector('.story')?.textContent;
   const bubble = document.querySelector('[class*=bubble]')?.textContent;
   const picker = document.querySelector('[class*=picker]');
+  const ex = document.querySelector('[data-expr]');
+  if (ex) return typeExpr(ex);
   if (document.querySelector('.openBags')) {
     const q = E.parseEquation(eqText());
     const opts = [...document.querySelectorAll('.openBags .btn-equation')];
@@ -87,6 +96,8 @@ async function answer() {
 async function step(): Promise<string> {
   const next = document.querySelector('.navRow .btn-primary') as HTMLButtonElement | null;
   if (document.querySelector('.quiz') && next?.disabled) {
+    const ex = document.querySelector('.quiz [data-expr]');
+    if (ex) return await typeExpr(ex), 'quiz';
     const typed = document.querySelector('.quiz [data-answer]');
     if (!typed) return click(document.querySelector('.quizChoice:not(:disabled)')), 'quiz';
     const ans = Number(typed.getAttribute('data-answer'));
@@ -96,7 +107,7 @@ async function step(): Promise<string> {
   }
   const fb = document.querySelector('.feedback');
   if (fb) return click(fb.querySelector('.btn-primary')), 'feedback';
-  if (document.querySelector('[class*=picker],.choiceGrid,.choiceList,.choiceRow,.openBags,.answerArea')) return await answer(), 'answer';
+  if (document.querySelector('[class*=picker],[data-expr],.choiceGrid,.choiceList,.choiceRow,.openBags,.answerArea')) return await answer(), 'answer';
   if (next) return click(next), 'next';
   const main = document.querySelector('main .btn-primary');
   if (main) return click(main), 'continue';

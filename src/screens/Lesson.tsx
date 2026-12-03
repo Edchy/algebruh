@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import type { LessonCard } from '../content/types';
+import { ExprPad } from '../components/ExprPad';
+import { sameExpr, isExprChoice } from '../engine/typed';
 import { NumberPad } from '../components/NumberPad';
 import { VisualView } from '../components/Visuals';
 import { useStrings } from '../i18n';
@@ -32,8 +34,10 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
   const numbers = quiz && choices ? choices.map(numberOf) : null;
   const typing = numbers !== null && numbers.every((n) => n !== null);
   const want = typing && quiz ? numbers![quiz.answer]! : 0;
-  const solved = !quiz || (typing ? typedRight !== null : tried.includes(quiz.answer));
-  const missed = quiz && !solved && (typing ? typedMisses > 0 : tried.length > 0);
+  // Expressions and moves ("4x + 2", "− 4") are typed too, on a pad with x and math signs.
+  const exprTyping = !typing && !!quiz && !!choices && choices.every(isExprChoice);
+  const solved = !quiz || (typing || exprTyping ? typedRight !== null : tried.includes(quiz.answer));
+  const missed = quiz && !solved && (typing || exprTyping ? typedMisses > 0 : tried.length > 0);
   const submitTyped = (v: string) => {
     if (Number(v) === want) setTypedRight(v);
     else {
@@ -50,12 +54,17 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
       {quiz && choices && (
         <div className="quiz">
           {typing && !solved && (
-            <div className="quizPad" data-answer={want}>
+            <div className="quizPad" data-answer={import.meta.env.DEV ? want : undefined}>
               <NumberPad compact value={input} onChange={setInput} onSubmit={submitTyped} negatives={numbers!.some((n) => n! < 0)} />
             </div>
           )}
-          {typing && solved && <p className="quizTyped">{choices[quiz.answer]}</p>}
-          {!typing && <div className={`quizChoices ${choices.some((c) => c.length > 12) ? 'quizChoicesLong' : ''}`}>
+          {exprTyping && !solved && (
+            <div className="quizPad">
+              <ExprPad answer={choices[quiz.answer]} onSubmit={(v) => (sameExpr(v, choices[quiz.answer]) ? setTypedRight(v) : setTypedMisses(typedMisses + 1))} />
+            </div>
+          )}
+          {(typing || exprTyping) && solved && <p className="quizTyped">{choices[quiz.answer]}</p>}
+          {!typing && !exprTyping && <div className={`quizChoices ${choices.some((c) => c.length > 12) ? 'quizChoicesLong' : ''}`}>
             {order(choices.length, text).map((i) => {
               const c = choices[i];
               const state = tried.includes(i) ? (i === quiz.answer ? 'quizRight' : 'quizMiss') : '';

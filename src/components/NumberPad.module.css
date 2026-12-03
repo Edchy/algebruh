@@ -44,3 +44,8 @@
 .compact .display { min-width: 120px; min-height: 56px; font-size: 38px; }
 .compact .grid { gap: 8px; width: min(280px, 100%); }
 .compact .key { min-height: 48px; font-size: 24px; }
+
+.expr .display { min-width: 200px; font-size: 34px; white-space: nowrap; }
+.expr .grid { grid-template-columns: repeat(5, 1fr); width: min(340px, 100%); }
+.sign { background: var(--warm, var(--paper)); font-size: 30px !important; font-weight: 800; }
+.last { grid-column: 5; }

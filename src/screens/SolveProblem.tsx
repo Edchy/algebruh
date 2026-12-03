@@ -12,6 +12,8 @@ import { fromLin, toLin } from '../engine/linear';
 import type { MistakeType } from '../engine/mistakes';
 import type { Attempt } from '../state/floorLoop';
 import { EquationText, Scale, canDraw } from '../components/Visuals';
+import { ExprPad } from '../components/ExprPad';
+import { sameEquation } from '../engine/typed';
 import { MovePicker } from '../components/MovePicker';
 import { useStrings } from '../i18n';
 import { CheckLine } from './parts';
@@ -128,27 +130,20 @@ export function SolveProblem({ floor, stage, problem, onAttempt, onNext, onAskWh
       {phase.kind === 'open' && (
         <div className="openBags">
           <p className="question">{t.ui.openBagsQ}</p>
-          <div className="choiceList">
-            {bagChoices.list.map((c) => (
-              <button
-                key={formatEquation(c)}
-                type="button"
-                className="btn btn-equation"
-                onClick={() => {
-                  if (c === bagChoices.right) {
-                    setEq(c);
-                    setPhase({ kind: 'pick' });
-                  } else {
-                    setMissed(true);
-                    attempt(false, moves, 'forgotBag');
-                    setPhase({ kind: 'notYet', mistake: 'forgotBag' });
-                  }
-                }}
-              >
-                <EquationText text={formatEquation(c)} size="mid" />
-              </button>
-            ))}
-          </div>
+          <ExprPad
+            equation
+            answer={formatEquation(bagChoices.right)}
+            onSubmit={(v) => {
+              if (sameEquation(v, bagChoices.right, format)) {
+                setEq(bagChoices.right);
+                setPhase({ kind: 'pick' });
+              } else {
+                setMissed(true);
+                attempt(false, moves, 'forgotBag');
+                setPhase({ kind: 'notYet', mistake: 'forgotBag' });
+              }
+            }}
+          />
         </div>
       )}
 
