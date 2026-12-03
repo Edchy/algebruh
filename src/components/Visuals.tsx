@@ -110,9 +110,9 @@ export function Scale({
       t = 0;
     }
   }
-  const angle = t * 7; // degrees; negative = left side down
+  const angle = t * 7; // degrees, clockwise: positive = right side down
   const rad = (angle * Math.PI) / 180;
-  const dy = Math.sin(rad) * 140;
+  const dy = Math.sin(rad) * 124; // the pans hang 124 from the pivot
   const show = (s: string) => {
     try {
       return format(parse(s), { box });
@@ -124,7 +124,7 @@ export function Scale({
     <svg viewBox="0 0 400 250" className={`${css.svg} ${css.scale}`} role="img" aria-label={`${show(left)} | ${show(right)}`}>
       <path d="M170 236 L230 236 L206 92 L194 92 Z" className={css.post} />
       <g className={mood === 'wobble' ? css.wobble : mood === 'settle' ? css.settle : undefined}>
-      <g className={css.beam} style={{ transform: `rotate(${-angle}deg)`, transformOrigin: '200px 80px' }}>
+      <g className={css.beam} style={{ transform: `rotate(${angle}deg)`, transformOrigin: '200px 80px' }}>
         <rect x="72" y="76" width="256" height="8" rx="4" className={css.ink} />
       </g>
       <circle cx="200" cy="80" r="9" className={css.ink} />
