@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { type Equation, formatEquation, numbersOf } from '../engine/expr';
+import { useEffect, useState } from 'react';
+import { type Equation, MINUS, formatEquation, numbersOf } from '../engine/expr';
 import { toLin, rIsZero, rNum } from '../engine/linear';
 import { type Move, type Op, OP_SYMBOL, wrapSide } from '../engine/moves';
 import { useStrings } from '../i18n';
@@ -12,15 +12,50 @@ type Props = {
 
 const OPS: Op[] = ['+', '-', '*', '/'];
 
-/** Pick what to do to both sides: an operation and a number from the equation. */
+/** Pick what to do to both sides: an operation, then type the number yourself. */
 export function MovePicker({ equation, onMove }: Props) {
   const t = useStrings();
   const [op, setOp] = useState<Op | null>(null);
-  const [pick, setPick] = useState<number | null>(null);
+  const [digits, setDigits] = useState('');
+  const [neg, setNeg] = useState(false);
+  const [withX, setWithX] = useState(false);
   const operands = operandsOf(equation);
-  const chosen = pick !== null ? operands[pick] : null;
-  const move: Move | null = op && chosen ? { op, ...chosen } : null;
+  // The extra keys only show when the equation can need them.
+  const canNeg = operands.some((o) => o.n < 0);
+  const canX = operands.some((o) => o.x);
+
+  const size = digits === '' ? (withX ? 1 : 0) : Number(digits);
+  const move: Move | null = op && size > 0 ? { op, n: neg ? -size : size, ...(withX ? { x: true } : {}) } : null;
   const preview = move ? { left: wrapSide(equation.left, move), right: wrapSide(equation.right, move) } : null;
+  const typed = `${neg ? MINUS : ''}${digits}${withX ? 'x' : ''}`;
+
+  const press = (k: string) => {
+    if (k === 'del') {
+      if (withX) setWithX(false);
+      else if (digits) setDigits(digits.slice(0, -1));
+      else setNeg(false);
+    } else if (k === 'x') {
+      if (canX) setWithX(!withX);
+    } else if (k === 'neg') {
+      if (canNeg) setNeg(!neg);
+    } else if (!withX && digits.length < 3) setDigits(digits === '0' ? k : digits + k);
+  };
+
+  // A physical keyboard works too.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (/^[0-9]$/.test(e.key)) press(e.key);
+      else if (e.key === 'Backspace') press('del');
+      else if (e.key === 'x') press('x');
+      else if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') setOp(e.key);
+      else if (e.key === 'Enter') {
+        if (move) onMove(move);
+      } else return;
+      e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   return (
     <div className={css.picker}>
@@ -32,15 +67,32 @@ export function MovePicker({ equation, onMove }: Props) {
           </button>
         ))}
       </div>
-      <div className={css.nums} role="radiogroup">
-        {operands.map((o, i) => (
-          <button key={i} type="button" role="radio" aria-checked={pick === i} className={`${css.num} ${pick === i ? css.on : ''}`} onClick={() => setPick(i)}>
-            {label(o)}
+      <output className={css.typed} aria-live="polite">
+        <span className={op ? '' : css.blank}>{op ? OP_SYMBOL[op] : '?'}</span>{' '}
+        <span className={typed ? '' : css.blank}>{typed || '?'}</span>
+      </output>
+      <div className={css.keys} data-keys>
+        {['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map((k) => (
+          <button key={k} type="button" className={css.key} onClick={() => press(k)}>
+            {k}
           </button>
         ))}
+        {canNeg && (
+          <button type="button" className={`${css.key} ${neg ? css.on : ''}`} aria-pressed={neg} aria-label="minus" onClick={() => press('neg')}>
+            ({MINUS})
+          </button>
+        )}
+        {canX && (
+          <button type="button" className={`${css.key} ${withX ? css.on : ''}`} aria-pressed={withX} onClick={() => press('x')}>
+            x
+          </button>
+        )}
+        <button type="button" className={`${css.key} ${css.del}`} aria-label="delete" onClick={() => press('del')}>
+          ⌫
+        </button>
       </div>
       <p className={css.preview} aria-live="polite">
-        {preview ? formatEquation(preview) : ' '}
+        {preview ? formatEquation(preview) : ' '}
       </p>
       <button type="button" className="btn btn-primary btn-wide" disabled={!move} onClick={() => move && onMove(move)}>
         {t.ui.doMove}
@@ -50,11 +102,6 @@ export function MovePicker({ equation, onMove }: Props) {
 }
 
 type Operand = { n: number; x?: boolean };
-
-const label = (o: Operand) => {
-  const v = o.n < 0 ? `−${-o.n}` : `${o.n}`;
-  return o.x ? (o.n === 1 ? 'x' : `${v}x`) : v;
-};
 
 /** The numbers in the equation, plus its piles of boxes when boxes sit on both sides. */
 function operandsOf(q: Equation): Operand[] {

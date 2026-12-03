@@ -38,10 +38,12 @@ async function answer() {
   }
   if (picker) {
     const m = S.nextMove(E.parseEquation(eqText()));
-    const v = m.n < 0 ? '−' + -m.n : String(m.n);
     click(btn(M.OP_SYMBOL[m.op], picker));
     await w(30);
-    click(btn(m.x ? (m.n === 1 ? 'x' : v + 'x') : v, picker));
+    const keys = picker.querySelector('[data-keys]');
+    if (m.n < 0) { click(btn('(−)', keys)); await w(20); }
+    if (!(m.x && Math.abs(m.n) === 1)) for (const d of String(Math.abs(m.n))) { click(btn(d, keys)); await w(20); }
+    if (m.x) { click(btn('x', keys)); await w(20); }
     await w(30);
     click(picker.querySelector('.btn-primary'));
     return w(1500);
@@ -75,8 +77,6 @@ async function answer() {
     const q = E.parseEquation(eqText());
     for (let v = -200; v <= 400; v++) if (Math.abs(E.evaluate(q.left, v) - E.evaluate(q.right, v)) < 1e-9) { ans = v; break; }
   }
-  const grid = [...document.querySelectorAll('.choiceGrid button')];
-  if (grid.length) return click(grid.find((b) => b.textContent == String(ans)));
   const pad = document.querySelector('[class*=pad]') ?? document;
   if (ans < 0) { click([...pad.querySelectorAll('button')].find((b) => ['−', '-', '–'].includes(b.textContent.trim()))); await w(20); }
   for (const d of String(Math.abs(ans))) { click(btn(d, pad)); await w(20); }
@@ -86,7 +86,14 @@ async function answer() {
 
 async function step(): Promise<string> {
   const next = document.querySelector('.navRow .btn-primary') as HTMLButtonElement | null;
-  if (document.querySelector('.quiz') && next?.disabled) return click(document.querySelector('.quizChoice:not(:disabled)')), 'quiz';
+  if (document.querySelector('.quiz') && next?.disabled) {
+    const typed = document.querySelector('.quiz [data-answer]');
+    if (!typed) return click(document.querySelector('.quizChoice:not(:disabled)')), 'quiz';
+    const ans = Number(typed.getAttribute('data-answer'));
+    if (ans < 0) { click(btn('−', typed)); await w(20); }
+    for (const d of String(Math.abs(ans))) { click(btn(d, typed)); await w(20); }
+    return click(btn('OK', typed)), 'quiz';
+  }
   const fb = document.querySelector('.feedback');
   if (fb) return click(fb.querySelector('.btn-primary')), 'feedback';
   if (document.querySelector('[class*=picker],.choiceGrid,.choiceList,.choiceRow,.openBags,.answerArea')) return await answer(), 'answer';

@@ -86,16 +86,7 @@ function AnswerProblem({ floor, stage, problem, onAttempt, onNext, onAskWhy, pra
               ))}
             </div>
           )}
-          {floor.mode === 'pick' && !problem.choices && (
-            <div className="choiceGrid">
-              {problem.options!.map((o) => (
-                <button key={o} type="button" className="btn btn-choice" onClick={() => submit(o)}>
-                  {o}
-                </button>
-              ))}
-            </div>
-          )}
-          {floor.mode === 'answer' && (
+          {(floor.mode === 'answer' || (floor.mode === 'pick' && !problem.choices)) && (
             <NumberPad value={input} onChange={setInput} onSubmit={(v) => submit(Number(v))} negatives={floor.negatives} />
           )}
         </div>

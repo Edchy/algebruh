@@ -9,9 +9,11 @@ type Props = {
   onSubmit: (value: string) => void;
   negatives?: boolean;
   disabled?: boolean;
+  /** Smaller keys, for screens that also show a picture. */
+  compact?: boolean;
 };
 
-export function NumberPad({ value, onChange, onSubmit, negatives, disabled }: Props) {
+export function NumberPad({ value, onChange, onSubmit, negatives, disabled, compact }: Props) {
   const t = useStrings();
 
   // A ref so two quick taps before a re-render both count.
@@ -51,7 +53,7 @@ export function NumberPad({ value, onChange, onSubmit, negatives, disabled }: Pr
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', negatives ? '-' : '', '0', 'del'];
 
   return (
-    <div className={css.wrap}>
+    <div className={`${css.wrap} ${compact ? css.compact : ''}`}>
       <output className={css.display} aria-live="polite" aria-label={t.ui.typeAnswer}>
         {value === '' ? <span className={css.placeholder}>?</span> : value.replace('-', MINUS)}
       </output>

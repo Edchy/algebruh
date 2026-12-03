@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { LessonCard } from '../content/types';
+import { NumberPad } from '../components/NumberPad';
 import { VisualView } from '../components/Visuals';
 import { useStrings } from '../i18n';
 import { NavRow } from './parts';
@@ -23,9 +24,23 @@ type Props = {
 export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, nextLabel, onNext, onPrev }: Props) {
   const t = useStrings();
   const [tried, setTried] = useState<number[]>([]);
+  const [input, setInput] = useState('');
+  const [typedRight, setTypedRight] = useState<string | null>(null);
+  const [typedMisses, setTypedMisses] = useState(0);
   const quiz = card.quiz && choices ? card.quiz : null;
-  const solved = !quiz || tried.includes(quiz.answer);
-  const missed = quiz && !solved && tried.length > 0;
+  // When every answer is a number, the kid types it instead of picking from a list.
+  const numbers = quiz && choices ? choices.map(numberOf) : null;
+  const typing = numbers !== null && numbers.every((n) => n !== null);
+  const want = typing && quiz ? numbers![quiz.answer]! : 0;
+  const solved = !quiz || (typing ? typedRight !== null : tried.includes(quiz.answer));
+  const missed = quiz && !solved && (typing ? typedMisses > 0 : tried.length > 0);
+  const submitTyped = (v: string) => {
+    if (Number(v) === want) setTypedRight(v);
+    else {
+      setTypedMisses(typedMisses + 1);
+      setInput('');
+    }
+  };
   return (
     <section className={`stage lesson ${quiz ? 'lessonQuiz' : ''}`}>
       <div className="visual">
@@ -34,7 +49,13 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
       <p className="body">{text}</p>
       {quiz && choices && (
         <div className="quiz">
-          <div className={`quizChoices ${choices.some((c) => c.length > 12) ? 'quizChoicesLong' : ''}`}>
+          {typing && !solved && (
+            <div className="quizPad" data-answer={want}>
+              <NumberPad compact value={input} onChange={setInput} onSubmit={submitTyped} negatives={numbers!.some((n) => n! < 0)} />
+            </div>
+          )}
+          {typing && solved && <p className="quizTyped">{choices[quiz.answer]}</p>}
+          {!typing && <div className={`quizChoices ${choices.some((c) => c.length > 12) ? 'quizChoicesLong' : ''}`}>
             {order(choices.length, text).map((i) => {
               const c = choices[i];
               const state = tried.includes(i) ? (i === quiz.answer ? 'quizRight' : 'quizMiss') : '';
@@ -50,8 +71,8 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
                 </button>
               );
             })}
-          </div>
-          <p className={`quizNote ${solved ? 'quizNoteGood' : missed ? 'quizNoteMiss' : ''}`} role="status" key={tried.length}>
+          </div>}
+          <p className={`quizNote ${solved ? 'quizNoteGood' : missed ? 'quizNoteMiss' : ''}`} role="status" key={tried.length + typedMisses}>
             {solved ? (praise ?? t.ui.praise[0]) : missed ? (miss ?? t.ui.notQuite) : '\u00a0'}
           </p>
         </div>
@@ -59,6 +80,12 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
       <NavRow canGoBack={canGoBack} onPrev={onPrev} onNext={onNext} nextLabel={nextLabel ?? t.ui.next} nextDisabled={!solved} />
     </section>
   );
+}
+
+/** "4", "5 kulor", "−1 kr": a whole number, maybe with a unit word. Anything else is not typed. */
+function numberOf(choice: string): number | null {
+  const m = /^([−-]?)(\d+)( [^\d\s]+)?$/.exec(choice.trim());
+  return m ? (m[1] ? -1 : 1) * Number(m[2]) : null;
 }
 
 /** The choices in a fixed but mixed order, so the right one is not always first. */

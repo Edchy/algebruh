@@ -39,3 +39,8 @@
   color: var(--on-accent);
 }
 .ok:disabled { opacity: 0.4; }
+
+.compact { gap: 10px; }
+.compact .display { min-width: 120px; min-height: 56px; font-size: 38px; }
+.compact .grid { gap: 8px; width: min(280px, 100%); }
+.compact .key { min-height: 48px; font-size: 24px; }
