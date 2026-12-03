@@ -5,6 +5,7 @@ import { NumberPad } from '../components/NumberPad';
 import { type BikeStep, bikeScript, moreRiddles } from '../content/bikes';
 import { sameExpr } from '../engine/typed';
 import { fill, useStrings } from '../i18n';
+import { play } from '../lib/sound';
 import { NavRow } from './parts';
 
 export const BIKES_KEY = 'algebra-spire/bikes';
@@ -36,8 +37,12 @@ export function Bikes({ onClose }: { onClose: () => void }) {
     setInput('');
     setMisses(0);
   };
-  const right = () => setReached(Math.max(reached, i + 1));
+  const right = () => {
+    play('right');
+    setReached(Math.max(reached, i + 1));
+  };
   const miss = () => {
+    play('miss');
     setMisses(misses + 1);
     setInput('');
   };

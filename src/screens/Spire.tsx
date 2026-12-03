@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { setSound, soundOn } from '../lib/sound';
 import { FLOORS } from '../content/floors';
 import type { Progress } from '../state/floorLoop';
 import { FloorIcon } from '../components/FloorIcon';
@@ -39,6 +40,7 @@ export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onC
   const currentRef = useRef<SVGGElement>(null);
   const [preview, setPreview] = useState<number | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [sound, setSoundState] = useState(soundOn);
   const { height, nodes } = layout();
   const cur = progress.currentFloor;
   const allClear = progress.highestFloor > FLOORS.length - 1;
@@ -74,6 +76,17 @@ export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onC
           </button>
           <button type="button" className={css.link} onClick={onParents}>
             {t.ui.forParents}
+          </button>
+          <button
+            type="button"
+            className={css.link}
+            aria-pressed={sound}
+            onClick={() => {
+              setSound(!sound);
+              setSoundState(!sound);
+            }}
+          >
+            {sound ? t.ui.soundOn : t.ui.soundOff}
           </button>
           <button type="button" className={css.link} onClick={onToggleLang}>
             {t.ui.language}

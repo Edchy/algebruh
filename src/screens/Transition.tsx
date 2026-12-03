@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { play } from '../lib/sound';
 import type { Transition as T } from '../state/floorLoop';
 import { fill, useStrings } from '../i18n';
 import css from './Transition.module.css';
@@ -6,6 +8,10 @@ import { CREATURE_NAMES, CreatureCard } from '../components/Creature';
 /** The full-screen moment between floors: the marker steps up or down. */
 export function Transition({ transition, onDone }: { transition: T; onDone: () => void }) {
   const t = useStrings();
+  // Climbing gets three quiet notes; a step down stays silent.
+  useEffect(() => {
+    if (transition.kind === 'climb' || transition.kind === 'top') play('climb');
+  }, [transition.kind]);
   let line: string;
   let floors: [number, number] | null = null;
   let dir: 'up' | 'down' | 'none' = 'none';

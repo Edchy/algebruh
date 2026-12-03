@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { LessonCard } from '../content/types';
 import { ExprPad } from '../components/ExprPad';
 import { sameExpr, isExprChoice } from '../engine/typed';
+import { play } from '../lib/sound';
 import { NumberPad } from '../components/NumberPad';
 import { VisualView } from '../components/Visuals';
 import { useStrings } from '../i18n';
@@ -39,6 +40,7 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
   const solved = !quiz || (typing || exprTyping ? typedRight !== null : tried.includes(quiz.answer));
   const missed = quiz && !solved && (typing || exprTyping ? typedMisses > 0 : tried.length > 0);
   const submitTyped = (v: string) => {
+    play(Number(v) === want ? 'right' : 'miss');
     if (Number(v) === want) setTypedRight(v);
     else {
       setTypedMisses(typedMisses + 1);
@@ -60,7 +62,12 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
           )}
           {exprTyping && !solved && (
             <div className="quizPad">
-              <ExprPad answer={choices[quiz.answer]} onSubmit={(v) => (sameExpr(v, choices[quiz.answer]) ? setTypedRight(v) : setTypedMisses(typedMisses + 1))} />
+              <ExprPad answer={choices[quiz.answer]} onSubmit={(v) => {
+                  const ok = sameExpr(v, choices[quiz.answer]);
+                  play(ok ? 'right' : 'miss');
+                  if (ok) setTypedRight(v);
+                  else setTypedMisses(typedMisses + 1);
+                }} />
             </div>
           )}
           {(typing || exprTyping) && solved && <p className="quizTyped">{choices[quiz.answer]}</p>}
@@ -74,7 +81,10 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
                   type="button"
                   className={`btn quizChoice ${state}`}
                   disabled={solved || tried.includes(i)}
-                  onClick={() => setTried([...tried, i])}
+                  onClick={() => {
+                    play(i === quiz.answer ? 'right' : 'miss');
+                    setTried([...tried, i]);
+                  }}
                 >
                   {c}
                 </button>

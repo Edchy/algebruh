@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { getFloor } from '../content/floors';
+import { FLOORS, getFloor } from '../content/floors';
 import { generate, type Problem } from '../engine/generators';
 import { type Equation, formatEquation } from '../engine/expr';
 import { DOOR_SIZE, PRACTICE_MAX, WARMUP_SIZE, type Action, type Attempt, type Session } from '../state/floorLoop';
@@ -191,6 +191,14 @@ export function FloorScreen({ session, lastKey, lastAttempt, history, dispatch }
           <span className="askSpacer" />
         )}
       </header>
+
+      <ol className="rail" aria-hidden>
+        {FLOORS.map((f) => (
+          <li key={f.id} data-state={f.id < session.floorId ? 'done' : f.id === session.floorId ? 'now' : 'ahead'}>
+            {f.id === session.floorId ? f.id + 1 : null}
+          </li>
+        ))}
+      </ol>
 
       {intro && <p className="intro">{intro}</p>}
       {body}

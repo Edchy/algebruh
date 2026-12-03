@@ -54,6 +54,8 @@ export const sv: Strings = {
     openBagsQ: 'Töm påsarna först. Vad blir det?',
     reviewIntro: 'Först en snabb repetition från våning {n}: {title}.',
     forParents: 'För vuxna',
+    soundOn: 'Ljud på',
+    soundOff: 'Ljud av',
     collection: 'Samling',
     newCard: 'Nytt kort: {name}!',
     back: 'Tillbaka',

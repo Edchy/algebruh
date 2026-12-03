@@ -79,6 +79,8 @@ export type Strings = {
     openBagsQ: string;
     reviewIntro: string;
     forParents: string;
+    soundOn: string;
+    soundOff: string;
     collection: string;
     newCard: string;
     back: string;
@@ -154,6 +156,8 @@ export const en: Strings = {
     openBagsQ: 'Empty the bags first. What do you get?',
     reviewIntro: 'First a quick review from floor {n}: {title}.',
     forParents: 'For grown-ups',
+    soundOn: 'Sound on',
+    soundOff: 'Sound off',
     collection: 'Collection',
     newCard: 'New card: {name}!',
     back: 'Back',

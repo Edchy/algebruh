@@ -2,6 +2,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './styles.css';
+import { installTapSound } from './lib/sound';
+
+installTapSound();
 
 // Dev only: http://localhost:5179/?climb plays the whole tower by itself (see dev/climb.ts).
 if (import.meta.env.DEV && new URLSearchParams(location.search).has('climb')) {

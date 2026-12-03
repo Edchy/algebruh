@@ -7,14 +7,15 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 4px solid var(--ink);
-  border-radius: 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 2px 0 var(--line-deep), 0 12px 28px rgb(23 24 26 / 0.08);
   background: var(--paper);
 }
-.small { width: 100%; height: 168px; border-width: 3px; border-radius: 14px; gap: 2px; }
+.small { width: 100%; height: 168px; border-radius: 12px; gap: 2px; box-shadow: none; }
 .number { position: absolute; top: 8px; left: 12px; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
-.name { font-size: 24px; font-weight: 800; }
-.small .name { font-size: 18px; }
-.locked { border-style: dashed; border-color: var(--line); background: none; }
-.mark { font-size: 44px; font-weight: 800; color: var(--line); }
+.name { font-size: 20px; font-weight: 600; }
+.small .name { font-size: 16px; }
+.locked { border-style: dashed; border-color: var(--line-deep); background: none; box-shadow: none; }
+.mark { font-size: 36px; font-weight: 600; color: var(--line); }
 .hint { font-size: 14px; color: var(--ink-soft); text-align: center; padding: 0 8px; }
