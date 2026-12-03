@@ -143,3 +143,4 @@
 
 .goneStill { opacity: 0.22; transition: opacity 320ms ease; }
 .scenePaper { fill: var(--paper); }
+@media (prefers-reduced-motion: reduce) { .beam, .pan, .goneStill { transition: none; } }

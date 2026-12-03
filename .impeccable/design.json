@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T21:40:30+00:00",
+  "title": "Design System: Algebra Spire",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "#d93a1e",
+        "tonalRamp": [
+          "#3a0d05",
+          "#6b1a0b",
+          "#9a2812",
+          "#b22d15",
+          "#d93a1e",
+          "#e96a52",
+          "#f4a898",
+          "#fdece8"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Signal Red, pressed-in",
+        "canonical": "#cf3519",
+        "tonalRamp": [
+          "#3a0d05",
+          "#6b1a0b",
+          "#9a2812",
+          "#b22d15",
+          "#d93a1e",
+          "#e96a52",
+          "#f4a898",
+          "#fdece8"
+        ]
+      },
+      "accent-edge": {
+        "role": "primary",
+        "displayName": "Signal Red, edge",
+        "canonical": "#b22d15",
+        "tonalRamp": [
+          "#3a0d05",
+          "#6b1a0b",
+          "#9a2812",
+          "#b22d15",
+          "#d93a1e",
+          "#e96a52",
+          "#f4a898",
+          "#fdece8"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Red Wash",
+        "canonical": "#fdece8",
+        "tonalRamp": [
+          "#3a0d05",
+          "#6b1a0b",
+          "#9a2812",
+          "#b22d15",
+          "#d93a1e",
+          "#e96a52",
+          "#f4a898",
+          "#fdece8"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "On Red",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#17181a",
+          "#33353a",
+          "#5e6166",
+          "#84878c",
+          "#a3a6ab",
+          "#c3c5c9",
+          "#dcdddf",
+          "#f5f5f4"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#17181a",
+          "#33353a",
+          "#5e6166",
+          "#84878c",
+          "#a3a6ab",
+          "#c3c5c9",
+          "#dcdddf",
+          "#f5f5f4"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Quiet Panel",
+        "canonical": "#f5f5f4",
+        "tonalRamp": [
+          "#17181a",
+          "#33353a",
+          "#5e6166",
+          "#84878c",
+          "#a3a6ab",
+          "#c3c5c9",
+          "#dcdddf",
+          "#f5f5f4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#17181a",
+        "tonalRamp": [
+          "#17181a",
+          "#33353a",
+          "#5e6166",
+          "#84878c",
+          "#a3a6ab",
+          "#c3c5c9",
+          "#dcdddf",
+          "#f5f5f4"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#5e6166",
+        "tonalRamp": [
+          "#17181a",
+          "#33353a",
+          "#5e6166",
+          "#84878c",
+          "#a3a6ab",
+          "#c3c5c9",
+          "#dcdddf",
+          "#f5f5f4"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#a3a6ab",
+        "tonalRamp": [
+          "#17181a",
+          "#33353a",
+          "#5e6166",
+          "#84878c",
+          "#a3a6ab",
+          "#c3c5c9",
+          "#dcdddf",
+          "#f5f5f4"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#dcdddf",
+        "tonalRamp": [
+          "#17181a",
+          "#33353a",
+          "#5e6166",
+          "#84878c",
+          "#a3a6ab",
+          "#c3c5c9",
+          "#dcdddf",
+          "#f5f5f4"
+        ]
+      },
+      "line-deep": {
+        "role": "neutral",
+        "displayName": "Deep Line",
+        "canonical": "#c3c5c9",
+        "tonalRamp": [
+          "#17181a",
+          "#33353a",
+          "#5e6166",
+          "#84878c",
+          "#a3a6ab",
+          "#c3c5c9",
+          "#dcdddf",
+          "#f5f5f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The equation; the only large thing on a screen."
+      },
+      "entry": {
+        "displayName": "Entry",
+        "purpose": "What the child has typed, on a 2px ink underline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Welcome and page titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The one sentence on a lesson or story card, max 26ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The question, the feedback title, a sheet's question."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text."
+      },
+      "key": {
+        "displayName": "Key",
+        "purpose": "Characters on keypad keys."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills, top-bar links, floor numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "key-edge",
+        "value": "0 2px 0 #c3c5c9",
+        "purpose": "Bottom edge under every white key and button; removed while pressed."
+      },
+      {
+        "name": "key-edge-accent",
+        "value": "0 2px 0 #b22d15",
+        "purpose": "The same edge under a red key or button."
+      },
+      {
+        "name": "sheet-lift",
+        "value": "0 -8px 40px rgb(23 24 26 / 0.12)",
+        "purpose": "The bottom sheet, over a 30% ink backdrop."
+      },
+      {
+        "name": "card-lift",
+        "value": "0 2px 0 #c3c5c9, 0 12px 28px rgb(23 24 26 / 0.08)",
+        "purpose": "The full-size creature card when it is won."
+      }
+    ],
+    "motion": [
+      {
+        "name": "quick",
+        "value": "120ms",
+        "purpose": "Presses and hovers (--quick; 1ms under reduced motion)."
+      },
+      {
+        "name": "slow",
+        "value": "280ms",
+        "purpose": "Things arriving: stage settle, feedback slide, progress (--slow; 1ms under reduced motion)."
+      },
+      {
+        "name": "drawing",
+        "value": "320ms",
+        "purpose": "Movement inside drawings: scale beam and pans, pop-in, fade-away."
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one curve: short exponential ease-out (--ease)."
+      },
+      {
+        "name": "press-dip",
+        "value": "translateY(2px), edge removed, 120ms",
+        "purpose": "Signature: a key dips and springs back, by pointer or physical keyboard, with a soft tick."
+      },
+      {
+        "name": "wobble",
+        "value": "900ms ease-in-out",
+        "purpose": "Stated exception: the scale swings on a wrong move."
+      },
+      {
+        "name": "climb",
+        "value": "900ms, 250ms delay",
+        "purpose": "Stated exception: the floor marker moves up or down a floor."
+      },
+      {
+        "name": "sound-tap",
+        "value": "660Hz sine, 45ms, gain 0.025",
+        "purpose": "Every key and button press."
+      },
+      {
+        "name": "sound-right",
+        "value": "C5 then G5 sine, gain 0.05",
+        "purpose": "A right answer."
+      },
+      {
+        "name": "sound-miss",
+        "value": "220Hz triangle, 200ms, gain 0.04",
+        "purpose": "Not yet: a nudge, never a buzzer."
+      },
+      {
+        "name": "sound-climb",
+        "value": "C5, E5, G5 sine, gain 0.05",
+        "purpose": "Climbing a floor."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1000px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The default white key-style button for secondary actions.",
+      "html": "<button class=\"ds-btn\">Show me why</button>",
+      "css": ".ds-btn { min-height:48px; min-width:48px; padding:0 20px; border-radius:12px; border:1.5px solid var(--line); box-shadow:0 2px 0 var(--line-deep); background:var(--paper); color:var(--ink); font:600 17px var(--font); cursor:pointer; transition:transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease), background var(--quick) ease; } .ds-btn:hover { background:var(--surface); } .ds-btn:active { transform:translateY(2px); box-shadow:0 0 0 var(--line-deep); } .ds-btn:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one red control on a screen: next, check, start.",
+      "html": "<button class=\"ds-btn-primary\">Next</button>",
+      "css": ".ds-btn-primary { min-height:48px; min-width:200px; padding:0 20px; border-radius:12px; border:1.5px solid var(--accent); box-shadow:0 2px 0 #b22d15; background:var(--accent); color:var(--on-accent); font:600 17px var(--font); cursor:pointer; transition:transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease), background var(--quick) ease; } .ds-btn-primary:hover { background:#cf3519; } .ds-btn-primary:active { transform:translateY(2px); box-shadow:0 0 0 #b22d15; } .ds-btn-primary:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }"
+    },
+    {
+      "name": "Keypad",
+      "kind": "custom",
+      "refersTo": "key",
+      "description": "Operation keys, the typed entry on an ink underline, number keys and the red confirm key.",
+      "html": "<div class=\"ds-pad\"><div class=\"ds-pad-ops\"><button class=\"ds-key\">+</button><button class=\"ds-key ds-key-on\">−</button><button class=\"ds-key\">×</button><button class=\"ds-key\">÷</button></div><div class=\"ds-pad-typed\">− 3</div><div class=\"ds-pad-grid\"><button class=\"ds-key\">1</button><button class=\"ds-key\">2</button><button class=\"ds-key\">3</button><button class=\"ds-key\">4</button><button class=\"ds-key\">5</button><button class=\"ds-key\">6</button><button class=\"ds-key ds-key-ok\">OK</button></div></div>",
+      "css": ".ds-pad { display:flex; flex-direction:column; gap:12px; width:300px; font-family:var(--font); } .ds-pad-ops { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; } .ds-pad-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; } .ds-pad-typed { min-height:60px; padding:2px 4px; border-bottom:2px solid var(--ink); color:var(--ink); font-size:36px; font-weight:600; font-variant-numeric:tabular-nums; } .ds-key { min-height:54px; border-radius:12px; border:1.5px solid var(--line); box-shadow:0 2px 0 var(--line-deep); background:var(--paper); color:var(--ink); font:500 22px var(--font); cursor:pointer; transition:transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease), background var(--quick) ease; } .ds-key:hover { background:var(--surface); } .ds-key:active { transform:translateY(2px); box-shadow:0 0 0 var(--line-deep); } .ds-key:focus-visible { outline:2px solid var(--ink); outline-offset:3px; } .ds-key-on, .ds-key-on:hover, .ds-key-ok, .ds-key-ok:hover { background:var(--accent); border-color:var(--accent); box-shadow:0 2px 0 #b22d15; color:var(--on-accent); } .ds-key-ok { grid-column:1 / -1; margin-top:6px; font-size:17px; font-weight:600; } .ds-key-ok:hover { background:#cf3519; }"
+    },
+    {
+      "name": "Pill",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "The Ask button and suggested questions.",
+      "html": "<button class=\"ds-pill\">Ask</button>",
+      "css": ".ds-pill { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 14px; border-radius:20px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font:600 15px var(--font); cursor:pointer; transition:background var(--quick) ease; } .ds-pill:hover { background:var(--surface); } .ds-pill:active { background:var(--line); } .ds-pill:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Close and back: a borderless 44px circle with a 2px round-line icon.",
+      "html": "<button class=\"ds-icon-btn\" aria-label=\"Close\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>",
+      "css": ".ds-icon-btn { width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:50%; background:none; color:var(--ink-soft); cursor:pointer; transition:background var(--quick) ease; } .ds-icon-btn:hover { background:var(--surface); } .ds-icon-btn:active { background:var(--line); } .ds-icon-btn:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "The Ask sheet's question field.",
+      "html": "<input class=\"ds-input\" placeholder=\"Write your question\">",
+      "css": ".ds-input { min-height:48px; width:260px; padding:0 16px; border-radius:12px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font:400 17px var(--font); } .ds-input:focus { outline:none; border-color:var(--ink); }"
+    },
+    {
+      "name": "Feedback Panel",
+      "kind": "card",
+      "refersTo": "feedback-panel",
+      "description": "The answer to an answer: a quiet grey panel; a right answer carries an ink check.",
+      "html": "<div class=\"ds-feedback\"><p class=\"ds-feedback-title\">Yes. 3 taken from both sides leaves x = 4.</p><button class=\"ds-feedback-next\">Next</button></div>",
+      "css": ".ds-feedback { display:flex; flex-direction:column; align-items:center; gap:12px; max-width:520px; padding:24px; border-radius:16px; background:var(--surface); font-family:var(--font); color:var(--ink); } .ds-feedback-title { margin:0; font-size:20px; font-weight:600; text-align:center; text-wrap:balance; } .ds-feedback-title::before { content:''; display:block; width:36px; height:36px; margin:0 auto 10px; border-radius:50%; background:var(--ink) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M11 18.5l5 5 9.5-10.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; } .ds-feedback-next { min-height:48px; min-width:200px; padding:0 20px; border-radius:12px; border:1.5px solid var(--accent); box-shadow:0 2px 0 #b22d15; background:var(--accent); color:var(--on-accent); font:600 17px var(--font); cursor:pointer; transition:transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease); } .ds-feedback-next:hover { background:#cf3519; } .ds-feedback-next:active { transform:translateY(2px); box-shadow:0 0 0 #b22d15; }"
+    },
+    {
+      "name": "Quiz Choices",
+      "kind": "custom",
+      "refersTo": "button",
+      "description": "Answer states without colour: right is ink, a miss is grey and struck through.",
+      "html": "<div class=\"ds-quiz\"><button class=\"ds-quiz-choice ds-quiz-right\">7</button><button class=\"ds-quiz-choice ds-quiz-miss\">5</button><button class=\"ds-quiz-choice\">9</button></div>",
+      "css": ".ds-quiz { display:flex; gap:10px; } .ds-quiz-choice { min-width:96px; min-height:56px; border-radius:12px; border:1.5px solid var(--line); box-shadow:0 2px 0 var(--line-deep); background:var(--paper); color:var(--ink); font:600 20px var(--font); cursor:pointer; transition:transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease), background var(--quick) ease; } .ds-quiz-choice:hover { background:var(--surface); } .ds-quiz-choice:active { transform:translateY(2px); box-shadow:0 0 0 var(--line-deep); } .ds-quiz-choice:focus-visible { outline:2px solid var(--ink); outline-offset:3px; } .ds-quiz-right, .ds-quiz-right:hover { background:var(--ink); border-color:var(--ink); color:var(--bg); } .ds-quiz-miss, .ds-quiz-miss:hover { background:var(--surface); color:var(--ink-soft); text-decoration:line-through; }"
+    },
+    {
+      "name": "Progress and Step Dots",
+      "kind": "nav",
+      "refersTo": "icon-button",
+      "description": "The thin ink progress bar of a play screen and the dots of a five-problem door.",
+      "html": "<div class=\"ds-progress-row\"><div class=\"ds-progress\"><span></span></div><div class=\"ds-dots\"><i class=\"ds-dot ds-dot-done\"></i><i class=\"ds-dot ds-dot-done\"></i><i class=\"ds-dot ds-dot-now\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i></div></div>",
+      "css": ".ds-progress-row { display:flex; align-items:center; gap:16px; width:320px; } .ds-progress { flex:1; height:6px; border-radius:3px; background:var(--line); overflow:hidden; } .ds-progress > span { display:block; width:40%; height:100%; border-radius:3px; background:var(--ink); transition:width var(--slow) var(--ease); } .ds-dots { display:flex; gap:8px; } .ds-dot { width:10px; height:10px; border-radius:50%; border:1.5px solid var(--line-deep); } .ds-dot-done { background:var(--line-deep); } .ds-dot-now { border-color:var(--ink); }"
+    },
+    {
+      "name": "Chat Bubbles",
+      "kind": "custom",
+      "refersTo": "chat-bubble-child",
+      "description": "The Ask sheet's conversation: the child in ink, the helper in quiet grey.",
+      "html": "<div class=\"ds-chat\"><p class=\"ds-chat-kid\">Why minus 3?</p><p class=\"ds-chat-ai\">Because 3 marbles sit next to the box. Take 3 from both pans and the box is alone.</p></div>",
+      "css": ".ds-chat { display:flex; flex-direction:column; gap:10px; width:320px; font-family:var(--font); } .ds-chat p { margin:0; padding:12px 16px; border-radius:16px; max-width:85%; font-size:17px; line-height:1.4; } .ds-chat-kid { align-self:flex-end; background:var(--ink); color:var(--bg); border-bottom-right-radius:6px !important; } .ds-chat-ai { align-self:flex-start; background:var(--surface); color:var(--ink); border-bottom-left-radius:6px !important; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clear Desk",
+    "overview": "**Creative North Star: \"The Clear Desk\"**\n\nA white desk with one thing on it. Each screen holds a picture, one short sentence and one place to act. The system is the familiar clean learning-app standard, played straight: white ground, near-black ink, cool greys for keys and lines, and a single red that marks where to act. Everything is small, quiet and medium-weight; nothing competes with the equation.\n\nThe picture and the keypad are the two fixed objects. On a wide screen the picture sits on the left and the keys on the right, and the left never moves when the right changes height. Drawings (scale, boxes, bags, bikes, scenes, the tower) are ink lines on white with red only on the thing that counts: the marbles, the hidden number, the jump on the number line.\n\nLoud, large and many-coloured designs were rejected by the user. There are no points, streaks, timers or flashing rewards, and no read-aloud voice.",
+    "keyCharacteristics": [
+      "One ground (white), one ink, one red; greys only for keys, lines and quiet panels.",
+      "One thing to do per screen; one red control at a time.",
+      "Keys are white with a thin grey border and a 2px deeper bottom edge; they dip when pressed.",
+      "Right and wrong are never told by colour: right is ink with a drawn check, \"not yet\" is a neutral grey panel.",
+      "Ink-line drawings with red marbles; the same round line in icons, scenes and the tower.",
+      "Short ease-out motion, 120 to 320 ms; small synthesized sounds with an off switch."
+    ],
+    "rules": [
+      {
+        "name": "The Act-Here Rule",
+        "body": "Red means \"act here\" or \"this is the thing that changes\". One red control per screen. Red is never a decoration, a heading colour or a panel.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-Is-Right Rule",
+        "body": "A right answer turns ink-black with a drawn check. A miss turns grey with a strike-through. Red and green never say right or wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Neutral Miss Rule",
+        "body": "The \"not yet\" panel is the same quiet grey as any other panel. Nothing about a miss is alarming.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every number that can change (equation, entry, check line, counters, tables) uses tabular figures so nothing shifts as digits change.",
+        "section": "typography"
+      },
+      {
+        "name": "The Short Line Rule",
+        "body": "Play text is capped at 26 to 32 characters per line and balanced. A card says one or two short sentences.",
+        "section": "typography"
+      },
+      {
+        "name": "The Key Edge Rule",
+        "body": "Anything pressable that looks like a key has a 1.5px border and a 2px bottom edge, and dips 2px in 120 ms when pressed, by pointer or by the physical keyboard. Things that are not keys (pills, links, icon buttons, panels) have no edge.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep one red control per screen: the main button, or the selected key while a move is being built.",
+      "Do show a right answer in ink with a drawn check, and a miss in grey with a strike-through and one specific nudge.",
+      "Do give every key-like control the 1.5px border, the 2px bottom edge and the 2px dip in 120 ms.",
+      "Do draw pictures as ink lines (3px, round caps and joins, white fill) with red only on the counted thing.",
+      "Do use tabular figures on every number that can change.",
+      "Do keep targets at 44px or more, and play text within 26 to 32 characters per line.",
+      "Do put the picture on the left and the 360px answer panel on the right from 1000px up, with the left column fixed from the top.",
+      "Do honour reduced motion and the sound off switch in anything new that moves or sounds."
+    ],
+    "donts": [
+      "Don't use red or green to say right or wrong, and don't use red for headings, panels or decoration.",
+      "Don't add a second accent colour, gradients or tinted panels; loud, large and many-coloured designs were rejected.",
+      "Don't add points, streaks, timers, confetti or flashing rewards.",
+      "Don't add a read-aloud voice.",
+      "Don't put ambient shadows on things that stay on the page; soft shadow is for the sheet and a won card only.",
+      "Don't use Faint Ink, Line or Deep Line for text that must be read.",
+      "Don't set white text on red below 17px semibold; the pair is 4.6:1.",
+      "Don't let anything loop on a play screen; the map ring breathes twice and stops."
+    ]
+  }
+}
