@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/components/Visuals.module.css"
+        ],
+        "createdAt": "2026-12-02T20:31:43.109Z",
+        "reason": "Claude triage: L73 is the speech-bubble's full ink outline (same line-drawn style as the box, pouch and book visuals), not an accent stripe on a card"
+      }
+    ]
+  }
+}

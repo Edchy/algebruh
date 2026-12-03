@@ -1,0 +1,142 @@
+.equation {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.big { font-size: clamp(48px, 9vw, 72px); }
+.mid { font-size: 40px; }
+.small { font-size: 26px; font-weight: 600; color: var(--ink-soft); }
+
+.inlineBox {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border: 0.09em solid var(--ink);
+  border-radius: 0.12em;
+  vertical-align: -0.06em;
+  margin: 0 0.04em;
+}
+
+.svg { display: block; max-width: 100%; overflow: visible; }
+.row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.boxBody { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.boxLid { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.boxLabel { font: 700 40px var(--font); fill: var(--ink); text-anchor: middle; }
+.boxNumber { font: 800 44px var(--font); fill: var(--accent); text-anchor: middle; }
+.lid { transition: transform var(--slow) ease; }
+
+.cup { fill: var(--paper); stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.marble { fill: var(--accent); }
+.ground { stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+
+.scale { width: min(440px, 100%); }
+.ink { fill: var(--ink); }
+.post { fill: var(--line); }
+.string { stroke: var(--ink-soft); stroke-width: 2; }
+.panShape { fill: var(--paper); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.panLabel { font: 700 30px var(--font); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 10px; stroke-linejoin: round; }
+.beam, .pan { transition: transform var(--slow) ease; }
+
+.pouch { fill: var(--paper); stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.pouchTie { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.pouchQ { font: 800 46px var(--font); fill: var(--ink-soft); text-anchor: middle; }
+
+.page { fill: var(--paper); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.lines line { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+.bookMark { font: 800 34px var(--font); fill: var(--accent); text-anchor: middle; paint-order: stroke; stroke: var(--paper); stroke-width: 10px; }
+
+.bubble {
+  position: relative;
+  max-width: 22ch;
+  padding: 20px 26px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+}
+.bubble p { margin: 0; }
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 44px;
+  bottom: -19px;
+  width: 30px;
+  height: 30px;
+  background: var(--paper);
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  transform: rotate(45deg) skew(12deg, 12deg);
+}
+
+.pop { animation: pop 420ms cubic-bezier(0.3, 1.4, 0.6, 1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes pop { from { transform: scale(0); } }
+.total { font: 800 40px var(--font); fill: var(--ink); text-anchor: end; }
+
+.scene { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sceneEmoji { font-size: 120px; line-height: 1; }
+.sceneTag {
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+
+/* scale moods: settle = soft bounce staying level; wobble = "not yet" */
+.settle { animation: settle 520ms ease-out; transform-origin: 200px 80px; }
+.wobble { animation: wobble 900ms ease-in-out; transform-origin: 200px 80px; }
+@keyframes settle { 30% { transform: translateY(7px); } 60% { transform: translateY(-2px); } }
+@keyframes wobble { 20% { transform: rotate(-5deg); } 45% { transform: rotate(4deg); } 70% { transform: rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .settle, .wobble { animation: none; } }
+
+/* trading cards (floor 1) */
+.cardRow { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.cardSign { font: 800 44px var(--font); color: var(--ink); }
+.cardFront { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.cardBack { fill: var(--accent-soft); stroke: var(--ink); stroke-width: 3; }
+.cardWindow { fill: var(--warm); stroke: none; }
+.cardStar { fill: var(--accent); }
+.cardLine { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+.cardQ { font: 800 30px var(--font); fill: var(--accent); text-anchor: middle; }
+.gone { opacity: 0.28; animation: fadeAway 700ms ease both; }
+@keyframes fadeAway { from { opacity: 1; transform: translateY(0); } to { opacity: 0.28; transform: translateY(10px); } }
+.pack { fill: var(--accent-soft); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.packSeam { stroke: var(--ink); stroke-width: 2; opacity: 0.5; }
+.packQ { font: 800 38px var(--font); fill: var(--accent); text-anchor: middle; }
+.packNumber { font: 800 38px var(--font); fill: var(--ink); text-anchor: middle; }
+
+/* al-Khwarizmi and the House of Wisdom */
+.face { fill: #f3dcc4; stroke: var(--ink); stroke-width: 4; }
+.beard { fill: var(--ink-soft); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.turban { fill: var(--paper); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.robe { fill: var(--accent); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.robeLine { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.arch { fill: var(--accent-soft); stroke: var(--ink); stroke-width: 3; }
+.moon { fill: var(--warm-edge); }
+@media (prefers-reduced-motion: reduce) { .gone { animation: none; } }
+
+/* boxes, marbles and bags in rows */
+.miniX { font: italic 800 18px var(--font); fill: var(--ink); text-anchor: middle; }
+.bag { fill: #ead7b8; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+
+/* number line */
+.lineAxis { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.coldZone { fill: #cfe1f2; }
+.tick { stroke: var(--ink-soft); stroke-width: 2; }
+.zeroTick { stroke: var(--ink); stroke-width: 3.5; }
+.tickLabel { font: 700 15px var(--font); fill: var(--ink-soft); text-anchor: middle; }
+.zeroLabel { font: 800 17px var(--font); fill: var(--ink); text-anchor: middle; }
+.jump { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.startDot { fill: var(--paper); stroke: var(--ink); stroke-width: 3.5; }
+.endDot { fill: var(--accent); stroke: var(--ink); stroke-width: 3; }
+
+.goneStill { opacity: 0.22; transition: opacity 700ms ease; }

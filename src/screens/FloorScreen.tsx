@@ -1,0 +1,180 @@
+import { useEffect, useRef, useState } from 'react';
+import { getFloor } from '../content/floors';
+import { generate, type Problem } from '../engine/generators';
+import { type Equation, formatEquation } from '../engine/expr';
+import { DOOR_SIZE, PRACTICE_MAX, WARMUP_SIZE, type Action, type Attempt, type Session } from '../state/floorLoop';
+import { lessonFor, watchLength, workedExample } from '../state/store';
+import { fill, useStrings } from '../i18n';
+import { buildContext, stepText } from '../ai/context';
+import type { ChatMessage } from '../ai/client';
+import { AskSheet } from '../components/AskSheet';
+import { Lesson } from './Lesson';
+import { Watch } from './Watch';
+import { ProblemScreen } from './ProblemScreen';
+
+type Props = {
+  session: Session;
+  lastKey?: string;
+  lastAttempt?: Attempt;
+  dispatch: (a: Action) => void;
+};
+
+/** A fresh problem whenever the stage or problem number changes, never the same as the last one. */
+function useProblem(session: Session, lastKey: string | undefined, dispatch: (a: Action) => void): Problem | null {
+  const floor = getFloor(session.floorId);
+  const slot = `${session.floorId}/${session.stage}/${session.done}`;
+  const [state, setState] = useState<{ slot: string; problem: Problem } | null>(null);
+  const lastKeyRef = useRef(lastKey);
+  lastKeyRef.current = lastKey;
+  const isProblemStage = session.stage === 'practice' || session.stage === 'door' || session.stage === 'warmup';
+
+  useEffect(() => {
+    if (!isProblemStage || state?.slot === slot) return;
+    const problem = generate(floor.generator, Math.random, lastKeyRef.current);
+    setState({ slot, problem });
+    dispatch({ type: 'shown', key: problem.key });
+  }, [slot, isProblemStage, state?.slot, floor.generator, dispatch]);
+
+  return isProblemStage && state?.slot === slot ? state.problem : null;
+}
+
+export function FloorScreen({ session, lastKey, lastAttempt, dispatch }: Props) {
+  const t = useStrings();
+  const floor = getFloor(session.floorId);
+  const ft = t.floors[floor.id];
+  const problem = useProblem(session, lastKey, dispatch);
+  const [ask, setAsk] = useState<{ autoAsk?: string } | null>(null);
+  const [chat, setChat] = useState<ChatMessage[]>([]);
+  const [solving, setSolving] = useState<Equation | null>(null);
+  const reviewing = session.reviewing;
+  const inLesson = session.stage === 'learn' || reviewing;
+
+  // A new screen starts a new conversation.
+  const screenKey = `${floor.id}/${session.stage}/${session.card}/${session.step}/${session.done}/${reviewing}`;
+  useEffect(() => setChat([]), [screenKey]);
+
+  // ---------- what is on screen ----------
+  const cards = lessonFor(floor.id, session.replay);
+  const cardTexts = session.replay % 2 === 1 && ft.altCards ? ft.altCards : ft.cards;
+  const worked = workedExample(floor.id);
+
+  let progress = 0;
+  let body: React.ReactNode = null;
+  let cardText: string | undefined;
+  let contextProblem: Problem | null = null;
+
+  if (inLesson) {
+    progress = (session.card + 1) / cards.length;
+    cardText = cardTexts[session.card];
+    const isLast = session.card === cards.length - 1;
+    body = (
+      <Lesson
+        key={`${session.replay}-${session.card}`}
+        card={cards[session.card]}
+        text={cardText}
+        bubbles={ft.bubbles}
+        choices={session.replay % 2 === 1 ? undefined : ft.choices?.[session.card]}
+        praise={ft.praise?.[session.card]}
+        miss={ft.miss?.[session.card]}
+        canGoBack={session.card > 0}
+        nextLabel={isLast && reviewing ? t.ui.backToProblems : undefined}
+        onNext={() => dispatch({ type: 'nextCard' })}
+        onPrev={() => dispatch({ type: 'prevCard' })}
+      />
+    );
+  } else if (session.stage === 'watch') {
+    progress = (session.step + 1) / watchLength(floor.id);
+    if (floor.watch && ft.watchCards) cardText = ft.watchCards[session.step];
+    else {
+      contextProblem = worked;
+      const s = worked.steps[session.step - 1];
+      cardText = s ? stepText(s, t, worked.box) : undefined;
+    }
+    body = <Watch floor={floor} worked={worked} step={session.step} onNext={() => dispatch({ type: 'nextStep' })} onPrev={() => dispatch({ type: 'prevStep' })} />;
+  } else if (problem) {
+    const stage = session.stage as 'practice' | 'door' | 'warmup';
+    const total = stage === 'door' ? DOOR_SIZE : stage === 'warmup' ? WARMUP_SIZE : PRACTICE_MAX;
+    progress = session.done / total;
+    contextProblem = problem;
+    // A right answer on the first try that extends a run of 2+ gets a streak cheer.
+    const run = session.firstTry === true ? session.streak + 1 : 0;
+    const praise = stage !== 'door' && run >= 3 ? fill(t.ui.streak, { n: run }) : t.ui.praise[(session.done + floor.id) % t.ui.praise.length];
+    body = (
+      <ProblemScreen
+        praise={praise}
+        key={problem.key + session.done}
+        floor={floor}
+        stage={stage}
+        problem={problem}
+        onAttempt={(attempt) => dispatch({ type: 'answer', attempt })}
+        onNext={() => dispatch({ type: 'nextProblem' })}
+        onAskWhy={stage === 'door' ? undefined : () => setAsk({ autoAsk: t.ui.chipWhyNot })}
+        onEquation={setSolving}
+      />
+    );
+  }
+
+  // ---------- the Ask sheet ----------
+  const canAsk = session.stage !== 'door';
+  const isProblem = !inLesson && (session.stage === 'practice' || session.stage === 'warmup');
+  const missed = isProblem && problem && lastAttempt?.problemKey === problem.key && !lastAttempt.correct;
+  const chips = isProblem
+    ? [...(missed ? [t.ui.chipWhyNot] : []), t.ui.chipHint, t.ui.chipSimpler]
+    : [t.ui.chipSimpler, t.ui.chipExample, t.ui.chipWhy];
+  const fallbacks = isProblem ? ft.hints : [ft.idea, ...ft.hints];
+  const actions: { label: string; onClick: () => void }[] = [];
+  const close = () => setAsk(null);
+  if (session.stage === 'warmup' && !reviewing) actions.push({ label: t.ui.showLessonAgain, onClick: () => (close(), dispatch({ type: 'showLessonAgain' })) });
+  if (floor.id === 0) actions.push({ label: t.ui.newWay, onClick: () => (close(), dispatch({ type: 'drop' })) });
+  else if (!reviewing) actions.push({ label: t.ui.warmDown, onClick: () => (close(), dispatch({ type: 'drop' })) });
+
+  const intro = session.done === 0 && !reviewing && (session.stage === 'door' || session.stage === 'warmup') ? t.stageIntro[session.stage] : null;
+
+  return (
+    <main className="floor">
+      <header className="playTop">
+        <button type="button" className="iconBtn" onClick={() => dispatch({ type: 'leave' })} aria-label={t.ui.toMap}>
+          ×
+        </button>
+        <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
+          <span style={{ width: `${Math.max(progress, 0.04) * 100}%` }} />
+        </div>
+        {canAsk ? (
+          <button type="button" className="askBtn" onClick={() => setAsk({})}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+              <path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+              <path d="M10 9.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9V13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            {t.ui.ask}
+          </button>
+        ) : (
+          <span className="askSpacer" />
+        )}
+      </header>
+
+      {intro && <p className="intro">{intro}</p>}
+      {body}
+
+      {ask && canAsk && (
+        <AskSheet
+          context={buildContext({
+            floor,
+            t,
+            stage: reviewing ? 'learn' : session.stage,
+            cardText,
+            problem: contextProblem,
+            lastAttempt,
+            current: floor.mode === 'solve' && contextProblem === problem && solving ? formatEquation(solving) : undefined,
+          })}
+          messages={chat}
+          setMessages={setChat}
+          chips={chips}
+          fallbacks={fallbacks}
+          actions={actions}
+          autoAsk={ask.autoAsk}
+          onClose={close}
+        />
+      )}
+    </main>
+  );
+}
