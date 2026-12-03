@@ -3,7 +3,7 @@ import type { LessonCard } from '../content/types';
 import { VisualView } from '../components/Visuals';
 import { useStrings } from '../i18n';
 import { NavRow } from './parts';
-import { canSpeak, speak, stopSpeaking } from '../lib/speak';
+import { useCanSpeak, speak, stopSpeaking } from '../lib/speak';
 
 type Props = {
   card: LessonCard;
@@ -27,6 +27,7 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
   const quiz = card.quiz && choices ? card.quiz : null;
   const solved = !quiz || tried.includes(quiz.answer);
   const missed = quiz && !solved && tried.length > 0;
+  const canSpeak = useCanSpeak(t.lang);
   useEffect(() => () => void stopSpeaking(), []);
   return (
     <section className={`stage lesson ${quiz ? 'lessonQuiz' : ''}`}>
@@ -34,7 +35,7 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
         <VisualView v={card.visual} bubbles={bubbles} />
       </div>
       <p className="body">{text}</p>
-      {canSpeak() && (
+      {canSpeak && (
         <button type="button" className="speakBtn" onClick={() => speak(text, t.lang)} aria-label={t.ui.readAloud} title={t.ui.readAloud}>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
             <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
