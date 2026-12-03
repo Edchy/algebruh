@@ -29,9 +29,11 @@ type Props = {
   onEnter: () => void;
   onToggleLang: () => void;
   onReset: () => void;
+  onCollection: () => void;
+  onParents: () => void;
 };
 
-export function Spire({ progress, canResume, onEnter, onToggleLang, onReset }: Props) {
+export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onCollection, onParents }: Props) {
   const t = useStrings();
   const currentRef = useRef<SVGGElement>(null);
   const [preview, setPreview] = useState<number | null>(null);
@@ -63,6 +65,12 @@ export function Spire({ progress, canResume, onEnter, onToggleLang, onReset }: P
       <header className={css.top}>
         <h1 className={css.title}>{t.ui.appName}</h1>
         <div className={css.topActions}>
+          <button type="button" className={css.link} onClick={onCollection}>
+            {t.ui.collection}
+          </button>
+          <button type="button" className={css.link} onClick={onParents}>
+            {t.ui.forParents}
+          </button>
           <button type="button" className={css.link} onClick={onToggleLang}>
             {t.ui.language}
           </button>

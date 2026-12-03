@@ -1,6 +1,7 @@
 import type { Transition as T } from '../state/floorLoop';
 import { fill, useStrings } from '../i18n';
 import css from './Transition.module.css';
+import { CREATURE_NAMES, CreatureCard } from '../components/Creature';
 
 /** The full-screen moment between floors: the marker steps up or down. */
 export function Transition({ transition, onDone }: { transition: T; onDone: () => void }) {
@@ -8,6 +9,8 @@ export function Transition({ transition, onDone }: { transition: T; onDone: () =
   let line: string;
   let floors: [number, number] | null = null;
   let dir: 'up' | 'down' | 'none' = 'none';
+  // Finishing a floor wins that floor's card.
+  const won = transition.kind === 'climb' ? transition.from : transition.kind === 'top' ? transition.floor : null;
 
   switch (transition.kind) {
     case 'climb':
@@ -32,8 +35,14 @@ export function Transition({ transition, onDone }: { transition: T; onDone: () =
   }
 
   return (
-    <main className={css.screen} onClick={onDone}>
-      {floors && (
+    <main className={css.screen} onClick={onDone} data-top={transition.kind === 'top' ? '' : undefined}>
+      {won !== null && (
+        <div className={css.won}>
+          <CreatureCard id={won} number={fill(t.cards.number, { n: won + 1 })} />
+          <p className={css.wonLine}>{fill(t.ui.newCard, { name: CREATURE_NAMES[won] })}</p>
+        </div>
+      )}
+      {floors && won === null && (
         <div className={css.mini} aria-hidden>
           <div className={css.miniFloor}>{floors[1]}</div>
           <div className={css.miniFloor}>{floors[0]}</div>

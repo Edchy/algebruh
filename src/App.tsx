@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { LangContext, STRINGS } from './i18n';
 import { useLang, useSpire } from './state/store';
 import type { Action } from './state/floorLoop';
@@ -6,14 +6,29 @@ import { Spire } from './screens/Spire';
 import { FloorScreen } from './screens/FloorScreen';
 import { Transition } from './screens/Transition';
 import { Welcome } from './screens/Welcome';
+import { Collection } from './screens/Collection';
+import { Parents } from './screens/Parents';
+import { FLOORS } from './content/floors';
 
 const WELCOMED = 'algebra-spire/welcomed';
+const TOPPED = 'algebra-spire/topped';
+const REVIEWED = 'algebra-spire/reviewed';
 
 export function App() {
   const [state, rawDispatch] = useSpire();
   const [lang, setLang] = useLang();
   const dispatch = useCallback((a: Action) => rawDispatch(a), [rawDispatch]);
   const [welcomed, setWelcomed] = useState(() => localStorage.getItem(WELCOMED) === '1');
+  const [page, setPage] = useState<'collection' | 'parents' | null>(null);
+  // The top floor's card is won when its door is passed.
+  const [topped, setTopped] = useState(() => localStorage.getItem(TOPPED) === '1');
+  useEffect(() => {
+    if (state.transition?.kind === 'top') {
+      localStorage.setItem(TOPPED, '1');
+      setTopped(true);
+    }
+  }, [state.transition]);
+  const earned = topped ? FLOORS.length : state.progress.highestFloor;
   const fresh = state.progress.highestFloor === 0 && state.progress.history.length === 0 && !state.session;
 
   let screen: React.ReactNode;
@@ -27,11 +42,15 @@ export function App() {
         }}
       />
     );
+  } else if (page === 'collection') {
+    screen = <Collection earned={earned} onClose={() => setPage(null)} />;
+  } else if (page === 'parents') {
+    screen = <Parents progress={state.progress} onClose={() => setPage(null)} />;
   } else if (state.transition) {
     screen = <Transition transition={state.transition} onDone={() => dispatch({ type: 'transitionDone' })} />;
   } else if (state.view === 'floor' && state.session) {
     screen = (
-      <FloorScreen session={state.session} lastKey={state.lastKey} lastAttempt={state.progress.history.at(-1)} dispatch={dispatch} />
+      <FloorScreen session={state.session} lastKey={state.lastKey} lastAttempt={state.progress.history.at(-1)} history={state.progress.history} dispatch={dispatch} />
     );
   } else {
     screen = (
@@ -44,8 +63,13 @@ export function App() {
         }
         onEnter={() => dispatch({ type: 'enter' })}
         onToggleLang={() => setLang(lang === 'sv' ? 'en' : 'sv')}
+        onCollection={() => setPage('collection')}
+        onParents={() => setPage('parents')}
         onReset={() => {
           localStorage.removeItem(WELCOMED);
+          localStorage.removeItem(TOPPED);
+          localStorage.removeItem(REVIEWED);
+          setTopped(false);
           setWelcomed(false);
           dispatch({ type: 'reset' });
         }}

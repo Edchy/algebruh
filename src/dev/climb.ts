@@ -1,0 +1,120 @@
+// @ts-nocheck
+// Dev tool: plays the whole tower by itself, answering with the engine's solver.
+// Open http://localhost:5179/?climb (dev server only). The result ends up in
+// window.__run and in the tab title: "CLIMB OK" or "CLIMB STUCK".
+// It always starts from an empty tower, so do not run it on real progress.
+
+import * as E from '../engine/expr';
+import * as S from '../engine/solver';
+import * as M from '../engine/moves';
+
+const w = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const btn = (txt: string, root: ParentNode = document) => [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === txt);
+const click = (el: Element | undefined | null) => {
+  if (!el) throw new Error('missing button');
+  el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+};
+const state = () => {
+  const s = JSON.parse(localStorage.getItem('algebra-spire/v2') || '{}');
+  return { floor: s.progress?.currentFloor, stage: s.session?.stage };
+};
+// The equation element splits around the drawn box; put an x back where the box is.
+const textOf = (el: Element) => [...el.children].map((s, i, all) => s.textContent + (i < all.length - 1 ? 'x' : '')).join('');
+const eqText = () => textOf(document.querySelector('[class*=equation]')!);
+const same = (a, b) => [1, 2, 3, 5].every((v) => Math.abs(E.evaluate(a, v) - E.evaluate(b, v)) < 1e-9);
+
+async function answer() {
+  const story = document.querySelector('.story')?.textContent;
+  const bubble = document.querySelector('[class*=bubble]')?.textContent;
+  const picker = document.querySelector('[class*=picker]');
+  if (document.querySelector('.openBags')) {
+    const q = E.parseEquation(eqText());
+    const opts = [...document.querySelectorAll('.openBags .btn-equation')];
+    click(opts.find((o) => {
+      const c = E.parseEquation(o.textContent);
+      return same(c.left, q.left) && same(c.right, q.right) && !E.hasBag(c.left) && !E.hasBag(c.right);
+    }));
+    return w(300);
+  }
+  if (picker) {
+    const m = S.nextMove(E.parseEquation(eqText()));
+    const v = m.n < 0 ? '−' + -m.n : String(m.n);
+    click(btn(M.OP_SYMBOL[m.op], picker));
+    await w(30);
+    click(btn(m.x ? (m.n === 1 ? 'x' : v + 'x') : v, picker));
+    await w(30);
+    click(picker.querySelector('.btn-primary'));
+    return w(1500);
+  }
+  const yes = document.querySelectorAll('.choiceRow .btn-choice');
+  if (yes.length === 2) {
+    const action = document.querySelector('.action')?.textContent;
+    let ok;
+    if (action) ok = /båda|both/.test(action);
+    else {
+      const q = E.parseEquation(eqText());
+      ok = E.evaluate(q.left, 0) === E.evaluate(q.right, 0);
+    }
+    return click(yes[ok ? 0 : 1]);
+  }
+  if (document.querySelector('.choiceList')) {
+    const opts = [...document.querySelectorAll('.choiceList button')];
+    if (bubble) {
+      const [a, b] = bubble.match(/\d+/g);
+      const want = `box ${/lägger till|add/.test(bubble) ? '+' : '−'} ${a} = ${b}`;
+      return click(opts.find((o) => o.querySelector('[aria-label]')?.getAttribute('aria-label') === want));
+    }
+    const shown = E.parse(eqText());
+    return click(opts.find((o) => same(E.parse(o.textContent), shown)));
+  }
+  let ans;
+  if (story) {
+    const [a, b] = story.match(/\d+/g).map(Number);
+    ans = /(fick |kom\.| kom |got |came)/.test(story) ? b - a : a + b;
+  } else {
+    const q = E.parseEquation(eqText());
+    for (let v = -200; v <= 400; v++) if (Math.abs(E.evaluate(q.left, v) - E.evaluate(q.right, v)) < 1e-9) { ans = v; break; }
+  }
+  const grid = [...document.querySelectorAll('.choiceGrid button')];
+  if (grid.length) return click(grid.find((b) => b.textContent == String(ans)));
+  const pad = document.querySelector('[class*=pad]') ?? document;
+  if (ans < 0) { click([...pad.querySelectorAll('button')].find((b) => ['−', '-', '–'].includes(b.textContent.trim()))); await w(20); }
+  for (const d of String(Math.abs(ans))) { click(btn(d, pad)); await w(20); }
+  await w(40);
+  click(btn('OK', pad));
+}
+
+async function step(): Promise<string> {
+  const next = document.querySelector('.navRow .btn-primary') as HTMLButtonElement | null;
+  if (document.querySelector('.quiz') && next?.disabled) return click(document.querySelector('.quizChoice:not(:disabled)')), 'quiz';
+  const fb = document.querySelector('.feedback');
+  if (fb) return click(fb.querySelector('.btn-primary')), 'feedback';
+  if (document.querySelector('[class*=picker],.choiceGrid,.choiceList,.choiceRow,.openBags,.answerArea')) return await answer(), 'answer';
+  if (next) return click(next), 'next';
+  const main = document.querySelector('main .btn-primary');
+  if (main) return click(main), 'continue';
+  const node = document.querySelector('[role=listitem][tabindex] [class*=ring]')?.parentElement;
+  if (node) return click(node), 'node';
+  if (document.querySelector('[class*=equation]')) return await w(400), 'wait';
+  return 'stuck';
+}
+
+export async function climb() {
+  const run = ((window as any).__run = { done: false, ok: false, doors: {} as Record<number, 1>, steps: 0, log: [] as unknown[] });
+  for (; run.steps < 8000; run.steps++) {
+    let r: string;
+    try {
+      r = await step();
+    } catch (e) {
+      run.log.push(state(), String(e), document.body.innerText.slice(0, 300));
+      break;
+    }
+    await w(70);
+    const s = state();
+    if (s.stage === 'door') run.doors[s.floor] = 1;
+    if (document.querySelector('[data-top]')) { run.ok = true; break; }
+    if (r === 'stuck') { run.log.push('stuck', s, document.body.innerText.slice(0, 300)); break; }
+  }
+  run.done = true;
+  document.title = run.ok ? 'CLIMB OK' : 'CLIMB STUCK';
+}

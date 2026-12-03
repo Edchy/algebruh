@@ -1,5 +1,5 @@
 import type { CardPart, Visual } from '../content/types';
-import { parse, format, evaluate } from '../engine/expr';
+import { parse, format, evaluate, hasBag } from '../engine/expr';
 import { toLin, rNum } from '../engine/linear';
 import css from './Visuals.module.css';
 
@@ -313,6 +313,22 @@ export function CardRow({ parts }: { parts: CardPart[] }) {
 }
 
 /** A small closed box with a lid: one x. */
+/** True when both pans are small enough to draw as boxes and marbles. */
+export function canDraw(left: string, right: string): boolean {
+  try {
+    return [left, right].every((side) => {
+      const e = parse(side);
+      if (hasBag(e) || /[−÷-]/.test(side)) return false;
+      const l = toLin(e);
+      const a = rNum(l.a), b = rNum(l.b);
+      // Up to 3 boxes; marbles in rows of 5 must fit above them.
+      return Number.isInteger(a) && Number.isInteger(b) && a >= 0 && a <= 3 && b >= 0 && b <= (a ? 10 : 15);
+    });
+  } catch {
+    return false;
+  }
+}
+
 /** What lies in one pan: boxes in a row at the bottom, marbles in rows of 5 above. */
 function PanStuff({ cx, side, gone, fresh }: { cx: number; side: string; gone: number; fresh: number }) {
   let a = 0, b = 0;

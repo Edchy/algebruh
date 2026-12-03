@@ -14,7 +14,7 @@
   backdrop-filter: blur(6px);
 }
 .title { font-size: 24px; font-weight: 800; margin: 0; }
-.topActions { display: flex; gap: 4px; }
+.topActions { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
 .link { min-height: 48px; padding: 0 10px; background: none; border: 0; color: var(--ink-soft); font-size: 17px; text-decoration: underline; text-underline-offset: 4px; }
 
 .mapWrap { width: 100%; display: flex; justify-content: center; padding: 8px 12px 40px; }

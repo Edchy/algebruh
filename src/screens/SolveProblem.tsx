@@ -8,9 +8,10 @@ import { type Equation, format, formatEquation } from '../engine/expr';
 import type { Move } from '../engine/moves';
 import { checkMove, isSolved, openBagChoices } from '../engine/solver';
 import { hasBag } from '../engine/expr';
+import { fromLin, toLin } from '../engine/linear';
 import type { MistakeType } from '../engine/mistakes';
 import type { Attempt } from '../state/floorLoop';
-import { EquationText, Scale } from '../components/Visuals';
+import { EquationText, Scale, canDraw } from '../components/Visuals';
 import { MovePicker } from '../components/MovePicker';
 import { useStrings } from '../i18n';
 import { CheckLine } from './parts';
@@ -34,6 +35,16 @@ type Phase =
   | { kind: 'applying'; applied: Equation }
   | { kind: 'notYet'; mistake: MistakeType }
   | { kind: 'solved' };
+
+/** While a move is shown, draw what is left in the pans if that is still drawable. */
+function canDrawAfter(q: Equation): boolean {
+  try {
+    const tidy = (e: Equation['left']) => format(fromLin(toLin(e)));
+    return canDraw(tidy(q.left), tidy(q.right));
+  } catch {
+    return false;
+  }
+}
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -96,6 +107,9 @@ export function SolveProblem({ floor, stage, problem, onAttempt, onNext, onAskWh
   };
 
   const shown = phase.kind === 'applying' ? phase.applied : eq;
+  // Small numbers are drawn as boxes and marbles, like in the lesson.
+  const [l, r] = [format(shown.left), format(shown.right)];
+  const draw = canDraw(format(eq.left), format(eq.right)) && (phase.kind !== 'applying' || canDrawAfter(shown));
   const mood = phase.kind === 'notYet' ? 'wobble' : phase.kind === 'applying' || phase.kind === 'solved' ? 'settle' : null;
 
   return (
@@ -104,7 +118,7 @@ export function SolveProblem({ floor, stage, problem, onAttempt, onNext, onAskWh
         <EquationText text={formatEquation(shown)} size={phase.kind === 'applying' ? 'mid' : 'big'} />
       </div>
       <div className="scaleWrap">
-        <Scale key={`${moves.length}-${phase.kind}`} left={format(shown.left)} right={format(shown.right)} x={problem.answer} mood={mood} />
+        <Scale key={`${moves.length}-${phase.kind}`} left={l} right={r} x={problem.answer} mood={mood} draw={draw} />
       </div>
 
       {tip && phase.kind === 'pick' && <p className="hintCard">{t.ui.tipWrongLayer}</p>}

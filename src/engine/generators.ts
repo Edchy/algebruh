@@ -52,6 +52,8 @@ export type Problem = {
   box?: boolean;
   /** Pick problems about an expression (not an equation): what is shown. */
   expr?: string;
+  /** Number-line problems: where to start and how far to go. */
+  line?: { start: number; by: number };
 };
 
 // ---------- Randomness ----------
@@ -367,6 +369,8 @@ const builders: Partial<{ [K in GeneratorKind]: (c: Extract<GeneratorConfig, { k
   },
 };
 
+const withLine = (line: { start: number; by: number }, p: Problem): Problem => ({ ...p, line });
+
 Object.assign(builders, {
   collect(c: Extract<GeneratorConfig, { kind: 'collect' }>, rng: Rng): Problem {
     let a = int(rng, c.a), b = int(rng, c.b);
@@ -470,7 +474,7 @@ Object.assign(builders, {
       left = sub(num(start), num(-by));
     }
     const r = start + by;
-    return computeProblem(
+    return withLine({ start, by }, computeProblem(
       'belowZero',
       left,
       [
@@ -479,7 +483,7 @@ Object.assign(builders, {
         { kind: 'think', key: 'landOn', params: { r: n$(r) } },
       ],
       [{ value: start - by, mistake: 'sameOperation' }],
-    );
+    ));
   },
 
   minusMinus(c: Extract<GeneratorConfig, { kind: 'minusMinus' }>, rng: Rng): Problem {

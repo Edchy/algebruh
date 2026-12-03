@@ -75,11 +75,20 @@ export type Strings = {
     xAlone: string;
     notQuite: string;
     openBagsQ: string;
+    reviewIntro: string;
+    readAloud: string;
+    forParents: string;
+    collection: string;
+    newCard: string;
+    back: string;
     /** Rotating praise after a right answer in practice. */
     praise: string[];
     streak: string;
   };
   welcome: { title: string; cards: string[]; start: string };
+  parent: Record<'title'|'note'|'floor'|'answers'|'right'|'tricky'|'none'|'here', string>;
+  cards: Record<'title'|'count'|'locked'|'number', string>;
+  mistakeNames: Record<MistakeType, string>;
   stageIntro: { watch: string; practice: string; door: string; warmup: string };
   steps: Record<string, string>;
   action: { both: string; left: string; right: string; different: string };
@@ -141,6 +150,12 @@ export const en: Strings = {
     xAlone: 'x is alone!',
     notQuite: 'Not quite. Look again!',
     openBagsQ: 'Empty the bags first. What do you get?',
+    reviewIntro: 'First a quick review from floor {n}: {title}.',
+    readAloud: 'Read aloud',
+    forParents: 'For grown-ups',
+    collection: 'Collection',
+    newCard: 'New card: {name}!',
+    back: 'Back',
     praise: ['Nice!', 'Exactly!', 'Good thinking!', 'Spot on!', 'Yes, that fits!', 'Brilliant!'],
     streak: '{n} right in a row! You are on a roll.',
   },
@@ -152,6 +167,34 @@ export const en: Strings = {
       'Stuck? Tap Ask and I will explain it another way.',
     ],
     start: 'Start climbing',
+  },
+  parent: {
+    title: 'How it is going',
+    note: 'This shows the latest {n} answers. Older answers are not kept.',
+    floor: 'Floor',
+    answers: 'Answers',
+    right: 'Right',
+    tricky: 'Most common slip',
+    none: 'No answers yet.',
+    here: 'Here now',
+  },
+  cards: {
+    title: 'Collection',
+    count: '{n} of {total} cards',
+    locked: 'Finish floor {n}',
+    number: 'No. {n}',
+  },
+  mistakeNames: {
+    sameOperation: 'Did the same thing again, not the opposite',
+    wrongLayer: 'Took the layers in reverse order',
+    unhelpfulMove: 'A move that undoes nothing',
+    stoppedEarly: 'Stopped one step early',
+    forgotBag: 'Forgot to multiply everything in the bag',
+    signSlip: 'The sign: plus or minus',
+    minusMinus: 'Minus a minus',
+    mixedTerms: 'Mixed boxes and numbers',
+    multiplied: 'Multiplied where adding was needed',
+    arithmeticSlip: 'Counting slip',
   },
   stageIntro: {
     watch: 'Watch one solved, step by step.',

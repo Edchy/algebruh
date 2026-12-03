@@ -3,11 +3,11 @@
 import type { Floor } from '../content/types';
 import type { Problem } from '../engine/generators';
 import type { Step } from '../engine/solver';
-import { format, formatEquation } from '../engine/expr';
+import { type Equation, format, formatEquation } from '../engine/expr';
 import { formatMove } from '../engine/moves';
 import { fill, useStrings } from '../i18n';
 import type { Strings } from '../i18n/en';
-import { Bubble, EquationText, Scale } from '../components/Visuals';
+import { Bubble, EquationText, NumberLine, Scale, canDraw } from '../components/Visuals';
 
 export function actionText(p: Problem, t: Strings): string | null {
   if (!p.action) return null;
@@ -19,7 +19,21 @@ export function actionText(p: Problem, t: Strings): string | null {
 }
 
 /** The equation, any instruction, and the scale. `revealed` lets a yes/no scale tip. */
-export function ProblemPrompt({ floor, problem, revealed }: { floor: Floor; problem: Problem; revealed: boolean }) {
+export function ProblemPrompt({
+  floor,
+  problem,
+  revealed,
+  scaleEq,
+  jump,
+}: {
+  floor: Floor;
+  problem: Problem;
+  revealed: boolean;
+  /** Watch: what is on the scale after the steps so far. */
+  scaleEq?: Equation;
+  /** Number-line problems: also draw the jumps (Watch), not only the start. */
+  jump?: boolean;
+}) {
   const t = useStrings();
   const box = problem.box;
   const action = actionText(problem, t);
@@ -37,7 +51,17 @@ export function ProblemPrompt({ floor, problem, revealed }: { floor: Floor; prob
       <Scale left={format(q.left)} right={format(q.right)} />
     );
   } else if (floor.showScale) {
-    scale = <Scale left={format(q.left)} right={format(q.right)} x={problem.answer} box={box} />;
+    const on = scaleEq ?? q;
+    const [l, r] = [format(on.left), format(on.right)];
+    scale = <Scale left={l} right={r} x={problem.answer} box={box} draw={floor.mode === 'solve' && canDraw(l, r)} />;
+  } else if (problem.line) {
+    // A number line to count on. The range is fixed so it gives nothing away.
+    const { start, by } = problem.line;
+    scale = jump ? (
+      <NumberLine start={start} by={Math.sign(by)} count={Math.abs(by)} from={-12} to={8} />
+    ) : (
+      <NumberLine start={start} from={-12} to={8} />
+    );
   }
 
   if (problem.story) {

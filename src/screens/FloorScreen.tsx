@@ -16,6 +16,7 @@ type Props = {
   session: Session;
   lastKey?: string;
   lastAttempt?: Attempt;
+  history: Attempt[];
   dispatch: (a: Action) => void;
 };
 
@@ -38,7 +39,23 @@ function useProblem(session: Session, lastKey: string | undefined, dispatch: (a:
   return isProblemStage && state?.slot === slot ? state.problem : null;
 }
 
-export function FloorScreen({ session, lastKey, lastAttempt, dispatch }: Props) {
+const REVIEWED = 'algebra-spire/reviewed';
+
+/**
+ * Every third floor starts with two problems from earlier floors, so old
+ * skills come back. The floor with the most misses goes first.
+ */
+function reviewPlan(floorId: number, history: Attempt[]): number[] {
+  if (floorId < 4 || floorId % 3 !== 1) return [];
+  if (Number(localStorage.getItem(REVIEWED) ?? -1) >= floorId) return [];
+  const misses = new Map<number, number>();
+  for (const a of history) if (!a.correct && a.floorId >= 2 && a.floorId < floorId) misses.set(a.floorId, (misses.get(a.floorId) ?? 0) + 1);
+  const hardest = [...misses.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+  const picks = [hardest, floorId - 3, floorId - 2, floorId - 1].filter((id): id is number => id !== undefined && id >= 2);
+  return [...new Set(picks)].slice(0, 2);
+}
+
+export function FloorScreen({ session, lastKey, lastAttempt, history, dispatch }: Props) {
   const t = useStrings();
   const floor = getFloor(session.floorId);
   const ft = t.floors[floor.id];
@@ -47,6 +64,11 @@ export function FloorScreen({ session, lastKey, lastAttempt, dispatch }: Props) 
   const [chat, setChat] = useState<ChatMessage[]>([]);
   const [solving, setSolving] = useState<Equation | null>(null);
   const reviewing = session.reviewing;
+  const [review, setReview] = useState(() => {
+    const floors = reviewPlan(session.floorId, history);
+    return { floors, i: 0, problems: floors.map((id) => generate(getFloor(id).generator, Math.random)) };
+  });
+  const inReview = review.i < review.floors.length && session.stage === 'learn' && session.card === 0 && !reviewing && session.replay === 0;
   const inLesson = session.stage === 'learn' || reviewing;
 
   // A new screen starts a new conversation.
@@ -63,7 +85,24 @@ export function FloorScreen({ session, lastKey, lastAttempt, dispatch }: Props) 
   let cardText: string | undefined;
   let contextProblem: Problem | null = null;
 
-  if (inLesson) {
+  if (inReview) {
+    const rf = getFloor(review.floors[review.i]);
+    progress = review.i / review.floors.length;
+    body = (
+      <ProblemScreen
+        key={`review-${review.i}`}
+        praise={t.ui.praise[review.i % t.ui.praise.length]}
+        floor={rf}
+        stage="practice"
+        problem={review.problems[review.i]}
+        onAttempt={() => {}}
+        onNext={() => {
+          if (review.i + 1 >= review.floors.length) localStorage.setItem(REVIEWED, String(session.floorId));
+          setReview({ ...review, i: review.i + 1 });
+        }}
+      />
+    );
+  } else if (inLesson) {
     progress = (session.card + 1) / cards.length;
     cardText = cardTexts[session.card];
     const isLast = session.card === cards.length - 1;
@@ -115,7 +154,7 @@ export function FloorScreen({ session, lastKey, lastAttempt, dispatch }: Props) 
   }
 
   // ---------- the Ask sheet ----------
-  const canAsk = session.stage !== 'door';
+  const canAsk = session.stage !== 'door' && !inReview;
   const isProblem = !inLesson && (session.stage === 'practice' || session.stage === 'warmup');
   const missed = isProblem && problem && lastAttempt?.problemKey === problem.key && !lastAttempt.correct;
   const chips = isProblem
@@ -128,7 +167,8 @@ export function FloorScreen({ session, lastKey, lastAttempt, dispatch }: Props) 
   if (floor.id === 0) actions.push({ label: t.ui.newWay, onClick: () => (close(), dispatch({ type: 'drop' })) });
   else if (!reviewing) actions.push({ label: t.ui.warmDown, onClick: () => (close(), dispatch({ type: 'drop' })) });
 
-  const intro = session.done === 0 && !reviewing && (session.stage === 'door' || session.stage === 'warmup') ? t.stageIntro[session.stage] : null;
+  const reviewIntro = inReview ? fill(t.ui.reviewIntro, { n: review.floors[review.i] + 1, title: t.floors[review.floors[review.i]].title }) : null;
+  const intro = reviewIntro ?? (session.done === 0 && !reviewing && (session.stage === 'door' || session.stage === 'warmup') ? t.stageIntro[session.stage] : null);
 
   return (
     <main className="floor">
