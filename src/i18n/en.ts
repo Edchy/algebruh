@@ -76,7 +76,6 @@ export type Strings = {
     notQuite: string;
     openBagsQ: string;
     reviewIntro: string;
-    readAloud: string;
     forParents: string;
     collection: string;
     newCard: string;
@@ -151,7 +150,6 @@ export const en: Strings = {
     notQuite: 'Not quite. Look again!',
     openBagsQ: 'Empty the bags first. What do you get?',
     reviewIntro: 'First a quick review from floor {n}: {title}.',
-    readAloud: 'Read aloud',
     forParents: 'For grown-ups',
     collection: 'Collection',
     newCard: 'New card: {name}!',

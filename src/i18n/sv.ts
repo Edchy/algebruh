@@ -51,7 +51,6 @@ export const sv: Strings = {
     notQuite: 'Inte riktigt. Titta igen!',
     openBagsQ: 'Töm påsarna först. Vad blir det?',
     reviewIntro: 'Först en snabb repetition från våning {n}: {title}.',
-    readAloud: 'Läs upp',
     forParents: 'För vuxna',
     collection: 'Samling',
     newCard: 'Nytt kort: {name}!',
