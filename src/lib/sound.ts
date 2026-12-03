@@ -59,7 +59,10 @@ function keyFor(key: string): HTMLButtonElement | undefined {
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
   if (key === 'Backspace') return buttons.find((b) => b.getAttribute('aria-label') === 'delete');
   const labels = KEY_LABELS[key] ?? [key];
-  return buttons.find((b) => labels.includes(b.textContent?.trim() ?? ''));
+  const match = buttons.find((b) => labels.includes(b.textContent?.trim() ?? ''));
+  // Enter also stands for the main button of the keypad in view ("Do it on both sides").
+  if (!match && key === 'Enter') return document.querySelector<HTMLButtonElement>('[class*=picker] .btn-primary:not(:disabled)') ?? undefined;
+  return match;
 }
 
 /** A soft tick whenever a button that can be pressed is pressed, by pointer or keyboard. */

@@ -59,7 +59,7 @@ body {
 ::selection { background: var(--accent-soft); color: var(--ink); }
 button { font: inherit; color: inherit; cursor: pointer; }
 /* A key pressed on the physical keyboard dips like a clicked one. */
-button[data-pressed] { transform: translateY(2px); box-shadow: 0 0 0 var(--line-deep) !important; background: var(--surface); }
+button[data-pressed] { transform: translateY(2px); box-shadow: 0 0 0 var(--line-deep) !important; }
 button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* ---------- Buttons ---------- */

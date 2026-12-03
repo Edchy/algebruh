@@ -9,9 +9,9 @@ const ART: Record<string, React.ReactNode> = {
   '🤫': (
     <>
       <circle cx="60" cy="58" r="38" />
-      <path d="M44 50h.1M76 50h.1" strokeWidth="6" />
-      <path d="M60 46v36" />
-      <path d="M50 72q10 8 20 0" />
+      <path d="M44 48h.1M76 48h.1" strokeWidth="6" />
+      <path d="M48 72h24" />
+      <rect x="54" y="52" width="12" height="40" rx="6" className={css.scenePaper} />
     </>
   ),
   // a game: a controller
@@ -85,13 +85,16 @@ const ART: Record<string, React.ReactNode> = {
   // paying back: two hands meeting
   '🤝': (
     <>
-      <path d="M10 46h18l14 6h14l10 8" />
-      <path d="M110 46H92l-14-4-22 10" />
-      <path d="M10 78h14l22 16c4 3 9 3 13 0l33-24" />
-      <path d="M56 60l14 12M48 68l12 12M40 76l10 10" />
+      <path d="M8 50h20v32H8z" />
+      <path d="M112 50H92v32h20z" />
+      <path d="M28 56h24c9 0 17 4 22 11l-7 13H28z" className={css.scenePaper} />
+      <path d="M92 56H76c-9 0-19 4-26 11l9 13h33z" className={css.scenePaper} />
+      <path d="M60 71l6 7M68 67l6 7" />
     </>
   ),
 };
+
+export const SCENE_NAMES = Object.keys(ART);
 
 export function SceneArt({ name }: { name: string }) {
   return (

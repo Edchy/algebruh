@@ -3,6 +3,17 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './styles.css';
 import { installTapSound } from './lib/sound';
+import { SCENE_NAMES, SceneArt } from './components/SceneArt';
+
+function SceneSheet() {
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 32, padding: 40 }}>
+      {SCENE_NAMES.map((n) => (
+        <SceneArt key={n} name={n} />
+      ))}
+    </div>
+  );
+}
 
 installTapSound();
 
@@ -13,8 +24,11 @@ if (import.meta.env.DEV && new URLSearchParams(location.search).has('climb')) {
   void import('./dev/climb').then((m) => setTimeout(m.climb, 500));
 }
 
-createRoot(document.getElementById('root')!).render(
+// Dev only: http://localhost:5179/?scenes shows every lesson line drawing on one page.
+const scenes = import.meta.env.DEV && new URLSearchParams(location.search).has('scenes');
+
+createRoot(document.getElementById('root')!).render(scenes ? <SceneSheet /> : (
   <StrictMode>
     <App />
-  </StrictMode>,
-);
+  </StrictMode>
+));
