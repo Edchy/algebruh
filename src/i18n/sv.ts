@@ -1,6 +1,8 @@
 import type { Strings } from './en';
+import { bikesSv } from './bikes';
 
 export const sv: Strings = {
+  bikes: bikesSv,
   lang: 'sv',
   ui: {
     appName: 'Algebratornet',

@@ -8,6 +8,7 @@ import { Transition } from './screens/Transition';
 import { Welcome } from './screens/Welcome';
 import { Collection } from './screens/Collection';
 import { Parents } from './screens/Parents';
+import { Bikes, BIKES_KEY } from './screens/Bikes';
 import { FLOORS } from './content/floors';
 
 const WELCOMED = 'algebra-spire/welcomed';
@@ -19,7 +20,7 @@ export function App() {
   const [lang, setLang] = useLang();
   const dispatch = useCallback((a: Action) => rawDispatch(a), [rawDispatch]);
   const [welcomed, setWelcomed] = useState(() => localStorage.getItem(WELCOMED) === '1');
-  const [page, setPage] = useState<'collection' | 'parents' | null>(null);
+  const [page, setPage] = useState<'collection' | 'parents' | 'bikes' | null>(null);
   // The top floor's card is won when its door is passed.
   const [topped, setTopped] = useState(() => localStorage.getItem(TOPPED) === '1');
   useEffect(() => {
@@ -46,6 +47,8 @@ export function App() {
     screen = <Collection earned={earned} onClose={() => setPage(null)} />;
   } else if (page === 'parents') {
     screen = <Parents progress={state.progress} onClose={() => setPage(null)} />;
+  } else if (page === 'bikes') {
+    screen = <Bikes onClose={() => setPage(null)} />;
   } else if (state.transition) {
     screen = <Transition transition={state.transition} onDone={() => dispatch({ type: 'transitionDone' })} />;
   } else if (state.view === 'floor' && state.session) {
@@ -65,10 +68,12 @@ export function App() {
         onToggleLang={() => setLang(lang === 'sv' ? 'en' : 'sv')}
         onCollection={() => setPage('collection')}
         onParents={() => setPage('parents')}
+        onBikes={() => setPage('bikes')}
         onReset={() => {
           localStorage.removeItem(WELCOMED);
           localStorage.removeItem(TOPPED);
           localStorage.removeItem(REVIEWED);
+          localStorage.removeItem(BIKES_KEY);
           setTopped(false);
           setWelcomed(false);
           dispatch({ type: 'reset' });

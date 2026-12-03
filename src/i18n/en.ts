@@ -1,3 +1,4 @@
+import { type BikesText, bikesEn } from './bikes';
 import type { MistakeType } from '../engine/mistakes';
 import type { Section } from '../content/types';
 
@@ -26,6 +27,7 @@ export type FloorText = {
 };
 
 export type Strings = {
+  bikes: BikesText;
   lang: 'en' | 'sv';
   ui: {
     appName: string;
@@ -100,6 +102,7 @@ export type Strings = {
 };
 
 export const en: Strings = {
+  bikes: bikesEn,
   lang: 'en',
   ui: {
     appName: 'Algebra Spire',
