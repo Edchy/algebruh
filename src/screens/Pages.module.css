@@ -12,3 +12,15 @@
 .num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .soft { color: var(--ink-soft); }
 .here { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 28px; }
+.tiles > div { padding: 16px 18px; border-radius: 16px; background: var(--surface); }
+.tiles dt { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.tiles dd { margin: 4px 0 0; font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tiles > div:first-child { background: var(--gold-soft); }
+.tiles > div:first-child dd { color: var(--gold-ink); }
+.h2 { margin: 36px 0 10px; font-size: 20px; font-weight: 800; }
+.okTag, .missTag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.okTag { background: var(--good-soft); color: var(--good-deep); }
+.missTag { background: var(--surface); color: var(--ink-soft); }
+@media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } }

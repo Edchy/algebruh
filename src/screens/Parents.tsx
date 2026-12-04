@@ -2,9 +2,10 @@ import type { MistakeType } from '../engine/mistakes';
 import { BackIcon } from '../components/Icons';
 import { HISTORY_MAX, type Progress } from '../state/floorLoop';
 import { fill, useStrings } from '../i18n';
+import { useRewards } from '../lib/rewards';
 import css from './Pages.module.css';
 
-/** For the grown-up: which floors took work, and which slips keep coming back. */
+/** Statistics: points, how each floor went, which slips keep coming back, and the latest answers. */
 export function Parents({ progress, onClose }: { progress: Progress; onClose: () => void }) {
   const t = useStrings();
   const rows = new Map<number, { answers: number; right: number; slips: Map<MistakeType, number> }>();
@@ -16,6 +17,11 @@ export function Parents({ progress, onClose }: { progress: Progress; onClose: ()
     rows.set(a.floorId, r);
   }
   const ids = [...rows.keys()].sort((a, b) => a - b);
+  const { xp } = useRewards();
+  const total = progress.history.length;
+  const right = progress.history.filter((a) => a.correct).length;
+  const latest = progress.history.slice(-40).reverse();
+  const time = (at: number) => new Date(at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
   return (
     <main className={css.page}>
@@ -26,6 +32,24 @@ export function Parents({ progress, onClose }: { progress: Progress; onClose: ()
         <h1 className={css.title}>{t.parent.title}</h1>
         <p className={css.sub}>{fill(t.parent.note, { n: HISTORY_MAX })}</p>
       </header>
+      <dl className={css.tiles}>
+        <div>
+          <dt>{t.parent.points}</dt>
+          <dd>{xp}</dd>
+        </div>
+        <div>
+          <dt>{t.parent.cleared}</dt>
+          <dd>{Math.min(progress.highestFloor, 20)}</dd>
+        </div>
+        <div>
+          <dt>{t.parent.answers}</dt>
+          <dd>{total}</dd>
+        </div>
+        <div>
+          <dt>{t.parent.right}</dt>
+          <dd>{total ? `${Math.round((right / total) * 100)} %` : '–'}</dd>
+        </div>
+      </dl>
       {ids.length === 0 ? (
         <p className={css.sub}>{t.parent.none}</p>
       ) : (
@@ -60,6 +84,39 @@ export function Parents({ progress, onClose }: { progress: Progress; onClose: ()
             </tbody>
           </table>
         </div>
+      )}
+      {latest.length > 0 && (
+        <>
+          <h2 className={css.h2}>{t.parent.latest}</h2>
+          <div className={css.tableWrap}>
+            <table className={css.table}>
+              <thead>
+                <tr>
+                  <th>{t.parent.when}</th>
+                  <th>{t.parent.floor}</th>
+                  <th>{t.parent.problem}</th>
+                  <th className={css.num}>{t.parent.answer}</th>
+                  <th />
+                </tr>
+              </thead>
+              <tbody>
+                {latest.map((a, i) => (
+                  <tr key={i}>
+                    <td className={css.soft}>{time(a.at)}</td>
+                    <td>
+                      <strong>{a.floorId + 1}</strong> {t.floors[a.floorId].title}
+                    </td>
+                    <td>{a.problemKey}</td>
+                    <td className={css.num}>{a.answer ?? '–'}</td>
+                    <td>
+                      <span className={a.correct ? css.okTag : css.missTag}>{a.correct ? t.parent.ok : a.mistake ? t.mistakeNames[a.mistake] : t.parent.miss}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </main>
   );

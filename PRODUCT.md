@@ -28,7 +28,7 @@ A tower map with 20 floors. Each floor runs lesson cards, a worked example, prac
 - Creatures on the cards are original drawings, not existing characters.
 
 ## Brand Commitments
-Name: Algebratornet (Swedish), Algebra Spire (English). The tower, the balance scale and the al-Khwarizmi history cards stay. Voice: plain, exact, encouraging; one or two short sentences per card; names the exact numbers and why.
+Name: Algebruh (renamed by the user 2026-12-04; earlier Algebratornet / Algebra Spire). The tower, the balance scale and the al-Khwarizmi history cards stay. Voice: plain, exact, encouraging; one or two short sentences per card; names the exact numbers and why.
 
 Look (chosen 2026-12-03): the familiar clean learning-app standard, at the level of Brilliant; white, near-black and one red; small, quiet and minimal. Loud, large designs were rejected. On 2026-12-04 the user asked for more colour with a job: green for right and go, blue for math signs, gold for points and x, red for delete and marbles.
 

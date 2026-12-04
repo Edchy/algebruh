@@ -89,7 +89,7 @@ export type Strings = {
     streak: string;
   };
   welcome: { title: string; cards: string[]; start: string };
-  parent: Record<'title'|'note'|'floor'|'answers'|'right'|'tricky'|'none'|'here', string>;
+  parent: Record<'title'|'note'|'floor'|'answers'|'right'|'tricky'|'none'|'here'|'points'|'cleared'|'latest'|'answer'|'problem'|'when'|'ok'|'miss', string>;
   cards: Record<'title'|'count'|'locked'|'number', string>;
   mistakeNames: Record<MistakeType, string>;
   stageIntro: { watch: string; practice: string; door: string; warmup: string };
@@ -107,7 +107,7 @@ export const en: Strings = {
   bikes: bikesEn,
   lang: 'en',
   ui: {
-    appName: 'Algebra Spire',
+    appName: 'Algebruh',
     next: 'Next',
     tryAgain: 'Try again',
     ok: 'OK',
@@ -155,7 +155,7 @@ export const en: Strings = {
     notQuite: 'Not quite. Look again!',
     openBagsQ: 'Empty the bags first. What do you get?',
     reviewIntro: 'First a quick review from floor {n}: {title}.',
-    forParents: 'For grown-ups',
+    forParents: 'Stats',
     soundOn: 'Sound on',
     soundOff: 'Sound off',
     collection: 'Collection',
@@ -165,7 +165,7 @@ export const en: Strings = {
     streak: '{n} right in a row! You are on a roll.',
   },
   welcome: {
-    title: 'Welcome to the Algebra Spire!',
+    title: 'Welcome to Algebruh!',
     cards: [
       'Here you learn algebra, one floor at a time.',
       'Each floor teaches you one new thing. Pass it and you climb up.',
@@ -174,8 +174,16 @@ export const en: Strings = {
     start: 'Start climbing',
   },
   parent: {
-    title: 'How it is going',
+    title: 'Stats',
     note: 'This shows the latest {n} answers. Older answers are not kept.',
+    points: 'Points',
+    cleared: 'Floors cleared',
+    latest: 'Latest answers',
+    answer: 'Answer',
+    problem: 'Problem',
+    when: 'When',
+    ok: 'Right',
+    miss: 'Miss',
     floor: 'Floor',
     answers: 'Answers',
     right: 'Right',
