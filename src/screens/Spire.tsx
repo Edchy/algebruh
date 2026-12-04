@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Hud } from '../components/Effects';
-import { CheckIcon, SoundIcon } from '../components/Icons';
+import { BikeIcon, CardsIcon, ChartIcon, CheckIcon, LockIcon, RestartIcon, SoundIcon } from '../components/Icons';
 import { setSound, soundOn } from '../lib/sound';
 import { FLOORS } from '../content/floors';
 import type { Progress } from '../state/floorLoop';
@@ -8,23 +8,7 @@ import { FloorIcon } from '../components/FloorIcon';
 import { useStrings } from '../i18n';
 import css from './Spire.module.css';
 
-// The map: one winding path of floors, ground at the bottom, the spire at the top.
-const W = 400;
-const GAP = 132;
-const TOP = 250; // room for the spire
-const BOTTOM = 150; // room for the start
-const R = 34;
-const SWAY = [0, -82, 34, -48, 86, -18, -92, 52, -34, 78, -60, 20];
-
-function layout() {
-  const n = FLOORS.length;
-  const height = TOP + (n - 1) * GAP + BOTTOM;
-  const nodes = FLOORS.map((f, i) => ({ id: f.id, x: W / 2 + SWAY[i % SWAY.length], y: height - BOTTOM - i * GAP }));
-  return { height, nodes };
-}
-
-type Pt = { x: number; y: number };
-const curve = (a: Pt, b: Pt) => `C${a.x} ${(a.y + b.y) / 2} ${b.x} ${(a.y + b.y) / 2} ${b.x} ${b.y}`;
+// The map is the tower itself: twenty storeys stacked on the ground, a roof and a flag on top.
 
 type Props = {
   progress: Progress;
@@ -39,25 +23,16 @@ type Props = {
 
 export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onCollection, onParents, onBikes }: Props) {
   const t = useStrings();
-  const currentRef = useRef<SVGGElement>(null);
+  const currentRef = useRef<HTMLLIElement>(null);
   const [preview, setPreview] = useState<number | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [sound, setSoundState] = useState(soundOn);
-  const { height, nodes } = layout();
   const cur = progress.currentFloor;
   const allClear = progress.highestFloor > FLOORS.length - 1;
 
   useEffect(() => {
     currentRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
   }, []);
-
-  const start: Pt = { x: W / 2, y: height - 40 };
-  const summit: Pt = { x: W / 2, y: 150 };
-  const points = [start, ...nodes, summit];
-  // The walked part of the path: from the start up to the current floor.
-  const walked = allClear ? points : points.slice(0, cur + 2);
-  const ahead = allClear ? [] : points.slice(cur + 1);
-  const toPath = (pts: Pt[]) => pts.reduce((d, p, i) => (i === 0 ? `M${p.x} ${p.y}` : `${d} ${curve(pts[i - 1], p)}`), '');
 
   const state = (id: number) =>
     allClear ? 'cleared' : id === cur ? 'current' : id < progress.highestFloor || (allClear && id <= cur) ? 'cleared' : id <= progress.highestFloor ? 'open' : 'locked';
@@ -71,107 +46,108 @@ export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onC
         <h1 className={css.title}>{t.ui.appName}</h1>
         <div className={css.topActions}>
           <Hud />
-          <button type="button" className={`${css.link} ${css.extra}`} onClick={onBikes}>
-            {t.bikes.link}
+          <button type="button" className={`${css.tool} ${css.extra}`} onClick={onBikes} title={t.bikes.link}>
+            <BikeIcon size={22} /> {t.bikes.title}
           </button>
-          <button type="button" className={css.link} onClick={onCollection}>
-            {t.ui.collection}
+          <button type="button" className={css.tool} onClick={onCollection} title={t.ui.collection} aria-label={t.ui.collection}>
+            <CardsIcon size={22} />
           </button>
-          <button type="button" className={css.link} onClick={onParents}>
-            {t.ui.forParents}
+          <button type="button" className={css.tool} onClick={onParents} title={t.ui.forParents} aria-label={t.ui.forParents}>
+            <ChartIcon size={22} />
           </button>
           <button
             type="button"
-            className={css.link}
+            className={css.tool}
             aria-pressed={sound}
+            title={sound ? t.ui.soundOn : t.ui.soundOff}
+            aria-label={sound ? t.ui.soundOn : t.ui.soundOff}
             onClick={() => {
               setSound(!sound);
               setSoundState(!sound);
             }}
           >
-            <SoundIcon on={sound} size={18} /> {sound ? t.ui.soundOn : t.ui.soundOff}
+            <SoundIcon on={sound} size={22} />
           </button>
-          <button type="button" className={css.link} onClick={onToggleLang}>
-            {t.ui.language}
+          <button type="button" className={`${css.tool} ${css.lang}`} onClick={onToggleLang} title={t.ui.language} aria-label={t.ui.language}>
+            {t.ui.language.slice(0, 2).toUpperCase()}
           </button>
-          <button type="button" className={css.link} onClick={() => setConfirmReset(true)}>
-            {t.ui.startOver}
+          <button type="button" className={css.tool} onClick={() => setConfirmReset(true)} title={t.ui.startOver} aria-label={t.ui.startOver}>
+            <RestartIcon size={22} />
           </button>
         </div>
       </header>
 
-      <div className={css.mapWrap}>
-        <svg viewBox={`0 0 ${W} ${height}`} className={css.map} role="list">
-          {/* sky */}
-          <g className={css.cloud} aria-hidden>
-            <path d="M40 120 a18 18 0 0 1 30 -14 a22 22 0 0 1 40 6 a14 14 0 0 1 4 26 h-70 a14 14 0 0 1 -4 -18 Z" />
-            <path d="M288 64 a14 14 0 0 1 24 -10 a18 18 0 0 1 32 6 a12 12 0 0 1 2 22 h-56 a12 12 0 0 1 -2 -18 Z" />
-            <path d="M300 300 a12 12 0 0 1 20 -8 a15 15 0 0 1 26 5 a10 10 0 0 1 2 18 h-46 a10 10 0 0 1 -2 -15 Z" />
-          </g>
+      <div className={css.sky} aria-hidden>
+        <i className={css.cloud} style={{ left: '8%', top: 120 }} />
+        <i className={css.cloud} style={{ right: '10%', top: 260, transform: 'scale(0.7)' }} />
+        <i className={css.cloud} style={{ left: '16%', top: 620, transform: 'scale(0.8)' }} />
+        <i className={css.cloud} style={{ right: '14%', top: 980 }} />
+        <i className={css.cloud} style={{ left: '10%', top: 1380, transform: 'scale(0.75)' }} />
+      </div>
 
-          {/* the spire, waiting at the top */}
-          <g className={allClear ? css.spireDone : css.spire} aria-hidden>
-            <path d={`M${W / 2 - 34} 150 L${W / 2 - 26} 70 L${W / 2 + 26} 70 L${W / 2 + 34} 150 Z`} />
-            <path d={`M${W / 2 - 34} 72 L${W / 2} 18 L${W / 2 + 34} 72 Z`} />
-            <path d={`M${W / 2 - 10} 150 L${W / 2 - 10} 128 A10 10 0 0 1 ${W / 2 + 10} 128 L${W / 2 + 10} 150`} className={css.window} />
-            <line x1={W / 2} y1="18" x2={W / 2} y2="-6" className={css.pole} />
-            <path d={`M${W / 2} -6 l24 8 l-24 8 Z`} className={css.flag} />
-          </g>
-
-          {/* the path */}
-          {ahead.length > 1 && <path d={toPath(ahead)} className={css.pathAhead} />}
-          <path d={toPath(walked)} className={css.pathWalked} />
-
-          {/* the start */}
-          <g aria-hidden>
-            <path d={`M20 ${height - 18} Q${W / 2} ${height - 70} ${W - 20} ${height - 18}`} className={css.hill} />
-            <circle cx={start.x} cy={start.y} r={7} className={css.startDot} />
-          </g>
-
-          {nodes.map((n) => {
-            const s = state(n.id);
+      <div className={css.tower}>
+        <svg viewBox="0 0 520 150" className={`${css.roof} ${allClear ? css.roofDone : ''}`} aria-hidden>
+          <line x1="260" y1="46" x2="260" y2="6" className={css.pole} />
+          <path d="M260 6l40 13-40 13z" className={css.flag} />
+          <path d="M150 112L260 44l110 68z" className={css.cone} />
+          <path d="M40 150v-40h44v18h44v-18h44v18h44v-18h88v18h44v-18h44v18h44v-18h44v40z" className={css.battlement} />
+        </svg>
+        <ol className={css.floors} role="list">
+          {FLOORS.map((f) => {
+            const s = state(f.id);
             const isCur = s === 'current';
             const tappable = s !== 'locked';
-            const pillLeft = n.x > W / 2;
             return (
-              <g
-                key={n.id}
+              <li
+                key={f.id}
                 ref={isCur ? currentRef : undefined}
-                transform={`translate(${n.x} ${n.y})`}
-                className={`${css.node} ${css[s]}`}
+                className={`${css.storey} ${css[s]}`}
+                data-section={f.section}
                 role="listitem"
                 {...(tappable
                   ? {
                       tabIndex: 0,
-                      'aria-label': `${t.ui.floor} ${n.id + 1}: ${t.floors[n.id].title}`,
-                      onClick: () => setPreview(n.id),
-                      onKeyDown: (e: React.KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && setPreview(n.id),
+                      'aria-label': `${t.ui.floor} ${f.id + 1}: ${t.floors[f.id].title}`,
+                      onClick: () => setPreview(f.id),
+                      onKeyDown: (e: React.KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && setPreview(f.id),
                     }
-                  : { 'aria-label': `${t.ui.floor} ${n.id + 1}` })}
+                  : { 'aria-label': `${t.ui.floor} ${f.id + 1}` })}
               >
-                {isCur && <circle r={R + 10} className={css.ring} />}
-                <circle r={R} className={css.disc} />
-                <g className={css.icon}>
-                  <FloorIcon icon={FLOORS[n.id].icon} />
-                </g>
-                {s === 'cleared' && (
-                  <g transform={`translate(${R * 0.72} ${-R * 0.72})`}>
-                    <circle r={11} className={css.badge} />
-                    <path d="M-5 0 l3.5 3.5 l6 -7" className={css.badgeCheck} />
-                  </g>
-                )}
-                {isCur && (
-                  <g transform={`translate(${pillLeft ? -R - 16 : R + 16} 0)`} className={css.pill}>
-                    <rect x={pillLeft ? -112 : 0} y={-17} width={112} height={34} rx={17} />
-                    <text x={pillLeft ? -56 : 56} y={6}>
-                      {first ? t.ui.startHere : t.ui.youAreHere}
-                    </text>
-                  </g>
-                )}
-              </g>
+                {isCur && <span className={css.ring} aria-hidden />}
+                <span className={css.no}>{f.id + 1}</span>
+                <span className={css.window}>
+                  <svg viewBox="-20 -20 40 40" width="34" height="34" aria-hidden>
+                    <FloorIcon icon={f.icon} />
+                  </svg>
+                </span>
+                <span className={css.name}>{tappable ? t.floors[f.id].title : '\u00a0'}</span>
+                <span className={css.status}>
+                  {s === 'cleared' && (
+                    <span className={css.done}>
+                      <CheckIcon size={18} />
+                    </span>
+                  )}
+                  {s === 'locked' && <LockIcon size={20} />}
+                  {isCur && (
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onEnter();
+                      }}
+                    >
+                      {canResume ? t.ui.resume : first ? t.ui.startHere : t.ui.start}
+                    </button>
+                  )}
+                </span>
+              </li>
             );
           })}
-        </svg>
+        </ol>
+        <div className={css.ground} aria-hidden>
+          <span className={css.door} />
+        </div>
       </div>
 
       {pf && (
