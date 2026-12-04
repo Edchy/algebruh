@@ -19,4 +19,8 @@ export const f18: Floor = {
   ],
   worked: { kind: 'negAnswer', x: [4, 4], a: [7, 7] },
   generator: { kind: 'negAnswer', x: [1, 9], a: [1, 12] },
+  harder: [
+    { kind: 'negAnswer', x: [5, 20], a: [5, 25] },
+    { kind: 'mix', of: [{ kind: 'negAnswer', x: [10, 40], a: [10, 50] }, { kind: 'twoStep', a: [6, 12], x: [6, 12], b: [10, 40], swap: true }] },
+  ],
 };

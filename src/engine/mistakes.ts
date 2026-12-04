@@ -11,11 +11,12 @@ export type MistakeType =
   | 'minusMinus' // 4 − (−6) → −2 or 2
   | 'mixedTerms' // 2x + 3x + 4 → 9x: numbers added to boxes
   | 'multiplied' // 2x + 3x → 6x: boxes multiplied instead of added
+  | 'storyEquation' // a story written as an equation that does not say the same thing
   | 'arithmeticSlip'; // anything else
 
 export const MISTAKE_TYPES: MistakeType[] = [
   'sameOperation', 'wrongLayer', 'unhelpfulMove', 'stoppedEarly',
-  'forgotBag', 'signSlip', 'minusMinus', 'mixedTerms', 'multiplied', 'arithmeticSlip',
+  'forgotBag', 'signSlip', 'minusMinus', 'mixedTerms', 'multiplied', 'storyEquation', 'arithmeticSlip',
 ];
 
 export type Trap = { value: number; mistake: MistakeType };

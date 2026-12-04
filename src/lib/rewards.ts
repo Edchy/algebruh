@@ -1,7 +1,7 @@
 // Points, streaks and the effects that go with them. Small and local: one number
 // for points and one for answers right in a row.
 import { useSyncExternalStore } from 'react';
-import { play } from './sound';
+import { play, say } from './sound';
 
 const KEY = 'algebra-spire/xp';
 export const XP_PER_RIGHT = 10;
@@ -36,6 +36,7 @@ document.addEventListener('pointerdown', (e) => (last = { x: e.clientX, y: e.cli
 /** An answer came in: sound, points, streak and sparks. */
 export function reward(right: boolean) {
   play(right ? 'right' : 'miss');
+  if (!right) void say('bruh');
   if (!right) return set({ ...state, streak: 0, gain: 0 });
   const streak = state.streak + 1;
   const gain = XP_PER_RIGHT + (streak >= 3 ? STREAK_BONUS : 0);

@@ -17,4 +17,8 @@ export const f07: Floor = {
   ],
   worked: { kind: 'xMinusA', a: [4, 4], b: [10, 10] },
   generator: { kind: 'xMinusA', a: [1, 9], b: [1, 12] },
+  harder: [
+    { kind: 'mix', of: [{ kind: 'xMinusA', a: [5, 20], b: [5, 25] }, { kind: 'xPlusA', x: [5, 25], a: [5, 20], swap: true }] },
+    { kind: 'mix', of: [{ kind: 'xMinusA', a: [15, 60], b: [10, 60] }, { kind: 'xPlusA', x: [15, 60], a: [15, 60], swap: true }] },
+  ],
 };

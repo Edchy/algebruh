@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Hud } from '../components/Effects';
-import { AskIcon, CloseIcon, FlagIcon } from '../components/Icons';
+import { CloseIcon, FlagIcon } from '../components/Icons';
 import { FLOORS, getFloor } from '../content/floors';
-import { generate, type Problem } from '../engine/generators';
+import type { Floor } from '../content/types';
+import { generate, type GeneratorConfig, type Problem } from '../engine/generators';
 import { type Equation, formatEquation } from '../engine/expr';
 import { DOOR_SIZE, PRACTICE_MAX, WARMUP_SIZE, type Action, type Attempt, type Session } from '../state/floorLoop';
 import { lessonFor, watchLength, workedExample } from '../state/store';
@@ -10,6 +11,7 @@ import { fill, useStrings } from '../i18n';
 import { buildContext, stepText } from '../ai/context';
 import type { ChatMessage } from '../ai/client';
 import { AskSheet } from '../components/AskSheet';
+import { MageFace } from '../components/MageFace';
 import { Lesson } from './Lesson';
 import { Watch } from './Watch';
 import { ProblemScreen } from './ProblemScreen';
@@ -22,6 +24,15 @@ type Props = {
   dispatch: (a: Action) => void;
 };
 
+/**
+ * How hard the next problem is. Practice steps up with every right answer in a row and
+ * starts over after a miss; the door starts in the middle and ends at the top; a warm-up stays gentle.
+ */
+function levelOf(floor: Floor, stage: Session['stage'], done: number, streak: number): GeneratorConfig {
+  const level = stage === 'door' ? [0, 1, 1, 2, 2][done] ?? 2 : stage === 'warmup' ? (done < 2 ? 0 : 1) : Math.min(2, streak);
+  return level === 0 ? floor.generator : floor.harder[level - 1];
+}
+
 /** A fresh problem whenever the stage or problem number changes, never the same as the last one. */
 function useProblem(session: Session, lastKey: string | undefined, dispatch: (a: Action) => void): Problem | null {
   const floor = getFloor(session.floorId);
@@ -33,10 +44,11 @@ function useProblem(session: Session, lastKey: string | undefined, dispatch: (a:
 
   useEffect(() => {
     if (!isProblemStage || state?.slot === slot) return;
-    const problem = generate(floor.generator, Math.random, lastKeyRef.current);
+    const problem = generate(levelOf(floor, session.stage, session.done, session.streak), Math.random, lastKeyRef.current);
     setState({ slot, problem });
     dispatch({ type: 'shown', key: problem.key });
-  }, [slot, isProblemStage, state?.slot, floor.generator, dispatch]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slot, isProblemStage, state?.slot, floor, dispatch]);
 
   return isProblemStage && state?.slot === slot ? state.problem : null;
 }
@@ -68,7 +80,7 @@ export function FloorScreen({ session, lastKey, lastAttempt, history, dispatch }
   const reviewing = session.reviewing;
   const [review, setReview] = useState(() => {
     const floors = reviewPlan(session.floorId, history);
-    return { floors, i: 0, problems: floors.map((id) => generate(getFloor(id).generator, Math.random)) };
+    return { floors, i: 0, problems: floors.map((id) => generate(getFloor(id).harder[0], Math.random)) };
   });
   const inReview = review.i < review.floors.length && session.stage === 'learn' && session.card === 0 && !reviewing && session.replay === 0;
   const inLesson = session.stage === 'learn' || reviewing;
@@ -151,6 +163,8 @@ export function FloorScreen({ session, lastKey, lastAttempt, history, dispatch }
         onNext={() => dispatch({ type: 'nextProblem' })}
         onAskWhy={stage === 'door' ? undefined : () => setAsk({ autoAsk: t.ui.chipWhyNot })}
         onEquation={setSolving}
+        // Every third practice problem, starting with the first, he checks his own answer.
+        check={stage === 'practice' && session.done % 3 === 0}
       />
     );
   }
@@ -160,16 +174,17 @@ export function FloorScreen({ session, lastKey, lastAttempt, history, dispatch }
   const isProblem = !inLesson && (session.stage === 'practice' || session.stage === 'warmup');
   const missed = isProblem && problem && lastAttempt?.problemKey === problem.key && !lastAttempt.correct;
   const chips = isProblem
-    ? [...(missed ? [t.ui.chipWhyNot] : []), t.ui.chipHint, t.ui.chipSimpler]
-    : [t.ui.chipSimpler, t.ui.chipExample, t.ui.chipWhy];
+    ? missed
+      ? [t.ui.chipWhyNot, t.ui.chipHint]
+      : [t.ui.chipHint, t.ui.chipSimpler]
+    : [t.ui.chipSimpler];
   const fallbacks = isProblem ? ft.hints : [ft.idea, ...ft.hints];
   const actions: { label: string; onClick: () => void }[] = [];
   const close = () => setAsk(null);
-  if (session.stage === 'warmup' && !reviewing) actions.push({ label: t.ui.showLessonAgain, onClick: () => (close(), dispatch({ type: 'showLessonAgain' })) });
-  if (floor.id === 0) actions.push({ label: t.ui.newWay, onClick: () => (close(), dispatch({ type: 'drop' })) });
-  else if (!reviewing) actions.push({ label: t.ui.warmDown, onClick: () => (close(), dispatch({ type: 'drop' })) });
+  if (isProblem) actions.push({ label: t.ui.showLessonAgain, onClick: () => (close(), dispatch({ type: 'showLessonAgain' })) });
+  if (floor.id > 0 && !reviewing) actions.push({ label: t.ui.warmDown, onClick: () => (close(), dispatch({ type: 'drop' })) });
 
-  const reviewIntro = inReview ? fill(t.ui.reviewIntro, { n: review.floors[review.i] + 1, title: t.floors[review.floors[review.i]].title }) : null;
+  const reviewIntro = inReview ? fill(t.ui.reviewIntro, { n: review.floors[review.i] + 1, title: t.floors[review.floors[review.i]].about }) : null;
   const intro = reviewIntro ?? (session.done === 0 && !reviewing && (session.stage === 'door' || session.stage === 'warmup') ? t.stageIntro[session.stage] : null);
 
   return (
@@ -187,7 +202,7 @@ export function FloorScreen({ session, lastKey, lastAttempt, history, dispatch }
         <Hud />
         {canAsk ? (
           <button type="button" className="askBtn" onClick={() => setAsk({})}>
-            <AskIcon size={20} />
+            <MageFace size={32} />
             {t.ui.ask}
           </button>
         ) : (

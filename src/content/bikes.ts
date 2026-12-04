@@ -4,6 +4,13 @@
  * Texts live in i18n under bikes.cards[key].
  */
 
+/**
+ * The floor the module belongs to: "Bags on the scale". Its riddle needs x, collecting
+ * boxes and opening bags, and this is the first floor where all three have been taught.
+ * Passing that floor's door opens the module.
+ */
+export const BIKES_FLOOR = 14;
+
 export type BikePic =
   /** Bikes drawn one by one; mark = the third wheel of each tricycle stands out. */
   | { kind: 'bikes'; two: number; three: number; mark?: boolean }

@@ -4,7 +4,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 32px;
+  gap: 28px;
+  overflow: hidden;
   padding: 24px;
   text-align: center;
 }
@@ -39,13 +40,120 @@
 @keyframes up { from { top: 119px; } to { top: 28px; } }
 @keyframes down { from { top: 28px; } to { top: 119px; } }
 
-.line { font-size: 24px; font-weight: 600; max-width: 22ch; margin: 0; }
+.words { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.line { font-size: 24px; font-weight: 700; max-width: 28ch; margin: 0; text-wrap: balance; }
+.words { gap: 14px; }
+.next { display: flex; align-items: center; gap: 14px; min-width: 340px; max-width: 420px; padding: 10px 12px 10px 10px; border-radius: 16px; background: var(--wall); box-shadow: inset 0 0 0 1.5px rgb(23 24 26 / 0.1), 0 3px 0 var(--wall-deep); text-align: left; }
+.nextNo { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: var(--good); box-shadow: 0 3px 0 var(--good-deep); color: #fff; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.nextText { flex: 1; display: flex; flex-direction: column; line-height: 1.2; }
+.nextTitle { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+.nextLabel { margin-top: 2px; font-size: 15px; font-weight: 600; color: rgb(23 24 26 / 0.72); }
+.nextIcon { flex: none; width: 48px; height: 48px; padding: 6px; border-radius: 10px; background: #fffdf6; box-shadow: inset 0 0 0 3px #9a7443; color: #3a2c17; }
+.screen .go { min-width: 200px; min-height: 56px; font-size: 19px; }
+/* after a card: the words and the button wait until it has turned over */
+.late { animation: after 420ms cubic-bezier(0.16, 1, 0.3, 1) 1500ms both; }
+.go.late { animation-delay: 1700ms; }
+@keyframes after { from { opacity: 0; transform: translateY(10px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .marker { animation-duration: 1ms; animation-delay: 0ms; }
 }
 
-.won { display: flex; flex-direction: column; align-items: center; gap: 12px; animation: wonIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-.wonLine { margin: 0; font-size: 20px; font-weight: 800; color: var(--good); }
-@keyframes wonIn { from { transform: translateY(24px) scale(0.9); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .won { animation: none; } }
+.won { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.stage { position: relative; perspective: 1100px; animation: land 480ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes land { from { transform: translateY(-46px) scale(0.72) rotate(-7deg); opacity: 0; } }
+/* slow gold rays behind the card once it has turned */
+/* the rays take the colour of how rare the card is, and grow with it */
+.won { --ray: rgb(139 143 150 / 0.16); --name: var(--ink); }
+.won[data-rarity='uncommon'] { --ray: rgb(22 128 60 / 0.2); --name: var(--good); }
+.won[data-rarity='rare'] { --ray: rgb(37 99 235 / 0.22); --name: var(--blue); }
+.won[data-rarity='epic'] { --ray: rgb(139 63 217 / 0.3); --name: #8b3fd9; --big: 1.25; }
+.won[data-rarity='mythic'] { --ray: rgb(209 38 79 / 0.32); --name: #d1264f; --big: 1.45; }
+.won[data-rarity='legendary'] { --ray: rgb(227 154 18 / 0.42); --name: var(--gold-ink); --big: 1.7; }
+.rays {
+  position: absolute; left: 50%; top: 50%; width: 620px; height: 620px; margin: -310px 0 0 -310px; border-radius: 50%; pointer-events: none; scale: var(--big, 1);
+  background: repeating-conic-gradient(from 0deg, var(--ray) 0 9deg, transparent 9deg 22deg);
+  mask-image: radial-gradient(circle, #000 28%, transparent 68%); -webkit-mask-image: radial-gradient(circle, #000 28%, transparent 68%);
+  animation: raysIn 700ms ease-out 1050ms both, turn 26s linear 1050ms infinite; will-change: transform;
+}
+@keyframes raysIn { from { opacity: 0; } }
+@keyframes turn { to { transform: rotate(360deg); } }
+.flip { position: relative; transform-style: preserve-3d; animation: flip 820ms cubic-bezier(0.3, 0.1, 0.2, 1) 560ms both; }
+@keyframes flip { from { transform: rotateY(180deg) scale(1); } 60% { transform: rotateY(-12deg) scale(1.06); } to { transform: rotateY(0deg) scale(1); } }
+.face { position: relative; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; overflow: hidden; }
+.faceBack { position: absolute; inset: 0; transform: rotateY(180deg); }
+/* a band of light crossing the front */
+.face:first-child::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.75) 50%, transparent 62%);
+  transform: translateX(-120%); animation: shine 800ms ease-out 1280ms both;
+}
+@keyframes shine { to { transform: translateX(120%); } }
+.wonLine { position: relative; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; color: var(--name); animation: name 460ms cubic-bezier(0.16, 1, 0.3, 1) 1250ms both; }
+@keyframes name { from { opacity: 0; transform: scale(0.7); } 60% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) {
+  .stage, .flip, .wonLine, .late, .rays, .face:first-child::after { animation: none; }
+  .face:first-child::after { display: none; }
+}
+
+/* ---------- the secret card ---------- */
+.ultimate {
+  position: relative; min-height: 100dvh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: 24px; text-align: center;
+  background: radial-gradient(ellipse 120% 70% at 50% 110%, #7a1a05 0, #2a0a12 45%, #08050d 100%); color: #fff;
+  animation: quake 2.5s linear both; will-change: transform;
+}
+/* the whole screen shakes until the card has turned, hardest at the hit */
+@keyframes quake {
+  0%, 100% { transform: none; }
+  4% { transform: translate(-2px, 1px); } 8% { transform: translate(2px, -2px); } 12% { transform: translate(-3px, 2px); } 16% { transform: translate(3px, 1px); }
+  20% { transform: translate(-4px, -2px); } 24% { transform: translate(4px, 3px); } 28% { transform: translate(-5px, 2px); } 32% { transform: translate(5px, -3px); }
+  36% { transform: translate(-6px, 3px); } 40% { transform: translate(6px, 2px); } 44% { transform: translate(-7px, -4px); } 48% { transform: translate(8px, 4px); }
+  52% { transform: translate(-9px, 3px); } 56% { transform: translate(10px, -5px); } 60% { transform: translate(-12px, 5px); } 64% { transform: translate(14px, 4px) rotate(0.4deg); }
+  68% { transform: translate(-22px, -10px) rotate(-0.8deg); } 72% { transform: translate(20px, 12px) rotate(0.8deg); } 76% { transform: translate(-14px, 6px) rotate(-0.5deg); }
+  82% { transform: translate(9px, -5px); } 88% { transform: translate(-5px, 3px); } 94% { transform: translate(2px, -1px); }
+}
+.fire { position: absolute; inset: 0; pointer-events: none; }
+.fire i {
+  position: absolute; bottom: -90px; aspect-ratio: 1 / 1.5; margin-left: -50px; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 72%, #fff3b0 0, #ffb21e 26%, #ff5a0a 54%, rgb(180 20 0 / 0) 74%);
+  opacity: 0; animation: flame ease-out infinite; will-change: transform, opacity;
+}
+@keyframes flame {
+  0% { opacity: 0; transform: translateY(0) scale(0.7); }
+  18% { opacity: 0.95; }
+  100% { opacity: 0; transform: translateY(-64vh) scale(0.25) rotate(8deg); }
+}
+.flash { position: absolute; inset: 0; background: #fff; pointer-events: none; opacity: 0; animation: flash 1100ms ease-out 1700ms both; }
+@keyframes flash { 0% { opacity: 0; } 8% { opacity: 1; } 100% { opacity: 0; } }
+.ultStage { position: relative; animation: rise 1700ms cubic-bezier(0.5, 0, 0.9, 0.4) both; }
+@keyframes rise { from { transform: translateY(70vh) scale(0.5) rotate(-14deg); } 70% { transform: translateY(0) scale(0.9) rotate(3deg); } to { transform: translateY(0) scale(1) rotate(0deg); } }
+/* flat spin: the card narrows to its edge and opens again, quicker each time */
+.ultBack { animation: spin 1750ms cubic-bezier(0.6, 0, 1, 0.5) both; }
+@keyframes spin {
+  0% { transform: scaleX(1); } 22% { transform: scaleX(0.04); } 40% { transform: scaleX(1); } 54% { transform: scaleX(0.04); } 66% { transform: scaleX(1); }
+  76% { transform: scaleX(0.04); } 84% { transform: scaleX(1); } 91% { transform: scaleX(0.04); } 96% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(0.04); opacity: 0; }
+}
+.ultFront { position: absolute; inset: 0; display: grid; place-items: center; animation: punch 1200ms cubic-bezier(0.16, 1, 0.3, 1) 1720ms both; }
+@keyframes punch { 0% { opacity: 0; transform: scale(0.4); } 12% { opacity: 1; } 55% { transform: scale(1.3); } 100% { opacity: 1; transform: scale(1.14); } }
+.ring { position: absolute; left: 50%; top: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%; border: 6px solid #ffd76a; opacity: 0; pointer-events: none; animation: shock 1400ms cubic-bezier(0.16, 1, 0.3, 1) 1720ms both; }
+.ring:nth-child(2) { animation-delay: 1900ms; border-color: #ff7a18; }
+.ring:nth-child(3) { animation-delay: 2120ms; border-color: #fff; border-width: 3px; }
+@keyframes shock { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(7); } }
+.ultRays {
+  position: absolute; left: 50%; top: 50%; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgb(255 200 80 / 0.5) 0 6deg, transparent 6deg 18deg);
+  mask-image: radial-gradient(circle, #000 14%, transparent 62%); -webkit-mask-image: radial-gradient(circle, #000 14%, transparent 62%);
+  animation: raysIn 900ms ease-out 1750ms both, turn 18s linear 1750ms infinite; will-change: transform;
+}
+.ultWords { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 26px; }
+.ultTitle {
+  margin: 0; font-size: clamp(30px, 5vw, 52px); font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd76a;
+  text-shadow: 0 2px 0 #8a3b00, 0 0 34px rgb(255 140 30 / 0.8); animation: slam 700ms cubic-bezier(0.16, 1, 0.3, 1) 2900ms both;
+}
+@keyframes slam { from { opacity: 0; transform: scale(2.6); letter-spacing: 0.5em; } }
+.ultLine { margin: 0 0 14px; font-size: 20px; font-weight: 600; color: #f3d9b8; animation: after 600ms cubic-bezier(0.16, 1, 0.3, 1) 3700ms both; }
+.ultWords .go { animation: after 500ms cubic-bezier(0.16, 1, 0.3, 1) 5200ms both; }
+@media (prefers-reduced-motion: reduce) {
+  .ultimate, .ultStage, .ultFront, .ultTitle, .ultLine, .ultWords .go, .ultRays { animation: none; }
+  .fire, .flash, .ring, .ultBack { display: none; }
+}

@@ -1,0 +1,127 @@
+/* The drawn tower: a dark stone wizard's tower at night, lit from inside. Layout belongs to the screen that uses it. */
+
+/* every drawn piece of the world goes through the pixel filter in index.html */
+.roof, .base, .far, .near, .mage { filter: url(#pixel); }
+.room { display: block; height: auto; overflow: visible; transition: transform var(--quick) var(--ease); }
+
+/* wallpaper and panelling take the colour of the floor's part of algebra: [data-section] in styles.css */
+
+.pillarL { fill: #4a4f66; }
+.pillarR { fill: #3b4057; }
+.mortar { fill: none; stroke: rgb(0 0 0 / 0.38); stroke-width: 1.5; }
+.back { fill: var(--room); }
+.stripe { fill: none; stroke: rgb(0 0 0 / 0.14); stroke-width: 8; }
+.panel { fill: var(--room-deep); }
+.rail { stroke: rgb(255 220 150 / 0.28); stroke-width: 3; }
+.planks { fill: #4a3524; }
+.ceiling { fill: rgb(0 0 0 / 0.4); }
+.frame { fill: #1d1a26; stroke: #b08a3c; stroke-width: 4; }
+.emblem { color: #f1d9a0; }
+.gold { color: #f5a524; fill: #ffc94d; filter: drop-shadow(0 1px 1px rgb(120 70 0 / 0.4)); }
+.iron { fill: none; stroke: #14101a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.torch { fill: none; stroke: #2a1c10; stroke-width: 5; stroke-linecap: square; }
+/* live flames: they lean and stretch a little, each on its own beat */
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 0.9s steps(1) infinite; }
+.flameOuter { fill: #ff9a2e; }
+.flameCore { fill: #fff0a8; }
+/* in steps, like a sprite with four frames */
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  25% { transform: scale(0.85, 1.2) skewX(-8deg); }
+  50% { transform: scale(1.1, 0.85) skewX(5deg); }
+  75% { transform: scale(0.9, 1.15) skewX(9deg); }
+}
+.glow { fill: rgb(255 150 50 / 0.2); }
+.hatch { fill: #120d0a; }
+.ladder { fill: none; stroke: #5b3d22; stroke-width: 5; stroke-linecap: round; }
+.rung { fill: none; stroke: #6f4c2b; stroke-width: 4; stroke-linecap: round; }
+.dark { fill: rgb(6 6 16 / 0.82); }
+.lockMark { color: rgb(200 190 255 / 0.5); }
+.slab { fill: #2a2d3d; }
+.slabLight { stroke: #5a5f78; stroke-width: 2; stroke-linecap: round; }
+.plaque { fill: #2a2433; stroke: #b08a3c; stroke-width: 1.5; }
+.plaqueNo { font: 800 15px var(--font); fill: #f1d9a0; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.room[data-state='current'] .plaque { fill: var(--good); stroke: var(--good-deep); }
+.room[data-state='current'] .plaqueNo { fill: #fff; }
+.room[data-state='locked'] .plaque { fill: #23242e; stroke: #4a4f66; }
+.room[data-state='locked'] .plaqueNo { fill: #7d8096; }
+
+.footShadow { fill: rgb(0 0 0 / 0.4); }
+.dweller { animation: bob 2.2s ease-in-out infinite; }
+@keyframes bob { 50% { translate: 0 -4px; } }
+
+/* ---------- roof ---------- */
+.roof { display: block; height: auto; overflow: visible; filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.5)); }
+.pole { stroke: #14101a; stroke-width: 6; stroke-linecap: square; }
+.flag { transform-origin: 180px -123px; animation: wave 1.8s steps(1) infinite; }
+.banner { fill: #b0263c; }
+.bannerTrim { fill: none; stroke: #e39a12; stroke-width: 3; }
+.shades { fill: #0b0812; }
+.glint { fill: #fff; }
+.slit { fill: #0e0c18; }
+.finial { fill: #e39a12; }
+.merlon { fill: #2a2d3d; }
+.roofDone .banner { fill: #e39a12; }
+.roofDone .bannerTrim { stroke: #fff3b0; }
+@keyframes wave { 0%, 100% { transform: none; } 33% { transform: skewY(-5deg) scaleX(0.95); } 66% { transform: skewY(4deg) scaleX(0.97); } }
+.tiles { fill: #3b2a5c; }
+.tileEdge { fill: none; stroke: #1f1433; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.tileRow { fill: none; stroke: rgb(0 0 0 / 0.36); stroke-width: 3; stroke-dasharray: 18 6; }
+.atticFrame { fill: #b08a3c; }
+.atticOff { fill: #0e0c18; }
+.atticOn { fill: #7df9ff; }
+.atticBars { stroke: #b08a3c; stroke-width: 3; }
+
+/* ---------- footing and ground ---------- */
+/* The parent must be a stacking context: the far hill sits behind everything in it. */
+.foot { position: relative; flex: none; pointer-events: none; }
+.base { position: relative; display: block; width: 100%; height: auto; }
+.far, .near { position: absolute; left: 50%; width: 4000px; max-width: none; margin-left: -2000px; overflow: visible; }
+.far { bottom: -40px; height: 240px; z-index: -1; }
+.near { top: calc(100% - 10px); height: 170px; z-index: 1; }
+
+.footing { fill: #3b4057; }
+.doorFrame { fill: #5a5f78; }
+.doorWood { fill: #3a2616; }
+.doorSplit { stroke: #1e130a; stroke-width: 2.5; }
+.knob { fill: #e39a12; }
+.lanternGlow { fill: rgb(255 170 70 / 0.35); }
+
+/* the moon, low behind the far hill */
+.sun { fill: #f1eed8; }
+.hillFar { fill: #2a4656; }
+.hillNear { fill: #1b3540; }
+.hillFront { fill: #11252e; }
+.shade { fill: rgb(0 0 0 / 0.38); }
+.trunk { fill: #1a1410; }
+.trunkFar { fill: #1c2b33; }
+.leaf { fill: #0e2a2a; }
+.leafFar { fill: #1f3a47; }
+.leafLight { fill: rgb(170 215 255 / 0.1); }
+.crystal { fill: #7df9ff; }
+.crystalGlow { fill: rgb(125 249 255 / 0.22); }
+.path { fill: #4c4a52; }
+.pathEdge { fill: none; stroke: rgb(0 0 0 / 0.4); stroke-width: 2; stroke-linecap: round; }
+.step { stroke: #2a2d3d; stroke-width: 5; stroke-linecap: round; }
+
+/* ---------- cloud ---------- */
+/* night mist */
+.cloud { position: absolute; width: 260px; height: 34px; border-radius: 30px; background: #9aa6e6; opacity: 0.22; filter: blur(14px); animation: drift 38s ease-in-out infinite alternate; }
+.cloud:nth-of-type(even) { animation-duration: 52s; animation-direction: alternate-reverse; }
+.cloud::before, .cloud::after { content: ''; position: absolute; background: #9aa6e6; border-radius: 50%; display: none; }
+.cloud::before { width: 70px; height: 70px; left: 26px; top: -34px; }
+.cloud::after { width: 52px; height: 52px; left: 84px; top: -20px; }
+@keyframes drift { to { translate: 60px 0; } }
+
+@media (prefers-reduced-motion: reduce) { .cloud, .flag, .dweller, .flame { animation: none; } }
+
+/* who stands in the room he is on: a hooded mage with a staff */
+.cloak { fill: #2a1a4a; stroke: #14101a; stroke-width: 2.5; stroke-linejoin: round; }
+.cloakTrim { fill: none; stroke: #e39a12; stroke-width: 2.5; stroke-linecap: round; }
+.hood { fill: #120b24; }
+.eyes { fill: #7df9ff; }
+.staff { stroke: #5b3d22; stroke-width: 4; stroke-linecap: round; }
+.orb { fill: #7df9ff; }
+.orbGlow { fill: rgb(125 249 255 / 0.3); animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse { 50% { transform: scale(1.25); opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .orbGlow { animation: none; } }

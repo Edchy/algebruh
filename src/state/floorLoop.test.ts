@@ -19,6 +19,30 @@ function atStage(floor: number, stage: 'learn' | 'watch' | 'practice' | 'door' |
   };
 }
 
+describe('going back to an earlier floor', () => {
+  const reduce = makeReducer({ topFloor: 19, cardCount: () => 3, stepCount: () => 3 });
+  const at = (currentFloor: number, highestFloor: number): State => ({ ...initialState, progress: { ...initialState.progress, currentFloor, highestFloor } });
+
+  it('opens a cleared floor from its lesson and keeps the highest floor', () => {
+    const s = reduce(at(5, 5), { type: 'goto', floor: 2 });
+    expect(s.view).toBe('floor');
+    expect(s.session?.floorId).toBe(2);
+    expect(s.session?.stage).toBe('learn');
+    expect(s.progress.currentFloor).toBe(2);
+    expect(s.progress.highestFloor).toBe(5);
+  });
+
+  it('lets him jump back up to the highest floor he has reached', () => {
+    const s = reduce(at(2, 5), { type: 'goto', floor: 5 });
+    expect(s.progress.currentFloor).toBe(5);
+  });
+
+  it('refuses a floor he has not reached', () => {
+    const before = at(2, 5);
+    expect(reduce(before, { type: 'goto', floor: 6 })).toBe(before);
+  });
+});
+
 describe('learn and watch', () => {
   it('enter starts a new floor at Learn', () => {
     const s = run(initialState, { type: 'enter' });
@@ -88,7 +112,7 @@ describe('the door', () => {
     expect(s.progress.currentFloor).toBe(4);
     expect(s.progress.highestFloor).toBe(4);
     expect(s.session?.stage).toBe('learn');
-    expect(s.transition).toEqual({ kind: 'climb', from: 3, to: 4 });
+    expect(s.transition).toEqual({ kind: 'climb', from: 3, to: 4, won: true });
   });
 
   it('climbs on 5 of 5', () => {
@@ -163,6 +187,17 @@ describe('warm-up', () => {
     s = run(s, ...answers(false, false, false, false, false)); // door
     expect(s.progress.currentFloor).toBe(3);
     expect(s.progress.returnTo).toBe(4);
+  });
+
+  it('can show the lesson again during practice without losing progress', () => {
+    let s = atStage(2, 'practice');
+    s = run(s, ...answers(true, true), { type: 'showLessonAgain' });
+    expect(s.session?.reviewing).toBe(true);
+    s = run(s, { type: 'nextCard' }, { type: 'nextCard' }, { type: 'nextCard' }, { type: 'nextCard' });
+    expect(s.session?.reviewing).toBe(false);
+    expect(s.session?.stage).toBe('practice');
+    expect(s.session?.done).toBe(2);
+    expect(s.session?.correct).toBe(2);
   });
 
   it('can show the lesson again, then go back to the warm-up problems', () => {

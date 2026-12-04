@@ -8,6 +8,16 @@
     <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
+    <!-- Turns the drawn tower world into pixel art: one colour is picked in every 3x3 square and spread over it. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter id="pixel" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feFlood x="1" y="1" width="1" height="1" />
+        <feComposite x="0" y="0" width="3" height="3" />
+        <feTile result="grid" />
+        <feComposite in="SourceGraphic" in2="grid" operator="in" />
+        <feMorphology operator="dilate" radius="1" />
+      </filter>
+    </svg>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

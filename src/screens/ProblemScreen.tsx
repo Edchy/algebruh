@@ -24,6 +24,8 @@ type Props = {
   /** What to say after a right answer (varies, so it never feels canned). */
   praise?: string;
   onEquation?: (eq: Equation) => void;
+  /** Solve mode: he checks the answer himself after solving. */
+  check?: boolean;
 };
 
 type Feedback = { correct: true } | { correct: false; mistake: MistakeType };

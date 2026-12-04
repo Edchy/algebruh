@@ -17,7 +17,7 @@ export type Visual =
   | { kind: 'book' }
   /** A speech bubble; its text is floors[id].bubbles[i] in i18n. */
   | { kind: 'bubble'; i: number }
-  /** A row of trading cards, packs and signs, read left to right. */
+  /** A row of coins, chests and signs, read left to right. */
   | { kind: 'cardRow'; parts: CardPart[] }
   /** al-Khwarizmi (a drawing: nobody knows what he looked like). */
   | { kind: 'portrait' }
@@ -30,14 +30,14 @@ export type Visual =
   | { kind: 'numberLine'; start: number; by?: number; count?: number; from?: number; to?: number };
 
 /**
- * cards: a fan of n cards (new = they pop in, gone = taken away, faded).
- * pack: a closed card pack showing its label ('?' or a number).
- * hidden: a face-down card with a ?, for cards you did not see.
+ * coins: a row of n gold coins (new = they pop in, gone = taken away, faded).
+ * chest: a locked treasure chest showing its label ('?' or a number).
+ * hidden: a few greyed coins with a ?, for coins you did not see.
  * A plain string is a sign or a number: '+', '−', '=', '6'.
  */
 export type CardPart =
-  | { cards: number; tone?: 'new' | 'gone' }
-  | { pack: string }
+  | { coins: number; tone?: 'new' | 'gone' }
+  | { chest: string }
   | { hidden: true }
   /** Closed boxes (each hides x), marbles (plain numbers), and paper bags holding one box + marbles. */
   | { boxes: number; tone?: 'new' | 'gone' }
@@ -74,6 +74,8 @@ export type Floor = {
   /** A fixed worked example: a generator with single-value ranges. */
   worked: GeneratorConfig;
   generator: GeneratorConfig;
+  /** The next two steps up: after each right answer in a row the problems get harder and change form. */
+  harder: [GeneratorConfig, GeneratorConfig];
   /** Allow typing a minus sign on the number pad (Section D only). */
   negatives?: boolean;
 };

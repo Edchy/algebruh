@@ -214,56 +214,56 @@ export function Bubble({ text }: { text: string }) {
   );
 }
 
-/** One trading card: a framed front with a star, or a face-down back with a ?. */
-function TradingCard({ x, back, tone, i }: { x: number; back?: boolean; tone?: 'new' | 'gone'; i: number }) {
+/** One gold coin: an ink ring, a gold face and an inner rim. `unseen` is a grey coin nobody has counted. */
+function Coin({ x, unseen, tone, i }: { x: number; unseen?: boolean; tone?: 'new' | 'gone'; i: number }) {
   // The position sits on an outer group so the animation's transform cannot move it.
   return (
     <g transform={`translate(${x} 0)`}>
       <g className={tone === 'new' ? css.pop : tone === 'gone' ? css.gone : undefined} style={tone ? { animationDelay: `${i * 110}ms` } : undefined}>
-        <rect x="0" y="4" width="46" height="64" rx="6" className={back ? css.cardBack : css.cardFront} />
-        {back ? (
-          <text x="23" y="48" className={css.cardQ}>
-            ?
-          </text>
-        ) : (
-          <>
-            <rect x="5" y="9" width="36" height="30" rx="3" className={css.cardWindow} />
-            <path d="M13 13 l2.6 5.2 5.7 .7 -4.2 3.9 1.1 5.6 -5.2 -2.8 -5.2 2.8 1.1 -5.6 -4.2 -3.9 5.7 -.7 z" className={css.cardStar} />
-            <line x1="8" y1="48" x2="38" y2="48" className={css.cardLine} />
-            <line x1="8" y1="57" x2="30" y2="57" className={css.cardLine} />
-          </>
-        )}
+        <circle cx="24" cy="26" r="21" className={unseen ? css.coinUnseen : css.coin} />
+        {!unseen && <circle cx="24" cy="26" r="13.5" className={css.coinRim} />}
       </g>
     </g>
   );
 }
 
-/** A sealed card pack with crimped ends and a label in the middle. */
-function Pack({ label }: { label: string }) {
-  // Crimped ends: a zigzag along the top (left to right) and bottom (right to left).
-  const xs = [4, 12, 20, 28, 36, 44, 52];
-  const top = xs.map((x, i) => `L${x} ${i % 2 ? 2 : 8}`).join(' ');
-  const bottom = [...xs].reverse().map((x, i) => `L${x} ${i % 2 ? 98 : 92}`).join(' ');
+/** A locked treasure chest: a curved lid, two iron bands, a lock, and a label on the front. */
+function Chest({ label }: { label: string }) {
   return (
-    <svg viewBox="-2 -2 60 104" width={84} className={css.svg}>
-      <path d={`M4 8 ${top} L52 92 ${bottom} Z`} className={css.pack} />
-      <line x1="4" y1="18" x2="52" y2="18" className={css.packSeam} />
-      <line x1="4" y1="82" x2="52" y2="82" className={css.packSeam} />
-      <text x="28" y="63" className={label === '?' ? css.packQ : css.packNumber}>
+    <svg viewBox="-2 -2 124 104" width={150} className={css.svg}>
+      <path d="M6 42 V30 C6 12 22 4 60 4 C98 4 114 12 114 30 V42 Z" className={css.chest} />
+      <rect x="6" y="42" width="108" height="56" rx="5" className={css.chest} />
+      <path d="M28 7.5 V98 M92 7.5 V98" className={css.chestBand} />
+      <rect x="51" y="33" width="18" height="20" rx="4" className={css.chestLock} />
+      <text x="60" y="88" className={label === '?' ? css.chestQ : css.chestNumber}>
         {label}
       </text>
     </svg>
   );
 }
 
-function Fan({ n, tone, back }: { n: number; tone?: 'new' | 'gone'; back?: boolean }) {
-  const step = 24; // each card shows its star, so the cards can be counted
-  const w = 46 + (n - 1) * step;
+function CoinRow({ n, tone }: { n: number; tone?: 'new' | 'gone' }) {
+  const step = 30; // each coin shows most of its face, so the coins can be counted
+  const w = 48 + (n - 1) * step;
   return (
-    <svg viewBox={`-2 0 ${w + 4} 72`} width={(w + 4) * 1.5} className={css.svg}>
+    <svg viewBox={`0 0 ${w} 52`} width={w * 1.3} className={css.svg}>
       {Array.from({ length: n }, (_, i) => (
-        <TradingCard key={i} x={i * step} back={back} tone={tone} i={i} />
+        <Coin key={i} x={i * step} tone={tone} i={i} />
       ))}
+    </svg>
+  );
+}
+
+/** Coins you did not see: three grey ones behind a question mark. */
+function HiddenCoins() {
+  return (
+    <svg viewBox="0 0 92 52" width={92 * 1.3} className={css.svg}>
+      {[0, 22, 44].map((x, i) => (
+        <Coin key={i} x={x} unseen i={i} />
+      ))}
+      <text x="46" y="39" className={css.coinQ}>
+        ?
+      </text>
     </svg>
   );
 }
@@ -273,10 +273,10 @@ export function CardRow({ parts }: { parts: CardPart[] }) {
     .map((p) =>
       typeof p === 'string'
         ? p
-        : 'cards' in p
-          ? `${p.cards}`
-          : 'pack' in p
-            ? p.pack
+        : 'coins' in p
+          ? `${p.coins}`
+          : 'chest' in p
+            ? p.chest
             : 'boxes' in p
               ? `${p.boxes}x`
               : 'bags' in p
@@ -293,10 +293,10 @@ export function CardRow({ parts }: { parts: CardPart[] }) {
           <span key={i} className={css.cardSign}>
             {p}
           </span>
-        ) : 'cards' in p ? (
-          <Fan key={i} n={p.cards} tone={p.tone} />
-        ) : 'pack' in p ? (
-          <Pack key={i} label={p.pack} />
+        ) : 'coins' in p ? (
+          <CoinRow key={i} n={p.coins} tone={p.tone} />
+        ) : 'chest' in p ? (
+          <Chest key={i} label={p.chest} />
         ) : 'boxes' in p ? (
           <SmallBoxes key={i} n={p.boxes} tone={p.tone} />
         ) : 'bags' in p ? (
@@ -304,7 +304,7 @@ export function CardRow({ parts }: { parts: CardPart[] }) {
         ) : 'marbles' in p ? (
           <Marbles key={i} n={p.marbles} tone={p.tone} />
         ) : (
-          <Fan key={i} n={1} back />
+          <HiddenCoins key={i} />
         ),
       )}
     </div>

@@ -18,6 +18,24 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* The pixel face: for everything that belongs to the tower world (signs, the map bar, cards). */
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/pixelify-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/pixelify-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --bg: #ffffff;
   --paper: #ffffff;
@@ -46,6 +64,7 @@
   --warm-edge: #dcdddf;
 
   --font: 'Figtree', ui-rounded, system-ui, sans-serif;
+  --pixel: 'Pixelify Sans', 'Figtree', ui-rounded, system-ui, sans-serif;
   --slow: 280ms;
   --quick: 120ms;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -58,8 +77,17 @@
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
 
+/* Each part of algebra has its colour: the wallpaper of its rooms, and anything that names one of its floors. */
+[data-section='why'] { --wall: #ffe7a0; --wall-deep: #f4c95a; --room: #6b3a1a; --room-deep: #47240f; }
+[data-section='box'] { --wall: #ffc9b8; --wall-deep: #f29a80; --room: #8a3528; --room-deep: #5e2118; }
+[data-section='balance'] { --wall: #bcd3ff; --wall-deep: #8aaef5; --room: #2b4a8f; --room-deep: #1b3166; }
+[data-section='boxes'] { --wall: #b9ebcb; --wall-deep: #7fd09e; --room: #1f6b4a; --room-deep: #124a31; }
+[data-section='belowZero'] { --wall: #d9c9ff; --wall-deep: #b198f2; --room: #4f2f8a; --room-deep: #351d63; }
+
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }
+/* the play screen's top beam is as wide as the window, scrollbar included */
+html, body { overflow-x: clip; }
 body {
   font-family: var(--font);
   font-size: 18px;
@@ -120,26 +148,45 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
   min-height: 100dvh;
   max-width: 760px;
   margin: 0 auto;
-  padding: 12px 20px 24px;
+  --floor-top: 12px; --beam: 62px;
+  position: relative;
+  padding: var(--floor-top) 20px 24px;
   display: flex;
   flex-direction: column;
 }
-.playTop { display: flex; align-items: center; gap: 16px; min-height: 56px; }
-/* A chunky bar that fills with green, with a flag at the finish. */
-.progress { position: relative; flex: 1; height: 16px; border-radius: 8px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); }
-.progress > span { position: relative; display: block; height: 100%; min-width: 16px; border-radius: 8px; background: var(--good); transition: width 520ms var(--ease); }
-.progress > span::before { content: ''; position: absolute; left: 7px; right: 7px; top: 3.5px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.35); }
-.progress > span::after { content: ''; position: absolute; right: -3px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #fff; border: 4px solid var(--good); box-shadow: 0 2px 6px rgb(22 128 60 / 0.3); }
-.progressFlag { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); margin-left: -6px; }
-.askBtn {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 40px; padding: 0 14px; border-radius: 20px;
-  border: 1.5px solid var(--line); background: var(--paper); color: var(--ink);
-  font-size: 15px; font-weight: 600;
-  transition: background var(--quick) ease;
+/* The top of a play screen is a beam of the tower: the same dark stone and brass edge as the map's bar,
+   across the whole window. Everything under it is the white desk. Chips and icons read these
+   variables, so they turn dark here too. */
+.playTop {
+  --surface: rgb(255 255 255 / 0.09); --line: rgb(255 255 255 / 0.16); --ink: #fff; --ink-soft: #d8d2e6;
+  --gold-soft: rgb(227 154 18 / 0.2); --gold-ink: #ffd76a; --accent-soft: rgb(217 58 30 / 0.28); --accent: #ff9a7d;
+  position: relative; z-index: 0;
+  display: flex; align-items: center; gap: 16px;
+  box-sizing: border-box; height: var(--beam); margin-top: calc(-1 * var(--floor-top)); padding-bottom: 2px;
 }
-.askBtn:hover { background: var(--surface); }
-.askBtn:active { background: var(--line); }
+/* the stone itself: as wide as the window, however narrow the column under it is */
+.floor::before {
+  content: ''; position: absolute; top: 0; left: calc(50% - 50vw); width: 100vw; height: var(--beam);
+  background: linear-gradient(to bottom, #1b1530, #120b24);
+  box-shadow: inset 0 -2px 0 #b08a3c;
+}
+.playTop :is(span, b) { font-family: var(--pixel); }
+/* The way through the floor: a slot in the stone that fills with green, with a gold flag at the finish. */
+.progress { position: relative; flex: 1; height: 14px; border-radius: 4px; background: #0b0716; box-shadow: inset 0 0 0 2px #3d3358; }
+.progress > span { position: relative; display: block; height: 100%; min-width: 14px; border-radius: 4px; background: #2fb765; box-shadow: inset 0 0 0 2px #1c8a48; transition: width 520ms var(--ease); }
+.progress > span::before { content: ''; position: absolute; left: 5px; right: 5px; top: 4px; height: 2px; background: rgb(255 255 255 / 0.4); }
+.progressFlag { flex: none; display: grid; place-items: center; width: 28px; height: 34px; color: #ffd76a; margin-left: -8px; }
+/* Help is the mage: his face, and the word in the tower's own lettering. */
+.askBtn {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 14px 0 6px; border-radius: 10px;
+  border: 0; background: #2c2540; box-shadow: 0 3px 0 #0b0716; color: #f1d9a0;
+  font-family: var(--pixel); font-size: 18px; font-weight: 700; letter-spacing: 0.02em;
+  transition: background var(--quick) ease, transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease);
+}
+.askBtn:hover { background: #3a3154; }
+.askBtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b0716; }
+.askBtn:focus-visible, .playTop .iconBtn:focus-visible { outline: 3px solid #7df9ff; outline-offset: 2px; }
 .askSpacer { width: 48px; }
 
 .iconBtn {
@@ -259,10 +306,6 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
 .solveEq { min-height: 72px; display: flex; align-items: center; animation: settle var(--slow) var(--ease) both; }
 .solve .scaleWrap { width: min(340px, 100%); }
 
-/* ---------- welcome (first launch) ---------- */
-.welcomeArt { margin-top: auto; flex: none; width: 112px; height: 112px; margin-bottom: 8px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; }
-.welcomeTitle { margin: 0; font-size: 28px; font-weight: 700; text-align: center; text-wrap: balance; letter-spacing: -0.01em; }
-
 /* ---------- quiz cards in lessons ---------- */
 .quiz { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
 .quizChoices { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -288,19 +331,20 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
 
 /* ---------- wide screens: picture on the left, keypad on the right ---------- */
 @media (min-width: 1000px) {
-  .floor { position: relative; max-width: 1080px; padding: 20px 40px 36px 72px; }
+  .floor { --floor-top: 20px; position: relative; max-width: 1080px; padding: var(--floor-top) 40px 36px 72px; }
 
   .rail {
     position: absolute; left: 22px; top: 50dvh; transform: translateY(-50%);
     display: flex; flex-direction: column-reverse; align-items: center; gap: 10px;
     margin: 0; padding: 0; list-style: none;
   }
-  .rail li { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+  /* the tower in small: one stone per floor, and the map's own green number plate where he is */
+  .rail li { width: 8px; height: 8px; border-radius: 2px; background: var(--line); }
   .rail li[data-state='done'] { background: var(--good); }
   .rail li[data-state='now'] {
-    width: 28px; height: 28px; display: grid; place-items: center;
-    background: var(--good); color: #fff;
-    font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+    width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center;
+    background: var(--good); box-shadow: 0 3px 0 var(--good-deep); color: #fff;
+    font-family: var(--pixel); font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums;
   }
 
   .stage.solve,

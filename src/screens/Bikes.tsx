@@ -15,8 +15,8 @@ export const BIKES_KEY = 'algebra-spire/bikes';
 const saved = (): number => Math.max(0, Number(localStorage.getItem(BIKES_KEY)) || 0);
 
 /**
- * The extra module "The bikes". It can be started at any time and is not part
- * of the climb: one card at a time, from counting wheels to solving with x.
+ * The module "The bikes". It opens by itself when the door of BIKES_FLOOR is passed, and
+ * from that floor on the map afterwards: one card at a time, from counting wheels to solving with x.
  */
 export function Bikes({ onClose }: { onClose: () => void }) {
   const t = useStrings();
@@ -104,7 +104,7 @@ export function Bikes({ onClose }: { onClose: () => void }) {
         )}
         {last ? (
           <div className="navRow">
-            <button type="button" className="btn btn-wide" onClick={onClose}>
+            <button type="button" className="btn btn-wide" data-bikes-end onClick={onClose}>
               {t.bikes.toMap}
             </button>
             <button type="button" className="btn btn-primary btn-wide" onClick={again}>

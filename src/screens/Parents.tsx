@@ -70,7 +70,7 @@ export function Parents({ progress, onClose }: { progress: Progress; onClose: ()
                 return (
                   <tr key={id}>
                     <td>
-                      <strong>{id + 1}</strong> {t.floors[id].title}
+                      <strong>{id + 1}</strong> {t.floors[id].about}
                       {id === progress.currentFloor && <span className={css.here}>{t.parent.here}</span>}
                     </td>
                     <td className={css.num}>{r.answers}</td>
@@ -104,7 +104,7 @@ export function Parents({ progress, onClose }: { progress: Progress; onClose: ()
                   <tr key={i}>
                     <td className={css.soft}>{time(a.at)}</td>
                     <td>
-                      <strong>{a.floorId + 1}</strong> {t.floors[a.floorId].title}
+                      <strong>{a.floorId + 1}</strong> {t.floors[a.floorId].about}
                     </td>
                     <td>{a.problemKey}</td>
                     <td className={css.num}>{a.answer ?? '–'}</td>

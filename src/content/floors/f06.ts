@@ -17,4 +17,8 @@ export const f06: Floor = {
   ],
   worked: { kind: 'xPlusA', x: [7, 7], a: [5, 5] },
   generator: { kind: 'xPlusA', x: [1, 15], a: [1, 12] },
+  harder: [
+    { kind: 'xPlusA', x: [8, 30], a: [8, 25], swap: true },
+    { kind: 'xPlusA', x: [20, 80], a: [15, 60], swap: true },
+  ],
 };

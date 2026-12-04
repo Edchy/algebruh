@@ -16,7 +16,14 @@ export const f17: Floor = {
     { visual: { kind: 'equation', text: '(−4) · 2 = ?' }, quiz: { answer: 0 } },
     { visual: { kind: 'equation', text: '(−3) · (−5) = ?' }, quiz: { answer: 0 } },
     { visual: { kind: 'equation', text: '− · − = +     + · − = −' } },
+    // Dividing follows the same rule; the top floor needs it.
+    { visual: { kind: 'equation', text: '(−12) ÷ 3 = −4' } },
+    { visual: { kind: 'equation', text: '18 ÷ (−3) = ?' }, quiz: { answer: 0 } },
   ],
   worked: { kind: 'signsMul', a: [3, 3], b: [2, 2] },
   generator: { kind: 'signsMul', a: [1, 9], b: [1, 9] },
+  harder: [
+    { kind: 'signsMul', a: [3, 12], b: [3, 12], div: true },
+    { kind: 'mix', of: [{ kind: 'signsMul', a: [6, 12], b: [6, 12], div: true }, { kind: 'minusMinus', a: [12, 40], b: [12, 40] }] },
+  ],
 };

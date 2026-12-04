@@ -12,20 +12,31 @@ export type Step =
   | { kind: 'think'; key: string; params?: Record<string, number | string>; equation?: Equation }
   | { kind: 'check'; equation: Equation; x: number; value: number };
 
-/** The next undo move, or null when x stands alone on the left. */
+/**
+ * The pan x is gathered in (S) and the other pan (O). That is the left pan, unless the right one
+ * holds more boxes: 3x + 10 = 5x + 2 and 10 − x = 4 both end with x alone on the right.
+ * −3x = 18 stays as it is: nothing but boxes on the left, so it is solved by dividing.
+ */
+function pans(q: Equation) {
+  const L = toLin(q.left), R = toLin(q.right);
+  const right = rNum(R.a) > rNum(L.a) && !(rIsZero(R.a) && rIsZero(L.b));
+  return right ? { S: R, O: L } : { S: L, O: R };
+}
+
+/** The next undo move, or null when x stands alone in one pan. */
 export function nextMove(q: Equation): Move | null {
-  const L = toLin(q.left);
-  const R = toLin(q.right);
-  if (!rIsZero(R.a)) {
-    const n = rNum(R.a);
+  const { S, O } = pans(q);
+  // The smaller pile of boxes leaves both pans; a pile that was taken away (− x) is put back.
+  if (!rIsZero(O.a)) {
+    const n = rNum(O.a);
     return n > 0 ? { op: '-', n, x: true } : { op: '+', n: -n, x: true };
   }
-  if (!rIsZero(L.b)) {
-    const b = rNum(L.b);
+  if (!rIsZero(S.b)) {
+    const b = rNum(S.b);
     return b > 0 ? { op: '-', n: b } : { op: '+', n: -b };
   }
-  if (L.a.d !== 1) return { op: '*', n: L.a.d };
-  if (L.a.n !== 1) return { op: '/', n: L.a.n };
+  if (S.a.d !== 1) return { op: '*', n: S.a.d };
+  if (S.a.n !== 1) return { op: '/', n: S.a.n };
   return null;
 }
 
@@ -33,9 +44,9 @@ export function isSolved(q: Equation): boolean {
   return nextMove(q) === null;
 }
 
-/** The value of x once solved (x alone on the left). */
+/** The value of x once solved (x alone in one pan). */
 export function solvedValue(q: Equation): number {
-  return rNum(toLin(q.right).b);
+  return rNum(pans(q).O.b);
 }
 
 export function checkStep(q: Equation, xVal: number): Step {
@@ -76,7 +87,8 @@ export function checkMove(q: Equation, m: Move): MoveCheck {
 
   if (sameMove(m, oppositeMove(expected))) return { ok: false, mistake: 'sameOperation' };
 
-  const L = toLin(q.left);
+  // Everything below is about the pan x is gathered in.
+  const L = pans(q).S;
 
   // Boxes on both sides: removing the plain number first is fine too.
   if (expected.x && !m.x && (m.op === '+' || m.op === '-') && !rIsZero(L.b)) {

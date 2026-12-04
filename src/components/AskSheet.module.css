@@ -1,20 +1,28 @@
 .sheet { display: flex; flex-direction: column; gap: 14px; max-height: 86dvh; padding-top: 16px; }
 
-.head { display: flex; align-items: center; justify-content: space-between; }
-.title { margin: 0; font-size: 18px; font-weight: 600; }
+.head { display: flex; align-items: center; gap: 14px; }
+.title { flex: 1; margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
 
 .log { flex: 1; min-height: 120px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px; }
-.empty { margin: auto 0; color: var(--ink-soft); text-align: center; }
 
 .kid, .ai { margin: 0; padding: 12px 16px; border-radius: 16px; max-width: 85%; font-size: 17px; line-height: 1.4; }
 .kid { align-self: flex-end; background: var(--ink); color: var(--bg); border-bottom-right-radius: 6px; }
 .ai { align-self: flex-start; background: var(--surface); border-bottom-left-radius: 6px; }
 
-.thinking { align-self: flex-start; padding: 10px 14px; }
-.thinking svg { fill: var(--ink-soft); }
-.rock { transform-origin: 30px 10px; animation: rock 1.4s ease-in-out infinite; }
-@keyframes rock { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
-@media (prefers-reduced-motion: reduce) { .rock { animation: none; } }
+/* the mage's answers: his face beside the bubble, level with its last line */
+.mageRow { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; }
+.mageRow .ai { max-width: none; }
+
+/* what the mage has not said yet: it holds its place, unseen */
+.unsaid { color: transparent; }
+
+/* while he thinks: three dots in his bubble, lit one after the other */
+.thinking { display: flex; gap: 6px; padding: 18px 16px; }
+.thinking i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-soft); animation: dot 1.2s ease-in-out infinite; }
+.thinking i:nth-child(2) { animation-delay: 0.2s; }
+.thinking i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dot { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .thinking i { animation: none; opacity: 0.6; } }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
@@ -30,18 +38,19 @@
 .chip:active { background: var(--line); }
 
 .inputRow { display: flex; gap: 8px; }
+.inputRow :global(.btn) { min-height: 56px; padding: 0 20px; }
 .input {
   flex: 1;
   min-width: 0;
-  min-height: 48px;
+  min-height: 56px;
   padding: 0 16px;
   border-radius: 12px;
   border: 1.5px solid var(--line);
   background: var(--paper);
   font: inherit;
-  font-size: 17px;
+  font-size: 18px;
   color: var(--ink);
 }
-.input:focus { outline: none; border-color: var(--ink); }
+.input:focus { outline: none; border-color: var(--blue); }
 
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; border-top: 1px solid var(--line); padding-top: 8px; }

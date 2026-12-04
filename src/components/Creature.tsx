@@ -1,15 +1,20 @@
 // One collectible card per floor. The creatures are drawn from the floor
 // number, so they are our own and always look the same.
 
+import type { Card, Rarity } from '../content/cards';
 import css from './Creature.module.css';
 
 export const CREATURE_NAMES = [
   'Plummo', 'Kvix', 'Lodo', 'Ixi', 'Balansa', 'Vipp', 'Ångro', 'Minsan', 'Trixo', 'Delvin',
   'Lagra', 'Samlo', 'Tvilla', 'Påsko', 'Vågra', 'Frysa', 'Skuldo', 'Teckna', 'Negix', 'Topplo',
 ];
-const SIGNS = ['?', '=', '☐', 'x', '=', '=', '+', '−', '·', '÷', '2', '+', '=', '( )', '( )', '°', '−', '·', '−', '−'];
+// one sign per card id; the last is the secret card
+const SIGNS = ['?', '=', '☐', 'x', '=', '=', '+', '−', '·', '÷', '2', '+', '=', '( )', '( )', '°', '−', '·', '−', '−', '≈', 'Σ', '·', '0', 'x²', '√', '( )', '[ ]', '1', '∞', '★'];
 const BODY = ['#f4b860', '#8fc1a9', '#e58f7b', '#9db4e0', '#c9a5d8', '#f0d976'];
 const BELLY = ['#fbe3b9', '#d3e8dc', '#f6cfc5', '#d6e0f4', '#e9d8f0', '#faf0c2'];
+
+/** The pale colour that goes with creature `id`: the back wall of its card. */
+export const creatureTint = (id: number) => BELLY[(id * 5 + pick(id, 0, 2)) % BODY.length];
 
 /** A steady pseudo-random pick in 0..n-1 for creature `id` and feature `salt`. */
 const pick = (id: number, salt: number, n: number) => {
@@ -17,7 +22,7 @@ const pick = (id: number, salt: number, n: number) => {
   return Math.floor((v - Math.floor(v)) * n);
 };
 
-export function Creature({ id, size = 120 }: { id: number; size?: number }) {
+export function Creature({ id, size = 120, label }: { id: number; size?: number; label?: string }) {
   const c = (id * 5 + pick(id, 0, 2)) % BODY.length;
   const body = pick(id, 1, 4), top = (id + pick(id, 2, 2)) % 5, eyes = 1 + ((id + pick(id, 3, 3)) % 3), mouth = pick(id, 4, 3);
   const ink = { stroke: 'var(--ink)', strokeWidth: 3, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
@@ -27,7 +32,7 @@ export function Creature({ id, size = 120 }: { id: number; size?: number }) {
   const eyeY = headY + 22;
   const eyeX = eyes === 1 ? [60] : eyes === 2 ? [47, 73] : [42, 60, 78];
   return (
-    <svg viewBox="0 0 120 120" width={size} height={size} role="img" aria-label={CREATURE_NAMES[id]}>
+    <svg viewBox="0 0 120 120" width={size} height={size} role="img" aria-label={label ?? CREATURE_NAMES[id] ?? ''}>
       {/* feet */}
       <ellipse cx="46" cy="106" rx="11" ry="6" {...fill} />
       <ellipse cx="74" cy="106" rx="11" ry="6" {...fill} />
@@ -62,22 +67,27 @@ export function Creature({ id, size = 120 }: { id: number; size?: number }) {
   );
 }
 
-/** The card itself: creature, name and number. `locked` shows the back. */
-export function CreatureCard({ id, number, locked, hint, small }: { id: number; number: string; locked?: boolean; hint?: string; small?: boolean }) {
+/** A collectible card: the picture, the name and how rare it is. */
+export function CreatureCard({ card, rarityLabel, trait, small, count }: { card: Card; rarityLabel: string; trait?: string; small?: boolean; count?: number }) {
   return (
-    <div className={`${css.card} ${locked ? css.locked : ''} ${small ? css.small : ''}`}>
-      {locked ? (
-        <>
-          <span className={css.mark} aria-hidden>?</span>
-          <span className={css.hint}>{hint}</span>
-        </>
-      ) : (
-        <>
-          <span className={css.number}>{number}</span>
-          <Creature id={id} size={small ? 96 : 150} />
-          <span className={css.name}>{CREATURE_NAMES[id]}</span>
-        </>
-      )}
+    <div className={`${css.card} ${small ? css.small : ''}`} data-rarity={card.rarity} style={{ '--tint': creatureTint(card.id) } as React.CSSProperties}>
+      <span className={css.art}>
+        {card.art ? <img src={card.art} alt={card.name} /> : <Creature id={card.id} size={small ? 96 : 190} label={card.name} />}
+        <span className={css.foil} aria-hidden />
+        {count !== undefined && count > 1 && <span className={css.count}>×{count}</span>}
+      </span>
+      <span className={css.name}>{card.name}</span>
+      {trait && <span className={css.trait}>{trait}</span>}
+      <span className={css.rarity}>{rarityLabel}</span>
+    </div>
+  );
+}
+
+/** The back of a card: seen before it turns over, and in the collection for cards not found yet. */
+export function CardBack({ small, rarity }: { small?: boolean; rarity?: Rarity }) {
+  return (
+    <div className={`${css.card} ${css.backSide} ${small ? css.small : ''}`} data-rarity={rarity} aria-hidden>
+      <span className={css.backMark}>?</span>
     </div>
   );
 }

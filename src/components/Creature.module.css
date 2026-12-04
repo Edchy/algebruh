@@ -1,21 +1,96 @@
+/* A collectible card: a coloured window with the creature standing in it, and its name below. */
 .card {
   position: relative;
-  width: 200px;
-  height: 250px;
+  width: 280px;
+  height: 400px;
+  padding: 10.5px 10.5px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
+  gap: 8px;
   border: 1.5px solid var(--ink);
-  border-radius: 16px;
+  border-radius: 18px;
   box-shadow: 0 2px 0 var(--line-deep), 0 12px 28px rgb(23 24 26 / 0.08);
   background: var(--paper);
 }
-.small { width: 100%; height: 168px; border-radius: 12px; gap: 2px; box-shadow: none; }
-.number { position: absolute; top: 8px; left: 12px; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
-.name { font-size: 20px; font-weight: 600; }
-.small .name { font-size: 16px; }
-.locked { border-style: dashed; border-color: var(--line-deep); background: none; box-shadow: none; }
-.mark { font-size: 36px; font-weight: 600; color: var(--line); }
-.hint { font-size: 14px; color: var(--ink-soft); text-align: center; padding: 0 8px; }
+.art {
+  /* exactly 256px: the 256px picture is shown pixel for pixel */
+  position: relative; flex: none; width: 256px; height: 256px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: radial-gradient(ellipse 70% 55% at 50% 38%, rgb(255 255 255 / 0.75), transparent 70%), var(--tint, var(--surface));
+  box-shadow: inset 0 0 0 1.5px rgb(23 24 26 / 0.08);
+}
+/* the floor he stands on */
+.art::after { content: ''; position: absolute; left: 26%; right: 26%; bottom: 13%; height: 7%; border-radius: 50%; background: rgb(23 24 26 / 0.12); }
+.art svg { position: relative; z-index: 1; }
+.art img { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: inherit; image-rendering: pixelated; }
+.name { font-family: var(--pixel); font-size: 26px; font-weight: 700; line-height: 1.05; letter-spacing: 0.01em; }
+.trait { margin-top: -4px; min-height: 2.5em; display: grid; place-items: center; font-size: 13.5px; font-weight: 500; line-height: 1.25; color: var(--ink-soft); text-align: center; text-wrap: balance; }
+.card[data-rarity='ultimate'] .trait { color: #e9c9a0; }
+.rarity { margin-top: -2px; padding: 3px 12px; border-radius: 6px; background: var(--rar-soft); color: var(--rar-ink); font-family: var(--pixel); font-size: 15px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.count { position: absolute; z-index: 3; right: 8px; bottom: 8px; padding: 1px 8px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* how rare: the frame and the tag carry the colour; from epic up the picture catches the light */
+.card { --rar: #8b8f96; --rar-soft: var(--surface); --rar-ink: var(--ink-soft); }
+.card[data-rarity='uncommon'] { --rar: #16803c; --rar-soft: var(--good-soft); --rar-ink: var(--good-deep); }
+.card[data-rarity='rare'] { --rar: #2563eb; --rar-soft: var(--blue-soft); --rar-ink: var(--blue-deep); }
+.card[data-rarity='epic'] { --rar: #8b3fd9; --rar-soft: #f1e8fc; --rar-ink: #6a26b3; }
+.card[data-rarity='mythic'] { --rar: #d1264f; --rar-soft: #fde8ee; --rar-ink: #a81539; }
+.card[data-rarity='legendary'] { --rar: #e39a12; --rar-soft: var(--gold-soft); --rar-ink: var(--gold-ink); }
+.card[data-rarity]:not([data-rarity='common']) { border: 2.5px solid var(--rar); padding: 9.5px 9.5px 13px; }
+.card[data-rarity='legendary'] { box-shadow: 0 2px 0 #c47f0c, 0 12px 28px rgb(227 154 18 / 0.3); background: linear-gradient(to bottom, #fffaf0, #fff); }
+
+.foil { position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; display: none; }
+.card:is([data-rarity='epic'], [data-rarity='mythic'], [data-rarity='legendary'], [data-rarity='ultimate']) .foil { display: block; overflow: hidden; mix-blend-mode: soft-light; opacity: 0.9; }
+/* the light is a wide strip that slides sideways: only a transform moves, nothing is repainted */
+.foil::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -200%; width: 300%;
+  background: linear-gradient(115deg, transparent 30%, #7df 40%, #f9f 47%, #ff8 54%, transparent 64%);
+  animation: foil 5s ease-in-out infinite alternate; will-change: transform;
+}
+@keyframes foil { to { transform: translateX(66%); } }
+
+/* the secret card: black, with a ring of fire turning round it */
+.card[data-rarity='ultimate'] {
+  --rar: #ff7a18; --rar-soft: #2a1608; --rar-ink: #ffcf6b;
+  border: 0; padding: 12px 12px 16px; width: 280px; background: none; color: #fff;
+  box-shadow: 0 0 0 1.5px #000, 0 18px 50px rgb(255 100 20 / 0.45);
+}
+/* a big coloured square turns behind the card; the dark panel on top leaves only its 4px edge showing */
+.card[data-rarity='ultimate'] { overflow: hidden; isolation: isolate; }
+.card[data-rarity='ultimate']::before {
+  content: ''; position: absolute; z-index: -2; left: 50%; top: 50%; width: 160%; aspect-ratio: 1; margin: -80% 0 0 -80%; pointer-events: none;
+  background: conic-gradient(#ffd76a, #ff7a18, #d1264f, #8b3fd9, #2563eb, #ffd76a);
+  animation: ring 4s linear infinite; will-change: transform;
+}
+.card[data-rarity='ultimate']::after { content: ''; position: absolute; z-index: -1; inset: 4px; border-radius: 14px; background: #120a14; pointer-events: none; }
+@keyframes ring { to { transform: rotate(360deg); } }
+.card[data-rarity='ultimate'] .art { background: radial-gradient(ellipse 70% 60% at 50% 45%, #ffcf6b, #ff7a18 45%, #5a1206 100%); box-shadow: none; }
+.card[data-rarity='ultimate'] .name { color: #ffd76a; letter-spacing: 0.02em; }
+
+/* in the collection the picture is 128px, half size, so it is smoothed instead of dropping every other pixel */
+.small .art img { image-rendering: auto; }
+.small { width: 143px; height: 196px; padding: 6px 6px 9px; border-radius: 12px; gap: 5px; box-shadow: none; }
+.small[data-rarity]:not([data-rarity='common']) { padding: 5px 5px 8px; }
+.small[data-rarity='ultimate'] { width: 143px; padding: 7.5px 7.5px 10px; }
+.small .art { width: 128px; height: 128px; border-radius: 7px; }
+.small .name { font-size: 18px; }
+.small .rarity { font-size: 12px; padding: 2px 8px; }
+
+@media (prefers-reduced-motion: reduce) { .foil::before, .card[data-rarity='ultimate']::before { animation: none; } }
+
+/* the back: night sky over the tower, a few stars, and the question */
+.backSide {
+  justify-content: center; border-color: #171b4d;
+  background:
+    radial-gradient(circle 2px at 22% 18%, #fff 98%, transparent), radial-gradient(circle 1.5px at 74% 12%, #fff 98%, transparent),
+    radial-gradient(circle 1.5px at 84% 62%, #fff 98%, transparent), radial-gradient(circle 2px at 14% 76%, #fff 98%, transparent),
+    radial-gradient(circle 1.5px at 60% 88%, #fff 98%, transparent), radial-gradient(circle 1.5px at 38% 34%, #fff 98%, transparent),
+    linear-gradient(to bottom, #171b4d, #2c3a8c);
+}
+.backSide::before { content: ''; position: absolute; inset: 9px; border-radius: 11px; border: 1.5px solid rgb(255 255 255 / 0.28); }
+.small.backSide { opacity: 0.9; }
+.small .backMark { width: 56px; height: 56px; font-size: 34px; box-shadow: 0 3px 0 #c47f0c; }
+.backSide[data-rarity]:not([data-rarity='common']) { border-color: var(--rar); }
+.backMark { font-family: var(--pixel); display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--gold); box-shadow: 0 4px 0 #c47f0c; color: #fff; font-size: 60px; font-weight: 800; line-height: 1; }

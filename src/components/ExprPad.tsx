@@ -7,18 +7,20 @@ type Props = {
   onSubmit: (value: string) => void;
   /** Show an = key, for typing a whole equation. */
   equation?: boolean;
+  /** Show ( and ) keys, for writing bags like 2(x + 5). */
+  brackets?: boolean;
   /** Dev aid for the self-play script; never shown. */
   answer?: string;
 };
 
 const SIGNS = ['+', '−', '·', '÷'];
-const KEYBOARD: Record<string, string> = { '+': '+', '-': '−', '*': '·', '/': '÷', x: 'x', '=': '=' };
+const KEYBOARD: Record<string, string> = { '+': '+', '-': '−', '*': '·', '/': '÷', x: 'x', '=': '=', '(': '(', ')': ')' };
 
 /** "2x+8" shown as "2x + 8". */
 const pretty = (v: string) => v.replace(/([+−·÷=])/g, ' $1 ').trim().replace(/\s+/g, ' ');
 
 /** A keypad for typing an expression like 2x + 8, or an equation. */
-export function ExprPad({ onSubmit, equation, answer }: Props) {
+export function ExprPad({ onSubmit, equation, brackets, answer }: Props) {
   const t = useStrings();
   const [value, setValue] = useState('');
   // A ref so two quick taps before a re-render both count.
@@ -38,6 +40,7 @@ export function ExprPad({ onSubmit, equation, answer }: Props) {
         set('');
       }
     } else if (k === '=' && (!equation || v.includes('='))) return;
+    else if ((k === '(' || k === ')') && !brackets) return;
     else if (v.length < 16) set(v + k);
   };
 
@@ -66,6 +69,12 @@ export function ExprPad({ onSubmit, equation, answer }: Props) {
             {k}
           </button>
         ))}
+        {brackets &&
+          ['(', ')'].map((k) => (
+            <button key={k} type="button" className={`${css.key} ${css.sign}`} onClick={() => press(k)}>
+              {k}
+            </button>
+          ))}
         {equation && (
           <button type="button" className={`${css.key} ${css.sign}`} onClick={() => press('=')}>
             =

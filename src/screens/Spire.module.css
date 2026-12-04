@@ -1,149 +1,102 @@
-/* The map: a stone tower that rises from the grass into the night sky. */
+/* The map: a dark stone tower in a night forest, lit from inside. */
 .screen {
   position: relative; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; overflow-x: clip;
-  background: linear-gradient(to bottom, #171b4d 0, #2c3a8c 420px, #5b8fdc 900px, #a9d6ff 1500px, #d9efff 78%, #ffe9c4 100%);
+  background: linear-gradient(to bottom, #05040f 0, #0e0a26 420px, #1a1242 900px, #251a58 1500px, #2c2a66 78%, #3d4a7c 100%);
 }
 
+/* The bar over the map belongs to the tower: dark stone with a brass edge, pixel type. The points
+   and streak chips read their colours from these variables, so they turn dark here too. */
 .top {
+  --surface: rgb(255 255 255 / 0.09); --ink: #fff; --ink-soft: #d8d2e6; --ink-faint: #6f6a86;
+  --gold-soft: rgb(227 154 18 / 0.2); --gold-ink: #ffd76a; --accent-soft: rgb(217 58 30 / 0.28); --accent: #ff9a7d;
   position: sticky; top: 0; z-index: 5; width: 100%;
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
-  padding: 10px 24px;
-  background: rgb(255 255 255 / 0.94);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 1px 0 rgb(23 24 26 / 0.06), 0 8px 24px rgb(20 30 80 / 0.14);
+  padding: 8px 24px;
+  background: linear-gradient(to bottom, #1b1530, #120b24);
+  box-shadow: inset 0 -2px 0 #b08a3c, 0 8px 24px rgb(0 0 0 / 0.45);
+  font-family: var(--pixel);
 }
-.title { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+.title { display: flex; align-items: center; margin: 0; font-size: 26px; font-weight: 700; letter-spacing: 0.04em; color: #ffd76a; text-shadow: 0 2px 0 #5a3208; }
+.title img { display: block; height: 44px; width: auto; }
 .topActions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.topActions :global(span), .topActions :global(b) { font-family: var(--pixel); }
 .tool {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-width: 42px; height: 42px; padding: 0 10px; border-radius: 12px;
+  min-width: 42px; height: 42px; padding: 0 10px; border-radius: 8px;
   border: 0; background: none; color: var(--ink-soft);
-  font-size: 15px; font-weight: 700;
+  font-family: var(--pixel); font-size: 17px; font-weight: 700;
   transition: color var(--quick) ease, background var(--quick) ease, transform var(--quick) var(--ease);
 }
-.tool:hover { color: var(--ink); background: var(--surface); }
+.tool:hover { color: #fff; background: var(--surface); }
 .tool:active { transform: scale(0.94); }
 .tool[aria-pressed='false'] { color: var(--ink-faint); }
-.extra { padding: 0 14px; color: var(--blue-deep); background: var(--blue-soft); }
-.extra:hover { background: #dbe6fd; color: var(--blue-deep); }
-.lang { font-size: 13px; letter-spacing: 0.04em; }
+.extra { padding: 0 14px; color: #1b1530; background: #7df9ff; box-shadow: 0 3px 0 #2aa7b0; }
+.extra:hover { background: #a6fbff; color: #1b1530; }
+.lang { font-size: 15px; letter-spacing: 0.04em; }
 
 /* ---------- sky ---------- */
 .sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .star { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgb(255 255 255 / 0.9); animation: twinkle 3.6s ease-in-out infinite; }
 .star:nth-child(odd) { animation-delay: 1.4s; }
 @keyframes twinkle { 50% { opacity: 0.35; } }
-.moon { position: absolute; right: 12%; top: 110px; width: 74px; height: 74px; border-radius: 50%; background: #fff6d8; box-shadow: 0 0 40px 10px rgb(255 240 190 / 0.35), inset -14px -8px 0 #f0e2b4; }
-.cloud { position: absolute; width: 170px; height: 50px; border-radius: 30px; background: #fff; opacity: 0.92; filter: drop-shadow(0 8px 10px rgb(40 90 160 / 0.12)); animation: drift 38s ease-in-out infinite alternate; }
-.cloud:nth-of-type(even) { animation-duration: 52s; animation-direction: alternate-reverse; }
-.cloud::before, .cloud::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
-.cloud::before { width: 70px; height: 70px; left: 26px; top: -34px; }
-.cloud::after { width: 52px; height: 52px; left: 84px; top: -20px; }
-@keyframes drift { to { translate: 60px 0; } }
+.moon { display: none; }
 
 /* ---------- tower ---------- */
-.tower { position: relative; z-index: 2; width: min(900px, calc(100% - 24px)); margin-top: 44px; display: flex; flex-direction: column; align-items: center; }
-.roof { display: block; width: 420px; height: auto; margin-bottom: -2px; overflow: visible; filter: drop-shadow(0 12px 16px rgb(10 15 60 / 0.4)); }
-.pole { stroke: #5b4a3a; stroke-width: 5; stroke-linecap: round; }
-.flag { fill: #c9ccd6; transform-origin: 180px -14px; animation: wave 2.6s ease-in-out infinite; }
-.roofDone .flag { fill: var(--good); }
-@keyframes wave { 50% { transform: skewY(-6deg) scaleX(0.94); } }
-.tiles { fill: #d9503f; }
-.tileEdge { fill: none; stroke: #a8382a; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
-.tileRow { fill: none; stroke: rgb(90 20 10 / 0.25); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 22 6; }
-.atticFrame { fill: #f3ead9; }
-.atticOff { fill: #3b4666; }
-.atticOn { fill: #ffd869; }
-.atticBars { stroke: #f3ead9; stroke-width: 3; }
+.tower { position: relative; z-index: 2; width: min(900px, calc(100% - 24px)); margin-top: 44px; padding-bottom: 160px; display: flex; flex-direction: column; align-items: center; }
+.roof { width: 420px; margin-bottom: -2px; }
 
 .floors { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column-reverse; }
 .storey { display: grid; grid-template-columns: minmax(0, 1fr) 380px minmax(0, 1fr); align-items: center; outline: none; }
-.room { display: block; width: 380px; height: auto; overflow: visible; transition: transform var(--quick) var(--ease); }
-
-/* colours of each part of algebra: wallpaper and panelling */
-.storey[data-section='why'] { --wall: #ffe7a0; --wall-deep: #f4c95a; }
-.storey[data-section='box'] { --wall: #ffc9b8; --wall-deep: #f29a80; }
-.storey[data-section='balance'] { --wall: #bcd3ff; --wall-deep: #8aaef5; }
-.storey[data-section='boxes'] { --wall: #b9ebcb; --wall-deep: #7fd09e; }
-.storey[data-section='belowZero'] { --wall: #d9c9ff; --wall-deep: #b198f2; }
-
-.pillarL { fill: #e6dfd1; }
-.pillarR { fill: #cfc6b4; }
-.mortar { fill: none; stroke: rgb(110 95 70 / 0.28); stroke-width: 1.500; }
-.back { fill: var(--wall); }
-.stripe { fill: none; stroke: rgb(255 255 255 / 0.32); stroke-width: 8; }
-.panel { fill: var(--wall-deep); }
-.rail { stroke: rgb(255 255 255 / 0.55); stroke-width: 3; }
-.planks { fill: #b98558; }
-.ceiling { fill: rgb(40 25 10 / 0.16); }
-.frame { fill: #fffdf6; stroke: #9a7443; stroke-width: 5; }
-.emblem { color: #3a2c17; }
-.gold { color: #f5a524; fill: #ffc94d; filter: drop-shadow(0 1px 1px rgb(120 70 0 / 0.4)); }
-.cord { stroke: #4a3b2a; stroke-width: 2.500; }
-.shadeOn { fill: #ffcf4d; stroke: #c78f12; stroke-width: 2; stroke-linejoin: round; }
-.shadeOff { fill: #7c8296; stroke: #5b6074; stroke-width: 2; stroke-linejoin: round; }
-.glow { fill: rgb(255 226 130 / 0.5); }
-.hatch { fill: #3a2c1c; }
-.ladder { fill: none; stroke: #8a5e36; stroke-width: 5; stroke-linecap: round; }
-.rung { fill: none; stroke: #a8794a; stroke-width: 4; stroke-linecap: round; }
-.dark { fill: rgb(24 30 62 / 0.86); }
-.lockMark { color: rgb(255 255 255 / 0.6); }
-.slab { fill: #d8cfbe; }
-.slabLight { stroke: #f4eee2; stroke-width: 2; stroke-linecap: round; }
-.plaque { fill: #fffdf6; stroke: rgb(110 95 70 / 0.5); stroke-width: 1.500; }
-.plaqueNo { font: 800 15px var(--font); fill: var(--ink); text-anchor: middle; font-variant-numeric: tabular-nums; }
-.current .plaque { fill: var(--good); stroke: var(--good-deep); }
-.current .plaqueNo { fill: #fff; }
-.locked .plaque { fill: #efeadf; }
-.locked .plaqueNo { fill: #8d8676; }
+.storey > svg { width: 380px; }
 
 .cleared, .open, .current { cursor: pointer; }
-.cleared:hover .room, .open:hover .room { transform: scale(1.015); }
-.current .room { filter: drop-shadow(0 0 18px rgb(255 214 110 / 0.75)); }
-.storey:focus-visible .room { outline: 3px solid #fff; outline-offset: 2px; }
+.cleared:hover > svg, .open:hover > svg { transform: scale(1.015); }
+.storey:focus-visible > svg { outline: 3px solid #fff; outline-offset: 2px; }
 
-.dweller { animation: bob 2.2s ease-in-out infinite; }
-@keyframes bob { 50% { translate: 0 -4px; } }
-
-/* name and state, in a bubble beside the room */
-.label { position: relative; justify-self: start; margin-left: 16px; display: inline-flex; align-items: center; gap: 10px; }
-.cleared .label, .open .label { padding: 8px 12px 8px 16px; border-radius: 20px; background: rgb(255 255 255 / 0.92); box-shadow: 0 4px 12px rgb(15 25 70 / 0.16); }
-.name { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.2; white-space: nowrap; }
+/* beside each open room hangs a dark sign with a brass edge: "Våning 2", and under it what he learns there */
+.label { position: relative; justify-self: start; margin-left: 8px; display: inline-flex; align-items: center; gap: 12px; padding: 8px 12px 8px 14px; border-radius: 10px; background: #1d1a26; box-shadow: inset 0 0 0 2px #b08a3c, 0 4px 10px rgb(0 0 0 / 0.35); }
+.locked .label { display: none; }
+.sign { display: flex; flex-direction: column; line-height: 1.2; }
+.sign { font-family: var(--pixel); }
+.name { font-size: 18px; font-weight: 700; letter-spacing: 0.02em; color: #f1d9a0; white-space: nowrap; }
+.about { font-size: 15px; font-weight: 400; color: #d8d2e6; white-space: nowrap; }
 .done { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--good); color: #fff; flex: none; }
-.current .label { padding: 12px 12px 12px 20px; gap: 16px; border-radius: 20px; background: #fff; box-shadow: 0 12px 30px rgb(15 25 70 / 0.3); }
-.current .label::before { content: ''; position: absolute; left: -7px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: #fff; border-radius: 4px; transform: rotate(45deg); }
-.current .name { position: relative; font-size: 20px; font-weight: 800; }
-.ring { position: absolute; inset: -7px; border-radius: 26px; border: 3px solid #fff; opacity: 0.7; animation: breathe 2.2s ease-in-out infinite; pointer-events: none; }
-@keyframes breathe { 50% { transform: scale(1.035); opacity: 0.15; } }
+.current .label { padding: 12px 12px 12px 18px; gap: 18px; box-shadow: inset 0 0 0 2px #e39a12, 0 10px 22px rgb(0 0 0 / 0.45); }
+.current .label::before { content: ''; position: absolute; left: -8px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: #1d1a26; box-shadow: inset 2px -2px 0 #e39a12; transform: rotate(45deg); }
+.current .name { font-size: 22px; }
+.current .about { font-size: 16px; }
 
-.base { display: block; width: 420px; height: auto; margin-top: -1px; }
-.footing { fill: #d5ccba; }
-.doorFrame { fill: #f3ead9; }
-.doorWood { fill: #8a5e36; }
-.doorSplit { stroke: #6b4526; stroke-width: 2.500; }
-.knob { fill: #ffc94d; }
-.lantern { fill: #ffd869; stroke: #5b4a3a; stroke-width: 2.500; }
-.lanternGlow { fill: rgb(255 222 120 / 0.45); }
-
-/* ---------- the ground the tower stands on ---------- */
-.ground { position: relative; z-index: 3; width: 100%; height: 190px; margin-top: -112px; pointer-events: none; }
-.ground svg { position: absolute; inset: auto 0 0 0; display: block; width: 100%; height: 150px; }
-.sun { position: absolute; left: 7%; bottom: 150px; width: 110px; height: 110px; border-radius: 50%; background: #ffd66b; box-shadow: 0 0 0 18px rgb(255 214 107 / 0.25), 0 0 0 40px rgb(255 214 107 / 0.12); }
-.tree { position: absolute; width: 16px; height: 46px; border-radius: 6px; background: #8a5e36; }
-.tree::before { content: ''; position: absolute; left: -32px; bottom: 30px; width: 80px; height: 92px; border-radius: 50% 50% 46% 46%; background: #3fa868; box-shadow: inset -12px -10px 0 rgb(20 90 50 / 0.22); }
+.foot { width: 420px; margin-top: -1px; }
 
 /* ---------- preview sheet ---------- */
-.previewNumber { margin: 0; font-size: 15px; color: var(--ink-soft); font-weight: 600; }
-.previewTitle { margin: 2px 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
-.previewIdea { margin: 0 0 20px; font-size: 18px; color: var(--ink-soft); }
-.previewCleared { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--good); min-height: 0; }
+/* The map's own sheets belong to the tower world: dark stone, a brass edge, the pixel face. */
+:global(.sheet).worldSheet { background: linear-gradient(#221d30, #1b1626); color: #d8d2e6; font-family: var(--pixel); box-shadow: inset 0 2px 0 #b08a3c, inset 2px 0 0 #b08a3c, inset -2px 0 0 #b08a3c, 0 -10px 40px rgb(0 0 0 / 0.5); }
+.worldSheet :global(.btn) { font-family: var(--pixel); font-size: 19px; letter-spacing: 0.02em; }
+.worldSheet :global(.btn):not(:global(.btn-primary)) { background: #2c2540; border-color: #4a4063; box-shadow: 0 3px 0 #120e1c; color: #eee9f7; }
+.worldSheet :global(.btn):not(:global(.btn-primary)):hover { background: #372e50; }
+.worldSheet :global(.sheetQuestion) { color: #f1d9a0; font-weight: 700; letter-spacing: 0.02em; }
+.previewTitle { margin: 2px 0 4px; font-size: 26px; font-weight: 700; letter-spacing: 0.02em; color: #f1d9a0; }
+.previewAbout { margin: 0 0 8px; font-size: 20px; font-weight: 700; letter-spacing: 0.02em; color: #fff; }
+.previewIdea { margin: 0 0 22px; font-size: 18px; font-weight: 400; line-height: 1.35; color: #d8d2e6; }
+.previewCleared { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #6fdc93; min-height: 0; }
 
-@media (prefers-reduced-motion: reduce) { .ring, .star, .cloud, .flag, .dweller { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .star { animation: none; } }
 @media (max-width: 860px) {
   .storey { grid-template-columns: 0 minmax(0, 300px) minmax(0, 1fr); }
-  .room { width: 100%; }
-  .roof, .base { width: 330px; max-width: 100%; align-self: flex-start; }
+  .storey > svg { width: 100%; }
+  .roof, .foot { width: 330px; max-width: 100%; align-self: flex-start; }
   .label { margin-left: 8px; }
   .cleared .label, .open .label { display: none; }
+  .about { white-space: normal; }
   .title { display: none; }
+}
+/* phones: the room and its label share the width; the label stacks */
+@media (max-width: 560px) {
+  .storey { grid-template-columns: 0 minmax(0, 1fr) 124px; }
+  .roof, .foot { width: calc((100% - 124px) * 1.105); margin-left: calc((100% - 124px) * -0.026); }
+  .current .label { flex-direction: column; gap: 8px; padding: 10px; }
+  .current .sign { align-items: center; text-align: center; }
+  .current .name { font-size: 16px; }
+  .current .about { font-size: 13px; white-space: normal; }
+  .current .label :global(.btn) { padding: 0 12px; }
 }

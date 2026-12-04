@@ -1,82 +1,217 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T21:40:30+00:00",
-  "title": "Design System: Algebra Spire",
+  "generatedAt": "2026-12-04T14:48:21+00:00",
+  "title": "Design System: Algebruh",
   "extensions": {
     "colorMeta": {
-      "accent": {
+      "good": {
         "role": "primary",
-        "displayName": "Signal Red",
+        "displayName": "Go Green",
+        "canonical": "#16803c",
+        "tonalRamp": [
+          "#123b21",
+          "#137135",
+          "#1ca54e",
+          "#25da66",
+          "#5ae38b",
+          "#8eecaf",
+          "#c8eed6",
+          "#ebf9f0"
+        ]
+      },
+      "good-hover": {
+        "role": "primary",
+        "displayName": "Go Green, hover",
+        "canonical": "#137336",
+        "tonalRamp": [
+          "#123b21",
+          "#137235",
+          "#1ba64e",
+          "#24db67",
+          "#59e48b",
+          "#8decb0",
+          "#c8eed6",
+          "#ebf9f0"
+        ]
+      },
+      "good-deep": {
+        "role": "primary",
+        "displayName": "Go Green, edge",
+        "canonical": "#0f6a30",
+        "tonalRamp": [
+          "#113c20",
+          "#107435",
+          "#18aa4d",
+          "#20df65",
+          "#55e78a",
+          "#8befaf",
+          "#c7efd6",
+          "#ebf9f0"
+        ]
+      },
+      "good-soft": {
+        "role": "primary",
+        "displayName": "Green Wash",
+        "canonical": "#e6f6ec",
+        "tonalRamp": [
+          "#193423",
+          "#23623b",
+          "#338f56",
+          "#43bc71",
+          "#70cc93",
+          "#9ddcb5",
+          "#cfe8d8",
+          "#eef7f1"
+        ]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Sign Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "#0e1d3e",
+          "#0b2e79",
+          "#1043b2",
+          "#1558ea",
+          "#4d80ef",
+          "#86a8f4",
+          "#c5d3f2",
+          "#eaeffa"
+        ]
+      },
+      "blue-deep": {
+        "role": "secondary",
+        "displayName": "Sign Blue, deep",
+        "canonical": "#1b4bc0",
+        "tonalRamp": [
+          "#111d3c",
+          "#102d74",
+          "#1842aa",
+          "#1f57e0",
+          "#5580e7",
+          "#8ba8ef",
+          "#c7d3ef",
+          "#ebeff9"
+        ]
+      },
+      "blue-soft": {
+        "role": "secondary",
+        "displayName": "Blue Wash",
+        "canonical": "#e8effe",
+        "tonalRamp": [
+          "#0c1d41",
+          "#062c7f",
+          "#0841ba",
+          "#0b55f4",
+          "#457ef7",
+          "#80a7f9",
+          "#c3d2f4",
+          "#e9effb"
+        ]
+      },
+      "blue-edge": {
+        "role": "secondary",
+        "displayName": "Blue Edge",
+        "canonical": "#c3d3fb",
+        "tonalRamp": [
+          "#0d1b3f",
+          "#08297c",
+          "#0c3db6",
+          "#1050ef",
+          "#497af3",
+          "#83a4f7",
+          "#c4d1f3",
+          "#eaeffb"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Point Gold",
+        "canonical": "#f5a524",
+        "tonalRamp": [
+          "#402c0c",
+          "#7f5006",
+          "#b97608",
+          "#f49b0b",
+          "#f7b346",
+          "#f9cb80",
+          "#f4e1c3",
+          "#fbf4ea"
+        ]
+      },
+      "gold-soft": {
+        "role": "tertiary",
+        "displayName": "Gold Wash",
+        "canonical": "#fff4dc",
+        "tonalRamp": [
+          "#43310a",
+          "#855b00",
+          "#c28500",
+          "#ffaf00",
+          "#ffc23d",
+          "#ffd57a",
+          "#f6e5c1",
+          "#fcf6e9"
+        ]
+      },
+      "gold-edge": {
+        "role": "tertiary",
+        "displayName": "Gold Edge",
+        "canonical": "#f3d69a",
+        "tonalRamp": [
+          "#3d2e10",
+          "#77540e",
+          "#ad7b15",
+          "#e4a21b",
+          "#eab952",
+          "#f1cf88",
+          "#f0e3c6",
+          "#faf5eb"
+        ]
+      },
+      "gold-ink": {
+        "role": "tertiary",
+        "displayName": "Gold Ink",
+        "canonical": "#8a5a00",
+        "tonalRamp": [
+          "#432f0a",
+          "#855600",
+          "#c27e00",
+          "#ffa600",
+          "#ffbc3d",
+          "#ffd17a",
+          "#f6e3c1",
+          "#fcf5e9"
+        ]
+      },
+      "accent": {
+        "role": "tertiary",
+        "displayName": "Marble Red",
         "canonical": "#d93a1e",
         "tonalRamp": [
-          "#3a0d05",
-          "#6b1a0b",
-          "#9a2812",
-          "#b22d15",
-          "#d93a1e",
-          "#e96a52",
-          "#f4a898",
-          "#fdece8"
-        ]
-      },
-      "accent-hover": {
-        "role": "primary",
-        "displayName": "Signal Red, pressed-in",
-        "canonical": "#cf3519",
-        "tonalRamp": [
-          "#3a0d05",
-          "#6b1a0b",
-          "#9a2812",
-          "#b22d15",
-          "#d93a1e",
-          "#e96a52",
-          "#f4a898",
-          "#fdece8"
-        ]
-      },
-      "accent-edge": {
-        "role": "primary",
-        "displayName": "Signal Red, edge",
-        "canonical": "#b22d15",
-        "tonalRamp": [
-          "#3a0d05",
-          "#6b1a0b",
-          "#9a2812",
-          "#b22d15",
-          "#d93a1e",
-          "#e96a52",
-          "#f4a898",
-          "#fdece8"
+          "#3c1711",
+          "#741f10",
+          "#aa2e18",
+          "#e03c1f",
+          "#e76b55",
+          "#ef9a8b",
+          "#f0cdc7",
+          "#f9edeb"
         ]
       },
       "accent-soft": {
-        "role": "primary",
+        "role": "tertiary",
         "displayName": "Red Wash",
         "canonical": "#fdece8",
         "tonalRamp": [
-          "#3a0d05",
-          "#6b1a0b",
-          "#9a2812",
-          "#b22d15",
-          "#d93a1e",
-          "#e96a52",
-          "#f4a898",
-          "#fdece8"
-        ]
-      },
-      "on-accent": {
-        "role": "neutral",
-        "displayName": "On Red",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "#17181a",
-          "#33353a",
-          "#5e6166",
-          "#84878c",
-          "#a3a6ab",
-          "#c3c5c9",
-          "#dcdddf",
-          "#f5f5f4"
+          "#3e170e",
+          "#7a200b",
+          "#b22f10",
+          "#eb3d14",
+          "#ef6c4d",
+          "#f49a85",
+          "#f2cdc5",
+          "#faedea"
         ]
       },
       "bg": {
@@ -84,14 +219,14 @@
         "displayName": "Paper White",
         "canonical": "#ffffff",
         "tonalRamp": [
-          "#17181a",
-          "#33353a",
-          "#5e6166",
-          "#84878c",
-          "#a3a6ab",
-          "#c3c5c9",
-          "#dcdddf",
-          "#f5f5f4"
+          "#262626",
+          "#424242",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bdbdbd",
+          "#dbdbdb",
+          "#f2f2f2"
         ]
       },
       "surface": {
@@ -99,14 +234,14 @@
         "displayName": "Quiet Panel",
         "canonical": "#f5f5f4",
         "tonalRamp": [
-          "#17181a",
-          "#33353a",
-          "#5e6166",
-          "#84878c",
-          "#a3a6ab",
-          "#c3c5c9",
-          "#dcdddf",
-          "#f5f5f4"
+          "#282825",
+          "#45453f",
+          "#66665c",
+          "#868679",
+          "#a3a399",
+          "#c0c0ba",
+          "#ddddda",
+          "#f3f3f2"
         ]
       },
       "ink": {
@@ -114,14 +249,14 @@
         "displayName": "Ink",
         "canonical": "#17181a",
         "tonalRamp": [
-          "#17181a",
-          "#33353a",
-          "#5e6166",
-          "#84878c",
-          "#a3a6ab",
-          "#c3c5c9",
-          "#dcdddf",
-          "#f5f5f4"
+          "#242628",
+          "#3e4146",
+          "#5b5f67",
+          "#787d87",
+          "#989ca4",
+          "#b9bbc1",
+          "#dadbdd",
+          "#f2f2f3"
         ]
       },
       "ink-soft": {
@@ -129,14 +264,14 @@
         "displayName": "Soft Ink",
         "canonical": "#5e6166",
         "tonalRamp": [
-          "#17181a",
-          "#33353a",
-          "#5e6166",
-          "#84878c",
-          "#a3a6ab",
-          "#c3c5c9",
-          "#dcdddf",
-          "#f5f5f4"
+          "#252627",
+          "#404245",
+          "#5d6065",
+          "#7a7e85",
+          "#9a9da2",
+          "#babcbf",
+          "#dadbdc",
+          "#f2f2f3"
         ]
       },
       "ink-faint": {
@@ -144,14 +279,14 @@
         "displayName": "Faint Ink",
         "canonical": "#a3a6ab",
         "tonalRamp": [
-          "#17181a",
-          "#33353a",
-          "#5e6166",
-          "#84878c",
-          "#a3a6ab",
-          "#c3c5c9",
-          "#dcdddf",
-          "#f5f5f4"
+          "#252628",
+          "#3f4245",
+          "#5c6065",
+          "#7a7e85",
+          "#9a9da3",
+          "#babcc0",
+          "#dadbdd",
+          "#f2f2f3"
         ]
       },
       "line": {
@@ -159,14 +294,14 @@
         "displayName": "Line",
         "canonical": "#dcdddf",
         "tonalRamp": [
-          "#17181a",
-          "#33353a",
-          "#5e6166",
-          "#84878c",
-          "#a3a6ab",
-          "#c3c5c9",
-          "#dcdddf",
-          "#f5f5f4"
+          "#252628",
+          "#3f4145",
+          "#5d5f65",
+          "#7a7e85",
+          "#9a9da2",
+          "#babcc0",
+          "#dadbdc",
+          "#f2f2f3"
         ]
       },
       "line-deep": {
@@ -174,37 +309,412 @@
         "displayName": "Deep Line",
         "canonical": "#c3c5c9",
         "tonalRamp": [
-          "#17181a",
-          "#33353a",
-          "#5e6166",
-          "#84878c",
-          "#a3a6ab",
-          "#c3c5c9",
-          "#dcdddf",
-          "#f5f5f4"
+          "#252628",
+          "#3f4146",
+          "#5c5f66",
+          "#797d86",
+          "#999ca3",
+          "#b9bcc0",
+          "#dadbdd",
+          "#f2f2f3"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "canonical": "#4a4f66",
+        "tonalRamp": [
+          "#22232b",
+          "#383c4d",
+          "#515770",
+          "#6b7294",
+          "#8f94ae",
+          "#b2b6c7",
+          "#d7d9e0",
+          "#f1f1f4"
+        ]
+      },
+      "stone-shade": {
+        "role": "neutral",
+        "displayName": "Stone Shade",
+        "canonical": "#3b4057",
+        "tonalRamp": [
+          "#21232c",
+          "#363a4f",
+          "#4e5573",
+          "#677098",
+          "#8c92b1",
+          "#b0b5c9",
+          "#d6d8e0",
+          "#f0f1f4"
+        ]
+      },
+      "roof": {
+        "role": "neutral",
+        "displayName": "Roof",
+        "canonical": "#3b2a5c",
+        "tonalRamp": [
+          "#231c31",
+          "#3a2a5b",
+          "#553d85",
+          "#7050af",
+          "#937ac2",
+          "#b5a4d5",
+          "#d8d1e5",
+          "#f1eff6"
+        ]
+      },
+      "wood": {
+        "role": "neutral",
+        "displayName": "Wood",
+        "canonical": "#5b3d22",
+        "tonalRamp": [
+          "#332619",
+          "#614124",
+          "#8d5f35",
+          "#ba7c45",
+          "#ca9c72",
+          "#dbbb9e",
+          "#e8dbcf",
+          "#f7f2ee"
+        ]
+      },
+      "lamp": {
+        "role": "neutral",
+        "displayName": "Lamp",
+        "canonical": "#ffb347",
+        "tonalRamp": [
+          "#432b0a",
+          "#854e00",
+          "#c27200",
+          "#ff9600",
+          "#ffaf3d",
+          "#ffc87a",
+          "#f6e0c1",
+          "#fcf4e9"
+        ]
+      },
+      "path": {
+        "role": "neutral",
+        "displayName": "Path",
+        "canonical": "#4c4a52",
+        "tonalRamp": [
+          "#262528",
+          "#413f46",
+          "#5e5c66",
+          "#7c7986",
+          "#9c99a3",
+          "#bbb9c0",
+          "#dbdadd",
+          "#f2f2f3"
+        ]
+      },
+      "room-why": {
+        "role": "neutral",
+        "displayName": "Room Why",
+        "canonical": "#8a6420",
+        "tonalRamp": [
+          "#382b14",
+          "#6c4e19",
+          "#9d7224",
+          "#cf9630",
+          "#dbaf62",
+          "#e6c893",
+          "#ece0cb",
+          "#f8f4ec"
+        ]
+      },
+      "room-box": {
+        "role": "neutral",
+        "displayName": "Room Box",
+        "canonical": "#8a3528",
+        "tonalRamp": [
+          "#361b16",
+          "#67271e",
+          "#963a2c",
+          "#c64c39",
+          "#d37769",
+          "#e1a298",
+          "#ead0cd",
+          "#f8eeed"
+        ]
+      },
+      "room-balance": {
+        "role": "neutral",
+        "displayName": "Room Balance",
+        "canonical": "#2b4a8f",
+        "tonalRamp": [
+          "#172036",
+          "#1f3566",
+          "#2d4d95",
+          "#3b65c4",
+          "#6a8ad2",
+          "#99afe0",
+          "#cdd6ea",
+          "#edf0f7"
+        ]
+      },
+      "room-boxes": {
+        "role": "neutral",
+        "displayName": "Room Boxes",
+        "canonical": "#1f6b4a",
+        "tonalRamp": [
+          "#163628",
+          "#1e6747",
+          "#2c9668",
+          "#39c689",
+          "#69d3a5",
+          "#98e1c2",
+          "#cdeadd",
+          "#edf8f3"
+        ]
+      },
+      "room-below-zero": {
+        "role": "neutral",
+        "displayName": "Room Below Zero",
+        "canonical": "#4f2f8a",
+        "tonalRamp": [
+          "#221834",
+          "#392263",
+          "#533191",
+          "#6d41be",
+          "#906ece",
+          "#b39cdd",
+          "#d7cee8",
+          "#f1eef7"
+        ]
+      },
+      "brass": {
+        "role": "neutral",
+        "displayName": "Brass",
+        "canonical": "#b08a3c",
+        "tonalRamp": [
+          "#342b18",
+          "#634e22",
+          "#917131",
+          "#be9541",
+          "#ceaf6e",
+          "#ddc89c",
+          "#e8e0ce",
+          "#f7f4ee"
+        ]
+      },
+      "magic": {
+        "role": "neutral",
+        "displayName": "Magic",
+        "canonical": "#7df9ff",
+        "tonalRamp": [
+          "#0a4043",
+          "#007e85",
+          "#00b9c2",
+          "#00f3ff",
+          "#3df6ff",
+          "#7af9ff",
+          "#c1f4f6",
+          "#e9fbfc"
+        ]
+      },
+      "ground-far": {
+        "role": "neutral",
+        "displayName": "Ground Far",
+        "canonical": "#2a4656",
+        "tonalRamp": [
+          "#1c2930",
+          "#2c4959",
+          "#406a82",
+          "#548bab",
+          "#7da7bf",
+          "#a6c3d3",
+          "#d2dee5",
+          "#eff3f6"
+        ]
+      },
+      "ground-near": {
+        "role": "neutral",
+        "displayName": "Ground Near",
+        "canonical": "#1b3540",
+        "tonalRamp": [
+          "#1b2b32",
+          "#274d5d",
+          "#3a7188",
+          "#4c95b3",
+          "#77aec5",
+          "#a2c8d8",
+          "#d0e0e6",
+          "#eef4f6"
+        ]
+      },
+      "ground-front": {
+        "role": "neutral",
+        "displayName": "Ground Front",
+        "canonical": "#11252e",
+        "tonalRamp": [
+          "#192b33",
+          "#244e61",
+          "#34728e",
+          "#4596ba",
+          "#71afcb",
+          "#9ec8db",
+          "#cfe0e8",
+          "#eef4f7"
+        ]
+      },
+      "pine": {
+        "role": "neutral",
+        "displayName": "Pine",
+        "canonical": "#0e2a2a",
+        "tonalRamp": [
+          "#183535",
+          "#216363",
+          "#309191",
+          "#40bfbf",
+          "#6ecfcf",
+          "#9cdede",
+          "#cee9e9",
+          "#edf7f7"
+        ]
+      },
+      "sky-top": {
+        "role": "neutral",
+        "displayName": "Sky Top",
+        "canonical": "#05040f",
+        "tonalRamp": [
+          "#191637",
+          "#231c69",
+          "#332999",
+          "#4336c9",
+          "#7066d6",
+          "#9d96e3",
+          "#cfcceb",
+          "#eeedf8"
+        ]
+      },
+      "sky-mid": {
+        "role": "neutral",
+        "displayName": "Sky Mid",
+        "canonical": "#251a58",
+        "tonalRamp": [
+          "#1c1736",
+          "#2b1e66",
+          "#3f2c96",
+          "#533ac5",
+          "#7c69d3",
+          "#a599e1",
+          "#d2cdea",
+          "#efedf7"
+        ]
+      },
+      "sky-horizon": {
+        "role": "neutral",
+        "displayName": "Sky Horizon",
+        "canonical": "#3d4a7c",
+        "tonalRamp": [
+          "#1c2130",
+          "#2c3559",
+          "#404e82",
+          "#5466ab",
+          "#7d8bbf",
+          "#a6afd3",
+          "#d2d6e4",
+          "#eff0f6"
+        ]
+      },
+      "sign-why": {
+        "role": "neutral",
+        "displayName": "Sign Why",
+        "canonical": "#ffe7a0",
+        "tonalRamp": [
+          "#43340a",
+          "#856300",
+          "#c29100",
+          "#ffbf00",
+          "#ffce3d",
+          "#ffde7a",
+          "#f6e9c1",
+          "#fcf7e9"
+        ]
+      },
+      "sign-box": {
+        "role": "neutral",
+        "displayName": "Sign Box",
+        "canonical": "#ffc9b8",
+        "tonalRamp": [
+          "#43170a",
+          "#852000",
+          "#c22e00",
+          "#ff3d00",
+          "#ff6c3d",
+          "#ff9a7a",
+          "#f6cdc1",
+          "#fcede9"
+        ]
+      },
+      "sign-balance": {
+        "role": "neutral",
+        "displayName": "Sign Balance",
+        "canonical": "#bcd3ff",
+        "tonalRamp": [
+          "#0a1d43",
+          "#002e85",
+          "#0043c2",
+          "#0058ff",
+          "#3d80ff",
+          "#7aa8ff",
+          "#c1d3f6",
+          "#e9effc"
+        ]
+      },
+      "sign-boxes": {
+        "role": "neutral",
+        "displayName": "Sign Boxes",
+        "canonical": "#b9ebcb",
+        "tonalRamp": [
+          "#163622",
+          "#1d6738",
+          "#2b9752",
+          "#39c66c",
+          "#68d48f",
+          "#98e2b2",
+          "#ccead7",
+          "#edf8f1"
+        ]
+      },
+      "sign-below-zero": {
+        "role": "neutral",
+        "displayName": "Sign Below Zero",
+        "canonical": "#d9c9ff",
+        "tonalRamp": [
+          "#1b0a43",
+          "#270085",
+          "#3900c2",
+          "#4c00ff",
+          "#773dff",
+          "#a27aff",
+          "#d0c1f6",
+          "#eee9fc"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The equation; the only large thing on a screen."
+        "purpose": "The equation."
       },
       "entry": {
         "displayName": "Entry",
-        "purpose": "What the child has typed, on a 2px ink underline."
+        "purpose": "What the child has typed, inside the answer box."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Welcome and page titles."
+        "purpose": "The welcome title; page and sheet titles step down from it."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "The one sentence on a lesson or story card, max 26ch."
+        "purpose": "The one sentence on a lesson or welcome card."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "The question, the feedback title, a sheet's question."
+        "purpose": "Questions, feedback titles, the map callout."
       },
       "body": {
         "displayName": "Body",
@@ -220,29 +730,43 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Pills, top-bar links, floor numbers."
+        "purpose": "Pills, chips and top-bar tools."
+      },
+      "pixel": {
+        "displayName": "Pixel",
+        "purpose": "The tower world: floor signs, the map bar, card names and rarity tags, the title screen."
       }
     },
     "shadows": [
       {
-        "name": "key-edge",
-        "value": "0 2px 0 #c3c5c9",
-        "purpose": "Bottom edge under every white key and button; removed while pressed."
+        "name": "Key edge",
+        "value": "0 3px 0 var(--line-deep)",
+        "purpose": "under white keys and buttons. Coloured keys use their own edge colour (`--good-deep`, `--blue-edge`, `--gold-edge`)."
       },
       {
-        "name": "key-edge-accent",
-        "value": "0 2px 0 #b22d15",
-        "purpose": "The same edge under a red key or button."
-      },
-      {
-        "name": "sheet-lift",
+        "name": "Sheet lift",
         "value": "0 -8px 40px rgb(23 24 26 / 0.12)",
-        "purpose": "The bottom sheet, over a 30% ink backdrop."
+        "purpose": "the bottom sheet, over a 30% ink backdrop."
       },
       {
-        "name": "card-lift",
-        "value": "0 2px 0 #c3c5c9, 0 12px 28px rgb(23 24 26 / 0.08)",
-        "purpose": "The full-size creature card when it is won."
+        "name": "Card lift",
+        "value": "0 2px 0 var(--line-deep), 0 12px 28px rgb(23 24 26 / 0.08)",
+        "purpose": "a won creature card."
+      },
+      {
+        "name": "Callout lift",
+        "value": "0 2px 0 rgb(15 25 70 / 0.1), 0 10px 22px rgb(15 25 70 / 0.2)",
+        "purpose": "the current floor's callout and the welcome speech bubble. Quiet labels use `0 1px 0 rgb(15 25 70 / 0.08), 0 4px 10px rgb(15 25 70 / 0.12)`."
+      },
+      {
+        "name": "Top bar",
+        "value": "0 1px 0 rgb(23 24 26 / 0.06), 0 8px 24px rgb(20 30 80 / 0.14)",
+        "purpose": "the sticky map bar over the sky."
+      },
+      {
+        "name": "Contact shadow",
+        "value": "rgb(18 84 46 / 0.24)",
+        "purpose": "under trees, bushes, the tower's footing and a creature on grass; `rgb(60 35 10 / 0.22)` on a wooden floor."
       }
     ],
     "motion": [
@@ -268,7 +792,7 @@
       },
       {
         "name": "press-dip",
-        "value": "translateY(2px), edge removed, 120ms",
+        "value": "translateY(3px), edge removed, 120ms",
         "purpose": "Signature: a key dips and springs back, by pointer or physical keyboard, with a soft tick."
       },
       {
@@ -300,9 +824,32 @@
         "name": "sound-climb",
         "value": "C5, E5, G5 sine, gain 0.05",
         "purpose": "Climbing a floor."
+      },
+      {
+        "name": "arrive",
+        "value": "520ms",
+        "purpose": "The welcome picture and the progress bar."
+      },
+      {
+        "name": "mage-pace",
+        "value": "26ms a character, 130ms after a comma, 260ms after . ! ? :",
+        "purpose": "The mage's answer typed out in the help sheet."
+      },
+      {
+        "name": "sound-babble",
+        "value": "square wave through a 1500Hz band-pass, 75ms, sliding up or down, gain 0.05",
+        "purpose": "One chirp on every other letter of the mage's answer."
       }
     ],
     "breakpoints": [
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "narrow-map",
+        "value": "860px"
+      },
       {
         "name": "wide",
         "value": "1000px"
@@ -322,17 +869,17 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one red control on a screen: next, check, start.",
+      "description": "The one green way forward on a screen.",
       "html": "<button class=\"ds-btn-primary\">Next</button>",
-      "css": ".ds-btn-primary { min-height:48px; min-width:200px; padding:0 20px; border-radius:12px; border:1.5px solid var(--accent); box-shadow:0 2px 0 #b22d15; background:var(--accent); color:var(--on-accent); font:600 17px var(--font); cursor:pointer; transition:transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease), background var(--quick) ease; } .ds-btn-primary:hover { background:#cf3519; } .ds-btn-primary:active { transform:translateY(2px); box-shadow:0 0 0 #b22d15; } .ds-btn-primary:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }"
+      "css": ".ds-btn-primary { min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--good); box-shadow: 0 3px 0 var(--good-deep); background: var(--good); color: #fff; font: 700 17px var(--font); white-space: nowrap; cursor: pointer; transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1), background 120ms ease; } .ds-btn-primary:hover { background: #137336; } .ds-btn-primary:active { transform: translateY(3px); box-shadow: 0 0 0 var(--good-deep); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }"
     },
     {
       "name": "Keypad",
       "kind": "custom",
       "refersTo": "key",
-      "description": "Operation keys, the typed entry on an ink underline, number keys and the red confirm key.",
-      "html": "<div class=\"ds-pad\"><div class=\"ds-pad-ops\"><button class=\"ds-key\">+</button><button class=\"ds-key ds-key-on\">−</button><button class=\"ds-key\">×</button><button class=\"ds-key\">÷</button></div><div class=\"ds-pad-typed\">− 3</div><div class=\"ds-pad-grid\"><button class=\"ds-key\">1</button><button class=\"ds-key\">2</button><button class=\"ds-key\">3</button><button class=\"ds-key\">4</button><button class=\"ds-key\">5</button><button class=\"ds-key\">6</button><button class=\"ds-key ds-key-ok\">OK</button></div></div>",
-      "css": ".ds-pad { display:flex; flex-direction:column; gap:12px; width:300px; font-family:var(--font); } .ds-pad-ops { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; } .ds-pad-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; } .ds-pad-typed { min-height:60px; padding:2px 4px; border-bottom:2px solid var(--ink); color:var(--ink); font-size:36px; font-weight:600; font-variant-numeric:tabular-nums; } .ds-key { min-height:54px; border-radius:12px; border:1.5px solid var(--line); box-shadow:0 2px 0 var(--line-deep); background:var(--paper); color:var(--ink); font:500 22px var(--font); cursor:pointer; transition:transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease), background var(--quick) ease; } .ds-key:hover { background:var(--surface); } .ds-key:active { transform:translateY(2px); box-shadow:0 0 0 var(--line-deep); } .ds-key:focus-visible { outline:2px solid var(--ink); outline-offset:3px; } .ds-key-on, .ds-key-on:hover, .ds-key-ok, .ds-key-ok:hover { background:var(--accent); border-color:var(--accent); box-shadow:0 2px 0 #b22d15; color:var(--on-accent); } .ds-key-ok { grid-column:1 / -1; margin-top:6px; font-size:17px; font-weight:600; } .ds-key-ok:hover { background:#cf3519; }"
+      "description": "Where every answer is typed: white numbers, blue signs, green OK.",
+      "html": "<div class=\"ds-pad\"><div class=\"ds-pad-ops\"><button class=\"ds-key ds-key-sign\">+</button><button class=\"ds-key ds-key-on\">−</button><button class=\"ds-key ds-key-sign\">×</button><button class=\"ds-key ds-key-sign\">÷</button></div><div class=\"ds-pad-typed\">− 3</div><div class=\"ds-pad-grid\"><button class=\"ds-key\">1</button><button class=\"ds-key\">2</button><button class=\"ds-key\">3</button><button class=\"ds-key\">4</button><button class=\"ds-key\">5</button><button class=\"ds-key\">6</button><button class=\"ds-key ds-key-ok\">OK</button></div></div>",
+      "css": ".ds-pad { display:flex; flex-direction:column; gap:12px; width:300px; font-family:var(--font); } .ds-pad-ops { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; } .ds-pad-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; } .ds-pad-typed { display:flex; align-items:center; justify-content:center; min-height:64px; padding:2px 16px; border:2px solid var(--blue); border-radius:16px; background:var(--paper); color:var(--ink); font-size:34px; font-weight:700; font-variant-numeric:tabular-nums; } .ds-key { min-height:58px; border-radius:14px; border:1.5px solid var(--line); box-shadow:0 3px 0 var(--line-deep); background:var(--paper); color:var(--ink); font:600 24px var(--font); cursor:pointer; transition:transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease), background var(--quick) ease; } .ds-key:hover { background:var(--surface); } .ds-key:active { transform:translateY(3px); box-shadow:0 0 0 var(--line-deep); } .ds-key:focus-visible { outline:2px solid var(--ink); outline-offset:3px; } .ds-key-sign { background:var(--blue-soft); border-color:var(--blue-edge); box-shadow:0 3px 0 var(--blue-edge); color:var(--blue); font-weight:700; } .ds-key-sign:hover { background:#dbe6fd; } .ds-key-on, .ds-key-on:hover { background:var(--blue); border-color:var(--blue); box-shadow:0 3px 0 var(--blue-deep); color:#fff; } .ds-key-ok, .ds-key-ok:hover { background:var(--good); border-color:var(--good); box-shadow:0 3px 0 var(--good-deep); color:#fff; } .ds-key-ok { grid-column:1 / -1; margin-top:6px; min-height:60px; font-size:19px; font-weight:700; } .ds-key-ok:hover { background:#137336; }"
     },
     {
       "name": "Pill",
@@ -362,9 +909,9 @@
       "name": "Feedback Panel",
       "kind": "card",
       "refersTo": "feedback-panel",
-      "description": "The answer to an answer: a quiet grey panel; a right answer carries an ink check.",
+      "description": "A right answer: green wash, a drawn check, and the way forward.",
       "html": "<div class=\"ds-feedback\"><p class=\"ds-feedback-title\">Yes. 3 taken from both sides leaves x = 4.</p><button class=\"ds-feedback-next\">Next</button></div>",
-      "css": ".ds-feedback { display:flex; flex-direction:column; align-items:center; gap:12px; max-width:520px; padding:24px; border-radius:16px; background:var(--surface); font-family:var(--font); color:var(--ink); } .ds-feedback-title { margin:0; font-size:20px; font-weight:600; text-align:center; text-wrap:balance; } .ds-feedback-title::before { content:''; display:block; width:36px; height:36px; margin:0 auto 10px; border-radius:50%; background:var(--ink) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M11 18.5l5 5 9.5-10.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; } .ds-feedback-next { min-height:48px; min-width:200px; padding:0 20px; border-radius:12px; border:1.5px solid var(--accent); box-shadow:0 2px 0 #b22d15; background:var(--accent); color:var(--on-accent); font:600 17px var(--font); cursor:pointer; transition:transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease); } .ds-feedback-next:hover { background:#cf3519; } .ds-feedback-next:active { transform:translateY(2px); box-shadow:0 0 0 #b22d15; }"
+      "css": ".ds-feedback { display:flex; flex-direction:column; align-items:center; gap:12px; max-width:520px; padding:24px; border-radius:16px; background:var(--good-soft); box-shadow:inset 0 0 0 1.5px #bfe6cd; font-family:var(--font); color:var(--ink); } .ds-feedback-title { margin:0; font-size:22px; font-weight:800; color:var(--good-deep); text-align:center; text-wrap:balance; } .ds-feedback-title::before { content:''; display:block; width:44px; height:44px; margin:0 auto 10px; border-radius:50%; background:var(--good) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M11 18.5l5 5 9.5-10.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; } .ds-feedback-next { min-height:48px; min-width:200px; padding:0 20px; border-radius:12px; border:1.5px solid var(--good); box-shadow:0 3px 0 var(--good-deep); background:var(--good); color:#fff; font:700 17px var(--font); cursor:pointer; transition:transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease); } .ds-feedback-next:hover { background:#137336; } .ds-feedback-next:active { transform:translateY(3px); box-shadow:0 0 0 var(--good-deep); }"
     },
     {
       "name": "Quiz Choices",
@@ -375,84 +922,113 @@
       "css": ".ds-quiz { display:flex; gap:10px; } .ds-quiz-choice { min-width:96px; min-height:56px; border-radius:12px; border:1.5px solid var(--line); box-shadow:0 2px 0 var(--line-deep); background:var(--paper); color:var(--ink); font:600 20px var(--font); cursor:pointer; transition:transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease), background var(--quick) ease; } .ds-quiz-choice:hover { background:var(--surface); } .ds-quiz-choice:active { transform:translateY(2px); box-shadow:0 0 0 var(--line-deep); } .ds-quiz-choice:focus-visible { outline:2px solid var(--ink); outline-offset:3px; } .ds-quiz-right, .ds-quiz-right:hover { background:var(--ink); border-color:var(--ink); color:var(--bg); } .ds-quiz-miss, .ds-quiz-miss:hover { background:var(--surface); color:var(--ink-soft); text-decoration:line-through; }"
     },
     {
-      "name": "Progress and Step Dots",
+      "name": "Play Top Beam",
       "kind": "nav",
       "refersTo": "icon-button",
-      "description": "The thin ink progress bar of a play screen and the dots of a five-problem door.",
-      "html": "<div class=\"ds-progress-row\"><div class=\"ds-progress\"><span></span></div><div class=\"ds-dots\"><i class=\"ds-dot ds-dot-done\"></i><i class=\"ds-dot ds-dot-done\"></i><i class=\"ds-dot ds-dot-now\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i></div></div>",
-      "css": ".ds-progress-row { display:flex; align-items:center; gap:16px; width:320px; } .ds-progress { flex:1; height:6px; border-radius:3px; background:var(--line); overflow:hidden; } .ds-progress > span { display:block; width:40%; height:100%; border-radius:3px; background:var(--ink); transition:width var(--slow) var(--ease); } .ds-dots { display:flex; gap:8px; } .ds-dot { width:10px; height:10px; border-radius:50%; border:1.5px solid var(--line-deep); } .ds-dot-done { background:var(--line-deep); } .ds-dot-now { border-color:var(--ink); }"
+      "description": "The top of every play screen: a beam of the tower with the close icon, the progress slot, a gold flag, the streak and points chips, and the mage's Help button.",
+      "html": "<div class=\"ds-beam\"><span class=\"ds-beam-x\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></span><div class=\"ds-slot\"><span></span></div><svg class=\"ds-beam-flag\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\"><path d=\"M4 22V3h13l-2 5 2 5H6v9z\"/></svg><span class=\"ds-beam-chip\">0</span><button class=\"ds-beam-help\"><i></i>Hjälp</button></div>",
+      "css": ".ds-beam { display:flex; align-items:center; gap:16px; width:560px; height:62px; box-sizing:border-box; padding:0 16px 2px; background:linear-gradient(to bottom,#1b1530,#120b24); box-shadow:inset 0 -2px 0 #b08a3c; font-family:var(--pixel); } .ds-beam-x { display:grid; place-items:center; width:44px; height:44px; color:#d8d2e6; } .ds-slot { flex:1; height:14px; border-radius:4px; background:#0b0716; box-shadow:inset 0 0 0 2px #3d3358; } .ds-slot > span { display:block; width:40%; height:100%; border-radius:4px; background:#2fb765; box-shadow:inset 0 0 0 2px #1c8a48; transition:width 520ms var(--ease); } .ds-beam-flag { color:#ffd76a; margin-left:-8px; } .ds-beam-chip { display:inline-flex; align-items:center; min-height:36px; padding:0 12px; border-radius:18px; background:rgb(227 154 18 / 0.2); color:#ffd76a; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; } .ds-beam-help { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px 0 6px; border:0; border-radius:10px; background:#2c2540; box-shadow:0 3px 0 #0b0716; color:#f1d9a0; font-family:var(--pixel); font-size:18px; font-weight:700; letter-spacing:0.02em; cursor:pointer; transition:background var(--quick) ease, transform var(--quick) var(--ease); } .ds-beam-help i { width:32px; height:32px; border-radius:8px; background:#1b1530 url(/art/mage-idle.png) center/28px 28px no-repeat; box-shadow:inset 0 0 0 2px #b08a3c; image-rendering:pixelated; } .ds-beam-help:hover { background:#3a3154; } .ds-beam-help:active { transform:translateY(2px); box-shadow:0 1px 0 #0b0716; } .ds-beam-help:focus-visible { outline:3px solid #7df9ff; outline-offset:2px; }"
     },
     {
-      "name": "Chat Bubbles",
+      "name": "Mage Chat",
       "kind": "custom",
       "refersTo": "chat-bubble-child",
-      "description": "The Ask sheet's conversation: the child in ink, the helper in quiet grey.",
-      "html": "<div class=\"ds-chat\"><p class=\"ds-chat-kid\">Why minus 3?</p><p class=\"ds-chat-ai\">Because 3 marbles sit next to the box. Take 3 from both pans and the box is alone.</p></div>",
-      "css": ".ds-chat { display:flex; flex-direction:column; gap:10px; width:320px; font-family:var(--font); } .ds-chat p { margin:0; padding:12px 16px; border-radius:16px; max-width:85%; font-size:17px; line-height:1.4; } .ds-chat-kid { align-self:flex-end; background:var(--ink); color:var(--bg); border-bottom-right-radius:6px !important; } .ds-chat-ai { align-self:flex-start; background:var(--surface); color:var(--ink); border-bottom-left-radius:6px !important; }"
+      "description": "The help sheet's conversation: the child in ink on the right, the mage's face beside his quiet grey bubble on the left.",
+      "html": "<div class=\"ds-chat\"><p class=\"ds-chat-kid\">Why minus 3?</p><div class=\"ds-chat-row\"><i class=\"ds-chat-face\"></i><p class=\"ds-chat-ai\">Because 3 marbles sit next to the box. Take 3 from both pans and the box is alone.</p></div></div>",
+      "css": ".ds-chat { display:flex; flex-direction:column; gap:10px; width:340px; font-family:var(--font); } .ds-chat p { margin:0; padding:12px 16px; border-radius:16px; font-size:17px; line-height:1.4; } .ds-chat-kid { align-self:flex-end; max-width:85%; background:var(--ink); color:var(--bg); border-bottom-right-radius:6px !important; } .ds-chat-row { display:flex; align-items:flex-end; gap:8px; max-width:92%; } .ds-chat-face { flex:none; width:40px; height:40px; border-radius:12px; background:#1b1530 url(/art/mage-idle.png) center/36px 36px no-repeat; box-shadow:inset 0 0 0 2px #b08a3c; image-rendering:pixelated; } .ds-chat-ai { background:var(--surface); color:var(--ink); border-bottom-left-radius:6px !important; }"
+    },
+    {
+      "name": "Map Sheet",
+      "kind": "card",
+      "refersTo": "button-primary",
+      "description": "The floor preview that rises from the bottom of the map: dark stone with a brass edge, all in the pixel face.",
+      "html": "<div class=\"ds-msheet\"><h2>Våning 1</h2><p class=\"ds-msheet-about\">Hitta tal som saknas</p><p class=\"ds-msheet-idea\">Ett tal har gömt sig. Kan du lista ut vilket?</p><button class=\"ds-msheet-go\">Starta</button><button class=\"ds-msheet-quiet\">Stäng</button></div>",
+      "css": ".ds-msheet { width:360px; padding:28px 24px 24px; border-radius:20px 20px 0 0; background:linear-gradient(#221d30,#1b1626); box-shadow:inset 0 2px 0 #b08a3c, inset 2px 0 0 #b08a3c, inset -2px 0 0 #b08a3c; color:#d8d2e6; font-family:var(--pixel); display:flex; flex-direction:column; } .ds-msheet h2 { margin:2px 0 4px; font-size:26px; font-weight:700; letter-spacing:0.02em; color:#f1d9a0; } .ds-msheet-about { margin:0 0 8px; font-size:20px; font-weight:700; letter-spacing:0.02em; color:#fff; } .ds-msheet-idea { margin:0 0 22px; font-size:18px; line-height:1.35; } .ds-msheet button { min-height:48px; margin-top:10px; border-radius:12px; font-family:var(--pixel); font-size:19px; font-weight:700; letter-spacing:0.02em; cursor:pointer; transition:background var(--quick) ease, transform var(--quick) var(--ease); } .ds-msheet-go { border:1.5px solid var(--good); background:var(--good); box-shadow:0 3px 0 var(--good-deep); color:#fff; } .ds-msheet-go:hover { background:#137336; } .ds-msheet-quiet { border:1.5px solid #4a4063; background:#2c2540; box-shadow:0 3px 0 #120e1c; color:#eee9f7; } .ds-msheet-quiet:hover { background:#372e50; } .ds-msheet button:active { transform:translateY(2px); } .ds-msheet button:focus-visible { outline:3px solid #7df9ff; outline-offset:2px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Clear Desk",
-    "overview": "**Creative North Star: \"The Clear Desk\"**\n\nA white desk with one thing on it. Each screen holds a picture, one short sentence and one place to act. The system is the familiar clean learning-app standard, played straight: white ground, near-black ink, cool greys for keys and lines, and a single red that marks where to act. Everything is small, quiet and medium-weight; nothing competes with the equation.\n\nThe picture and the keypad are the two fixed objects. On a wide screen the picture sits on the left and the keys on the right, and the left never moves when the right changes height. Drawings (scale, boxes, bags, bikes, scenes, the tower) are ink lines on white with red only on the thing that counts: the marbles, the hidden number, the jump on the number line.\n\nLoud, large and many-coloured designs were rejected by the user. There are no points, streaks, timers or flashing rewards, and no read-aloud voice.",
+    "northStar": "The Clear Desk in the Tower",
+    "overview": "There are two kinds of screen. Play screens are a white desk with one thing on it: a picture, one short sentence and one place to act. Around them is the tower's own world: a dark stone wizard's tower with twenty rooms lit from inside, standing in a pine forest at night. The collectible cards are pixel-art fantasy creatures and belong to the same world. The map and the welcome screen live in that world; lessons, problems, sheets and reference pages stay white.\n\nColour has a job on the white screens. Green is right and go, blue is for math signs, gold is for points and x, red is for delete, marbles and the thing that changes. Right answers are rewarded: points, a streak counter, sparks, and confetti when a floor is cleared. There are no timers and nothing alarming about a miss.\n\nThe earlier red-and-white version with no rewards was replaced on 2026-12-04. Loud, large and busy layouts are still rejected, and there is no read-aloud voice.",
     "keyCharacteristics": [
-      "One ground (white), one ink, one red; greys only for keys, lines and quiet panels.",
-      "One thing to do per screen; one red control at a time.",
-      "Keys are white with a thin grey border and a 2px deeper bottom edge; they dip when pressed.",
-      "Right and wrong are never told by colour: right is ink with a drawn check, \"not yet\" is a neutral grey panel.",
-      "Ink-line drawings with red marbles; the same round line in icons, scenes and the tower.",
-      "Short ease-out motion, 120 to 320 ms; small synthesized sounds with an off switch."
+      "White play screens; one green way forward per screen.",
+      "Four colours with fixed meanings: green, blue, gold, red.",
+      "Keys have a thin border and a 3px deeper bottom edge, and dip when pressed.",
+      "Right is green with a drawn check; \"not yet\" is a neutral grey panel.",
+      "The tower world is flat-colour drawing with no outlines; creatures and lesson pictures are ink-line drawings.",
+      "Everything in the world stands on something: trees on the hills, the tower on the grass, the creature on the floor.",
+      "In the help sheet his own question comes first; ready questions are few and always fit the screen."
     ],
     "rules": [
       {
-        "name": "The Act-Here Rule",
-        "body": "Red means \"act here\" or \"this is the thing that changes\". One red control per screen. Red is never a decoration, a heading colour or a panel.",
+        "name": "The Four Jobs Rule",
+        "body": "Green is right and go, blue is math signs, gold is points, x and the gold coins of floor 1, red is delete and the counted thing. A colour never does another colour's job, and none of them is decoration on a white screen.",
         "section": "colors"
       },
       {
-        "name": "The Ink-Is-Right Rule",
-        "body": "A right answer turns ink-black with a drawn check. A miss turns grey with a strike-through. Red and green never say right or wrong.",
+        "name": "The One Green Rule",
+        "body": "One green control per screen: the way forward.",
         "section": "colors"
       },
       {
-        "name": "The Neutral Miss Rule",
-        "body": "The \"not yet\" panel is the same quiet grey as any other panel. Nothing about a miss is alarming.",
+        "name": "The Check Rule",
+        "body": "Right is never told by colour alone: a right answer also gets a drawn check. A miss is a grey panel and one specific nudge.",
         "section": "colors"
+      },
+      {
+        "name": "The Two Palettes Rule",
+        "body": "World colours (stone, ground, sky, room walls) stay in the world. Signs that belong to the tower are dark with brass edges, and so are the map's sheets and the beam across the top of a play screen; the desk under that beam, its sheets and its lesson controls are white with ink text. The button is green in both.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Figtree is for learning; Pixelify Sans is for the world around it. The desk of a screen that teaches uses no pixel type, however good it looks; the beam above it and the floor rail beside it belong to the tower and do.",
+        "section": "typography"
       },
       {
         "name": "The Tabular Rule",
-        "body": "Every number that can change (equation, entry, check line, counters, tables) uses tabular figures so nothing shifts as digits change.",
+        "body": "Every number that can change uses tabular figures.",
         "section": "typography"
       },
       {
         "name": "The Short Line Rule",
-        "body": "Play text is capped at 26 to 32 characters per line and balanced. A card says one or two short sentences.",
+        "body": "Play text is capped at 26 to 32 characters per line and balanced; a card says one or two short sentences.",
         "section": "typography"
       },
       {
         "name": "The Key Edge Rule",
-        "body": "Anything pressable that looks like a key has a 1.5px border and a 2px bottom edge, and dips 2px in 120 ms when pressed, by pointer or by the physical keyboard. Things that are not keys (pills, links, icon buttons, panels) have no edge.",
+        "body": "Anything pressable that looks like a key has a 1.5px border and a bottom edge, and dips 3px in 120ms when pressed, by pointer or physical keyboard.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Grounded Rule",
+        "body": "Nothing in the world floats. Trees are placed with the same curve that draws the hill; the tower's footing ends exactly on the grass line; a callout's pointer touches the wall it speaks for. No zero-offset glows or pulsing rings around objects.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep one red control per screen: the main button, or the selected key while a move is being built.",
-      "Do show a right answer in ink with a drawn check, and a miss in grey with a strike-through and one specific nudge.",
-      "Do give every key-like control the 1.5px border, the 2px bottom edge and the 2px dip in 120 ms.",
-      "Do draw pictures as ink lines (3px, round caps and joins, white fill) with red only on the counted thing.",
-      "Do use tabular figures on every number that can change.",
-      "Do keep targets at 44px or more, and play text within 26 to 32 characters per line.",
-      "Do put the picture on the left and the 360px answer panel on the right from 1000px up, with the left column fixed from the top.",
-      "Do honour reduced motion and the sound off switch in anything new that moves or sounds."
+      "Do keep one green control per screen, and give green, blue, gold and red only their own jobs.",
+      "Do show a right answer in green with a drawn check, and a miss as a grey panel with one specific nudge.",
+      "Do give every key-like control the 1.5px border, the bottom edge and the dip in 120ms.",
+      "Do build world pictures from the parts in `Tower.tsx`, and place anything that stands on the ground with the hill's own curve plus a contact shadow.",
+      "Do align a screen's picture, text and buttons to one column so nothing drifts on a wide window.",
+      "Do put the child's own question first in the help sheet, with at most two ready questions that work on every screen.",
+      "Do show the app name on a first-launch screen.",
+      "Do use tabular figures on every number that can change, and keep targets at 44px or more.",
+      "Do honour reduced motion and the sound off switch in anything new that moves or sounds.",
+      "Do make practice step up: each right answer in a row brings a harder problem in a different form."
     ],
     "donts": [
-      "Don't use red or green to say right or wrong, and don't use red for headings, panels or decoration.",
-      "Don't add a second accent colour, gradients or tinted panels; loud, large and many-coloured designs were rejected.",
-      "Don't add points, streaks, timers, confetti or flashing rewards.",
-      "Don't add a read-aloud voice.",
-      "Don't put ambient shadows on things that stay on the page; soft shadow is for the sheet and a won card only.",
+      "Don't use a colour outside its job, or world colours on controls.",
+      "Don't let anything in the world float: no trees positioned by percentage over a stretched hill, no callout that stops short of what it points at.",
+      "Don't put zero-offset glows or pulsing rings around objects to mark them.",
+      "Don't offer a ready question that only fits some screens, or two that lead to the same answer.",
+      "Don't list an action that leaves the screen (restart the lesson) among the questions.",
+      "Don't add timers, or anything alarming about a miss.",
+      "Don't make the world cute: no pastel daylight, round lollipop trees or smiling blob creatures.",
+      "Don't add a read-aloud voice. The mage's chirps are not one: they carry no words, follow the sound switch and only sound while his answer is typed out.",
+      "Don't put ambient shadows on things that sit on a white play screen.",
       "Don't use Faint Ink, Line or Deep Line for text that must be read.",
-      "Don't set white text on red below 17px semibold; the pair is 4.6:1.",
-      "Don't let anything loop on a play screen; the map ring breathes twice and stops."
+      "Don't let anything loop on a play screen; loops belong to the world."
     ]
   }
 }

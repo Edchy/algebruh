@@ -80,8 +80,13 @@ async function answer() {
   }
   let ans;
   if (story) {
-    const [a, b] = story.match(/\d+/g).map(Number);
-    ans = /(fick |kom\.| kom |got |came)/.test(story) ? b - a : a + b;
+    const n = story.match(/\d+/g).map(Number);
+    const [a, b] = n;
+    // two things happened: "got 3 and then 2 more", or "4 got on and 2 got off"
+    if (n.length === 3) ans = /klev av|gav bort|got off|gave/.test(story) ? n[2] + n[1] - a : n[2] - a - n[1];
+    // the first sentence names a number, so what changed is hidden
+    else if (/\d/.test(story.split('.')[0])) ans = Math.abs(a - b);
+    else ans = /(fick |kom\.| kom |got |came)/.test(story) ? b - a : a + b;
   } else {
     const q = E.parseEquation(eqText());
     for (let v = -200; v <= 400; v++) if (Math.abs(E.evaluate(q.left, v) - E.evaluate(q.right, v)) < 1e-9) { ans = v; break; }
@@ -105,14 +110,24 @@ async function step(): Promise<string> {
     for (const d of String(Math.abs(ans))) { click(btn(d, typed)); await w(20); }
     return click(btn('OK', typed)), 'quiz';
   }
+  // The bikes module ends with "more riddles" as its main button; leave for the tower instead.
+  const bikesEnd = document.querySelector('[data-bikes-end]');
+  if (bikesEnd) return ((window as any).__run.bikes = true), click(bikesEnd), 'bikes';
+  // After solving: the check, typed on a number pad.
+  const chk = document.querySelector('[data-check]');
+  if (chk) {
+    const v = Number(chk.getAttribute('data-check'));
+    if (v < 0) { click([...chk.querySelectorAll('button')].find((b) => ['−', '-', '–'].includes(b.textContent.trim()))); await w(20); }
+    for (const d of String(Math.abs(v))) { click(btn(d, chk)); await w(20); }
+    await w(40);
+    return click(btn('OK', chk)), 'check';
+  }
   const fb = document.querySelector('.feedback');
   if (fb) return click(fb.querySelector('.btn-primary')), 'feedback';
   if (document.querySelector('[class*=picker],[data-expr],.choiceGrid,.choiceList,.choiceRow,.openBags,.answerArea')) return await answer(), 'answer';
   if (next) return click(next), 'next';
   const main = document.querySelector('main .btn-primary');
   if (main) return click(main), 'continue';
-  const node = document.querySelector('[role=listitem][tabindex] [class*=ring]')?.parentElement;
-  if (node) return click(node), 'node';
   if (document.querySelector('[class*=equation]')) return await w(400), 'wait';
   return 'stuck';
 }
@@ -134,5 +149,6 @@ export async function climb() {
     if (r === 'stuck') { run.log.push('stuck', s, document.body.innerText.slice(0, 300)); break; }
   }
   run.done = true;
-  document.title = run.ok ? 'CLIMB OK' : 'CLIMB STUCK';
+  document.title = (run.ok ? 'CLIMB OK' : 'CLIMB STUCK') + (run.bikes ? ' +BIKES' : '');
+  document.body.setAttribute('data-climb-log', JSON.stringify(run.log).slice(0, 1500));
 }

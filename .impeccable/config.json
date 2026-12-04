@@ -13,5 +13,6 @@
         "reason": "Claude triage: L73 is the speech-bubble's full ink outline (same line-drawn style as the box, pouch and book visuals), not an accent stripe on a card"
       }
     ]
-  }
+  },
+  "buildPath": "code"
 }

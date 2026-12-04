@@ -9,28 +9,29 @@ import type { Trap } from './mistakes';
 export type Range = [number, number];
 
 export type GeneratorConfig =
-  | { kind: 'story'; x: Range; a: Range } //              "You had some marbles. You got 2 more..."
+  | { kind: 'story'; x: Range; a: Range; forms?: 1 | 2 | 3 } // "You had some cards. You got 2 more..." (2: what changed is hidden, 3: two things happen)
   | { kind: 'riddle'; x: Range; a: Range } //             "I add 3 and get 7" → pick ☐ + 3 = 7
-  | { kind: 'boxPlus'; x: Range; a: Range } //            ☐ + 3 = 7
+  | { kind: 'boxPlus'; x: Range; a: Range; minus?: boolean } // ☐ + 3 = 7 (minus: also ☐ − 3 = 4)
   | { kind: 'xPick'; x: Range; a: Range } //              x + 3 = 7, pick
   | { kind: 'balanceCheck'; a: Range; b: Range } //       is 4 + 3 = 7 level?
   | { kind: 'sameBothSides'; a: Range; b: Range } //      tips or stays?
-  | { kind: 'xPlusA'; x: Range; a: Range } //             x + 5 = 12
+  | { kind: 'xPlusA'; x: Range; a: Range; swap?: boolean } // x + 5 = 12 (swap: also 5 + x = 12)
   | { kind: 'xMinusA'; a: Range; b: Range } //            x − 4 = 10   (b = right side)
   | { kind: 'aX'; a: Range; x: Range } //                 3x = 12
   | { kind: 'xDivA'; a: Range; q: Range } //              x ÷ 4 = 3    (q = right side)
-  | { kind: 'twoStep'; a: Range; x: Range; b: Range } // 2x + 1 = 9, 3x − 2 = 10
-  | { kind: 'collect'; a: Range; b: Range; c: Range } //   2x + 3x + 4 → pick 5x + 4
-  | { kind: 'bothSides'; a: Range; c: Range; x: Range; b: Range } // 5x + 2 = 3x + 10
-  | { kind: 'expand'; a: Range; b: Range } //             3(x + 2) → pick 3x + 6
-  | { kind: 'bagSolve'; a: Range; b: Range; x: Range } // 3(x + 2) = 21, 4(x + 3) = 2x + 20
-  | { kind: 'belowZero'; a: Range; b: Range } //          2 − 5 = ☐
-  | { kind: 'minusMinus'; a: Range; b: Range } //         5 − (−3) = ☐
-  | { kind: 'signsMul'; a: Range; b: Range } //           (−3) · (−4) = ☐
+  | { kind: 'twoStep'; a: Range; x: Range; b: Range; swap?: boolean; plain?: boolean; story?: boolean } // 2x + 1 = 9, 3x − 2 = 10 (swap: also 1 + 2x = 9; plain: plus only; story: told in words, the kid writes the equation)
+  | { kind: 'collect'; a: Range; b: Range; c: Range; plain?: boolean } //   2x + 3x + 4 → pick 5x + 4, 5x − 2x + 4 (plain: plus only)
+  | { kind: 'bothSides'; a: Range; c: Range; x: Range; b: Range; forms?: 1 | 2 | 3 } // 5x + 2 = 3x + 10 (forms 2: also 3x + 10 = 5x + 2 and 5x − 2 = 3x + 10; forms 3: also 10 − x = 4)
+  | { kind: 'expand'; a: Range; b: Range; plain?: boolean; flip?: boolean } //             3(x + 2) → pick 3x + 6, 3(x − 2) (plain: plus only; flip: also 2(5 − x))
+  | { kind: 'bagSolve'; a: Range; b: Range; x: Range; story?: boolean } // 3(x + 2) = 21, 4(x + 3) = 2x + 20 (story: told in words, the kid writes the equation)
+  | { kind: 'belowZero'; a: Range; b: Range; plain?: boolean } //          2 − 5 = ☐, −6 + 2, −2 − 3 (plain: only the first)
+  | { kind: 'minusMinus'; a: Range; b: Range; plain?: boolean } //         5 − (−3) = ☐, −4 − (−6) (plain: starts above zero)
+  | { kind: 'signsMul'; a: Range; b: Range; div?: boolean } //           (−3) · (−4) = ☐ (div: also (−12) ÷ 3 = ☐)
   | { kind: 'negAnswer'; x: Range; a: Range } //          x + 7 = 3
-  | { kind: 'negCoef'; a: Range; x: Range }; //           −3x = 18
+  | { kind: 'negCoef'; a: Range; x: Range } //            −3x = 18
+  | { kind: 'mix'; of: GeneratorConfig[] }; //            one of several kinds, so he has to look before he acts
 
-export type GeneratorKind = GeneratorConfig['kind'];
+export type GeneratorKind = Exclude<GeneratorConfig['kind'], 'mix'>;
 
 export type Problem = {
   key: string;
@@ -46,6 +47,8 @@ export type Problem = {
   choices?: string[];
   /** Shown as words instead of an equation (i18n key in `stories`). */
   story?: { key: string; params: Record<string, number> };
+  /** Solve mode: the kid first writes the story as an equation, then solves it. */
+  write?: boolean;
   /** sameBothSides: marbles taken off each pan. */
   action?: { left: number; right: number };
   /** Draw x as an empty box. */
@@ -166,13 +169,65 @@ function rewriteProblem(
 const kx = (k: number): Expr => mul(num(k), x); // k·x, shown as kx (or x when k = 1)
 const plus = (e: Expr, n: number): Expr => (n === 0 ? e : n > 0 ? add(e, num(n)) : sub(e, num(-n)));
 
+/** A story problem: words on screen, an equation underneath for the check. */
+function storyProblem(key: string, params: Record<string, number>, equation: Equation, answer: number, think: Step, traps: Trap[]): Problem {
+  return {
+    key: `${key}|${Object.values(params).join('|')}`,
+    kind: 'story',
+    equation,
+    answer,
+    story: { key, params },
+    steps: [think, checkStep(equation, answer)],
+    traps: cleanTraps(answer, traps),
+  };
+}
+
+const pickOf = <T,>(rng: Rng, arr: T[]): T => arr[Math.floor(rng() * arr.length)];
+
+/** What changed is the hidden number: "You had 5. You got some more. Now you have 8." */
+function storyChange(c: Extract<GeneratorConfig, { kind: 'story' }>, rng: Rng): Problem {
+  const xv = int(rng, c.x), a = int(rng, c.a), b = a + xv;
+  if (coin(rng)) {
+    const key = pickOf(rng, ['goldGotSome', 'busOnSome', 'coinsGotSome']);
+    return storyProblem(key, { a, b }, eq(add(num(a), x), num(b)), xv, { kind: 'think', key: 'storyChangeUp', params: { a, b, x: xv } }, [{ value: a + b, mistake: 'sameOperation' }]);
+  }
+  const key = pickOf(rng, ['goldGaveSome', 'birdsFlewSome', 'applesAteSome']);
+  return storyProblem(key, { a, b }, eq(sub(num(b), x), num(a)), xv, { kind: 'think', key: 'storyChangeDown', params: { a, b, x: xv } }, [{ value: a + b, mistake: 'sameOperation' }]);
+}
+
+/** Two things happen before the count: "You got 3 and then 2 more", "4 got on and 2 got off". */
+function storyTwo(c: Extract<GeneratorConfig, { kind: 'story' }>, rng: Rng): Problem {
+  const xv = int(rng, c.x), a = int(rng, c.a);
+  let k = int(rng, c.a);
+  if (coin(rng)) {
+    const b = xv + a + k, s = a + k;
+    const key = pickOf(rng, ['goldGotTwice', 'birdsCameTwice']);
+    return storyProblem(key, { a, c: k, b }, eq(add(add(x, num(a)), num(k)), num(b)), xv, { kind: 'think', key: 'storyTwoPlus', params: { a, c: k, s, b, x: xv } }, [
+      { value: b - a, mistake: 'stoppedEarly' },
+      { value: b + s, mistake: 'sameOperation' },
+    ]);
+  }
+  if (k === a) k = a + 1;
+  // Never fewer than one left after the second thing happens.
+  const start = Math.max(xv, k - a + 1), b = start + a - k;
+  const key = pickOf(rng, ['busOnOff', 'goldGotGave']);
+  return storyProblem(key, { a, c: k, b }, eq(sub(add(x, num(a)), num(k)), num(b)), start, { kind: 'think', key: 'storyTwoMixed', params: { a, c: k, b, x: start } }, [
+    { value: b + k, mistake: 'stoppedEarly' },
+    { value: b + a - k, mistake: 'sameOperation' },
+  ]);
+}
+
 const builders: Partial<{ [K in GeneratorKind]: (c: Extract<GeneratorConfig, { kind: K }>, rng: Rng) => Problem }> = {
   story(c, rng) {
+    // The newest form comes most often; the earlier ones keep turning up.
+    const forms = c.forms ?? 1, r = rng();
+    if (forms === 3 && r < 0.5) return storyTwo(c, rng);
+    if (forms >= 2 && r < 0.8) return storyChange(c, rng);
     const plus = coin(rng);
     const a = int(rng, c.a);
     if (plus) {
       const xv = int(rng, c.x), b = xv + a;
-      const key = coin(rng) ? 'cardsGot' : 'birdsCame';
+      const key = pickOf(rng, ['goldGot', 'birdsCame', 'coinsGot']);
       const equation = eq(add(x, num(a)), num(b));
       return {
         key: `${key}|${a}|${b}`,
@@ -185,7 +240,7 @@ const builders: Partial<{ [K in GeneratorKind]: (c: Extract<GeneratorConfig, { k
       };
     }
     const b = int(rng, c.x), xv = a + b;
-    const key = coin(rng) ? 'cardsGave' : 'busOff';
+    const key = pickOf(rng, ['goldGave', 'busOff', 'applesAte']);
     const equation = eq(sub(x, num(a)), num(b));
     return {
       key: `${key}|${a}|${b}`,
@@ -238,6 +293,19 @@ const builders: Partial<{ [K in GeneratorKind]: (c: Extract<GeneratorConfig, { k
   },
 
   boxPlus(c, rng) {
+    if (c.minus && coin(rng)) {
+      const b = int(rng, c.x), a = int(rng, c.a), xv = a + b;
+      const equation = eq(sub(x, num(a)), num(b));
+      return {
+        key: formatEquation(equation, { box: true }),
+        kind: 'boxPlus',
+        equation,
+        answer: xv,
+        box: true,
+        steps: [{ kind: 'think', key: 'storyMinus', params: { a, b, x: xv } }, checkStep(equation, xv)],
+        traps: cleanTraps(xv, [{ value: b - a, mistake: 'sameOperation' }]),
+      };
+    }
     const xv = int(rng, c.x), a = int(rng, c.a), b = xv + a;
     const equation = coin(rng) ? eq(add(x, num(a)), num(b)) : eq(add(num(a), x), num(b));
     return {
@@ -330,7 +398,8 @@ const builders: Partial<{ [K in GeneratorKind]: (c: Extract<GeneratorConfig, { k
 
   xPlusA(c, rng) {
     const xv = int(rng, c.x), a = int(rng, c.a), b = xv + a;
-    return equationProblem('xPlusA', eq(add(x, num(a)), num(b)), xv, [{ value: b + a, mistake: 'sameOperation' }]);
+    const left = c.swap && coin(rng) ? add(num(a), x) : add(x, num(a));
+    return equationProblem('xPlusA', eq(left, num(b)), xv, [{ value: b + a, mistake: 'sameOperation' }]);
   },
 
   xMinusA(c, rng) {
@@ -356,16 +425,21 @@ const builders: Partial<{ [K in GeneratorKind]: (c: Extract<GeneratorConfig, { k
 
   twoStep(c, rng) {
     const a = int(rng, c.a), xv = int(rng, c.x), b = int(rng, c.b);
-    const minus = coin(rng) && a * xv - b >= 1;
+    const minus = !c.plain && coin(rng) && a * xv - b >= 1;
     const r = minus ? a * xv - b : a * xv + b;
     const ax = mul(num(a), x);
-    const equation = eq(minus ? sub(ax, num(b)) : add(ax, num(b)), num(r));
+    const told = !!c.story;
+    const equation = eq(minus ? sub(ax, num(b)) : !told && c.swap && coin(rng) ? add(num(b), ax) : add(ax, num(b)), num(r));
     const undone = minus ? r + b : r - b;
-    return equationProblem('twoStep', equation, xv, [
+    const p = equationProblem('twoStep', equation, xv, [
       { value: undone, mistake: 'stoppedEarly' },
       { value: (minus ? r - b : r + b) / a, mistake: 'sameOperation' },
       { value: minus ? r / a + b : r / a - b, mistake: 'wrongLayer' },
     ]);
+    if (!told) return p;
+    // The same equation told as a small story: x is named in the first sentence.
+    const key = pickOf(rng, minus ? ['ticketsMinus', 'cookiesMinus'] : ['shopPlus', 'jarsPlus']);
+    return { ...p, key: `${key}|${p.key}`, story: { key, params: { a, b, r } }, write: true };
   },
 };
 
@@ -375,7 +449,7 @@ Object.assign(builders, {
   collect(c: Extract<GeneratorConfig, { kind: 'collect' }>, rng: Rng): Problem {
     let a = int(rng, c.a), b = int(rng, c.b);
     const k = int(rng, c.c);
-    const minus = coin(rng) && a !== b;
+    const minus = !c.plain && coin(rng) && a !== b;
     if (minus && a < b) [a, b] = [b, a];
     const sum = minus ? a - b : a + b;
     const boxes = minus ? sub(kx(a), kx(b)) : add(kx(a), kx(b));
@@ -402,9 +476,19 @@ Object.assign(builders, {
   },
 
   bothSides(c: Extract<GeneratorConfig, { kind: 'bothSides' }>, rng: Rng): Problem {
-    const cc = int(rng, c.c), a = cc + int(rng, c.a), xv = int(rng, c.x), b = int(rng, c.b);
+    const forms = c.forms ?? 1;
+    // 10 − x = 4: the box was taken away, so it goes back into both pans.
+    if (forms === 3 && rng() < 0.4) {
+      const xv = int(rng, c.x), rest = int(rng, c.b), total = xv + rest;
+      return equationProblem('bothSides', eq(sub(num(total), x), num(rest)), xv, [{ value: total + rest, mistake: 'sameOperation' }]);
+    }
+    const cc = int(rng, c.c), a = cc + int(rng, c.a), xv = int(rng, c.x);
+    let b = int(rng, c.b);
+    // From the second level the loose number may be a minus, and the bigger pile of boxes may lie on the right.
+    if (forms >= 2 && coin(rng) && (a - cc) * xv - b >= 1) b = -b;
     const d = (a - cc) * xv + b;
-    const equation = eq(plus(kx(a), b), plus(kx(cc), d));
+    const big = plus(kx(a), b), small = plus(kx(cc), d);
+    const equation = forms >= 2 && coin(rng) ? eq(small, big) : eq(big, small);
     return equationProblem('bothSides', equation, xv, [
       { value: (d - b) / (a + cc), mistake: 'sameOperation' },
       { value: d - b, mistake: 'stoppedEarly' },
@@ -413,7 +497,29 @@ Object.assign(builders, {
 
   expand(c: Extract<GeneratorConfig, { kind: 'expand' }>, rng: Rng): Problem {
     const a = int(rng, c.a), bb = int(rng, c.b);
-    const b = coin(rng) ? bb : -bb;
+    // 2(5 − x): x comes last in the bag, and the minus stays in front of it.
+    if (c.flip && rng() < 0.4) {
+      const shown = mul(num(a), sub(num(bb), x));
+      const right = sub(num(a * bb), kx(a));
+      return rewriteProblem(
+        'expand',
+        rng,
+        shown,
+        right,
+        [
+          { e: sub(num(a * bb), x), mistake: 'forgotBag' },
+          { e: sub(num(bb), kx(a)), mistake: 'forgotBag' },
+          { e: add(num(a * bb), kx(a)), mistake: 'signSlip' },
+        ],
+        (i) => sub(num(a * bb), kx(a + i)),
+        <Step[]>[
+          { kind: 'think', key: 'bagCount', params: { a, inner: format(sub(num(bb), x)) } },
+          { kind: 'think', key: 'bagOpenFlip', params: { a, b: bb, ab: a * bb } },
+          { kind: 'think', key: 'collectDone', equation: eq(shown, right) },
+        ],
+      );
+    }
+    const b = c.plain || coin(rng) ? bb : -bb;
     const shown = mul(num(a), plus(x, b));
     const right = plus(kx(a), a * b);
     return rewriteProblem(
@@ -439,7 +545,7 @@ Object.assign(builders, {
     const a = int(rng, c.a), b = int(rng, c.b), xv = int(rng, c.x);
     const left = mul(num(a), add(x, num(b)));
     let equation: Equation;
-    if (coin(rng)) equation = eq(left, num(a * (xv + b)));
+    if (c.story || coin(rng)) equation = eq(left, num(a * (xv + b)));
     else {
       const cc = int(rng, [1, a - 1]);
       equation = eq(left, plus(kx(cc), a * (xv + b) - cc * xv));
@@ -447,7 +553,7 @@ Object.assign(builders, {
     const opened = { left: fromLin(toLin(equation.left)), right: equation.right };
     const steps = <Step[]>[{ kind: 'think', key: 'openBags', equation: opened }, ...solve(opened)];
     steps[steps.length - 1] = checkStep(equation, xv);
-    return {
+    const p: Problem = {
       key: formatEquation(equation),
       kind: 'bagSolve',
       equation,
@@ -455,10 +561,13 @@ Object.assign(builders, {
       steps,
       traps: cleanTraps(xv, [{ value: (evaluate0(equation.right) - b) / a, mistake: 'forgotBag' }]),
     };
+    if (!c.story) return p;
+    const key = pickOf(rng, ['partyBags', 'teams']);
+    return { ...p, key: `${key}|${p.key}`, story: { key, params: { a, b, r: a * (xv + b) } }, write: true };
   },
 
   belowZero(c: Extract<GeneratorConfig, { kind: 'belowZero' }>, rng: Rng): Problem {
-    const v = int(rng, [0, 2]);
+    const v = c.plain ? 0 : int(rng, [0, 2]);
     let left: Expr, start: number, by: number;
     if (v === 0) {
       start = int(rng, c.a);
@@ -488,7 +597,7 @@ Object.assign(builders, {
 
   minusMinus(c: Extract<GeneratorConfig, { kind: 'minusMinus' }>, rng: Rng): Problem {
     // Mostly a positive start; one in three starts below zero.
-    const a = int(rng, c.a) * (rng() < 2 / 3 ? 1 : -1), b = int(rng, c.b);
+    const a = int(rng, c.a) * (c.plain || rng() < 2 / 3 ? 1 : -1), b = int(rng, c.b);
     const left = sub(num(a), num(-b));
     const r = a + b;
     return computeProblem(
@@ -510,6 +619,18 @@ Object.assign(builders, {
     const a = int(rng, c.a) * (v === 1 ? 1 : -1), b = int(rng, c.b) * (v === 0 ? 1 : -1);
     const p = a * b;
     const minuses = (a < 0 ? 1 : 0) + (b < 0 ? 1 : 0);
+    // Dividing follows the same sign rule: the product divided by one factor gives the other.
+    if (c.div && coin(rng)) {
+      return computeProblem(
+        'signsMul',
+        div(num(p), num(b)),
+        [
+          { kind: 'think', key: (p < 0 ? 1 : 0) + (b < 0 ? 1 : 0) === 1 ? 'signsDiff' : 'signsSame' },
+          { kind: 'think', key: 'quotient', params: { a: Math.abs(p), b: Math.abs(b), p: Math.abs(a), r: n$(a) } },
+        ],
+        [{ value: -a, mistake: 'signSlip' }],
+      );
+    }
     return computeProblem(
       'signsMul',
       mul(num(a), num(b)),
@@ -544,20 +665,28 @@ const evaluate0 = (e: Expr) => {
 };
 
 export function generate(c: GeneratorConfig, rng: Rng, avoidKey?: string): Problem {
-  const build = builders[c.kind] as (c: GeneratorConfig, rng: Rng) => Problem;
-  let p = build(c, rng);
-  for (let i = 0; i < 50 && p.key === avoidKey; i++) p = build(c, rng);
+  const build = (): Problem => {
+    const one = c.kind === 'mix' ? pickOf(rng, c.of) : c;
+    return one.kind === 'mix' ? generate(one, rng) : (builders[one.kind] as (c: GeneratorConfig, rng: Rng) => Problem)(one, rng);
+  };
+  let p = build();
+  for (let i = 0; i < 50 && p.key === avoidKey; i++) p = build();
   return p;
 }
 
 /** The smallest and largest answer a config can produce (used by tests). */
 export function answerRange(c: GeneratorConfig): Range {
   switch (c.kind) {
+    case 'mix': {
+      const all = c.of.map(answerRange);
+      return [Math.min(...all.map((r) => r[0])), Math.max(...all.map((r) => r[1]))];
+    }
     case 'story':
-      return [c.x[0], c.x[1] + c.a[1]];
+      return [Math.min(c.x[0], c.a[0]), c.x[1] + c.a[1]];
     case 'riddle':
       return [0, 3];
     case 'boxPlus':
+      return c.minus ? [c.x[0], c.x[1] + c.a[1]] : c.x;
     case 'xPick':
     case 'xPlusA':
     case 'aX':

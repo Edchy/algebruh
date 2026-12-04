@@ -46,14 +46,14 @@ export type Session = {
   streak: number;
   /** Result of the first answer to the current problem (null = not answered yet). */
   firstTry: boolean | null;
-  /** Warm-up: looking at the lesson cards again. */
+  /** Practice or warm-up: looking at the lesson cards again. */
   reviewing: boolean;
   /** Floor 0 only: how many times it has been replayed with a new analogy. */
   replay: number;
 };
 
 export type Transition =
-  | { kind: 'climb'; from: number; to: number }
+  | { kind: 'climb'; from: number; to: number; /** The door was passed: a card drops. */ won?: true }
   | { kind: 'drop'; from: number; to: number }
   | { kind: 'stay'; floor: number }
   | { kind: 'replay'; floor: number }
@@ -70,6 +70,7 @@ export type State = {
 
 export type Action =
   | { type: 'enter' }
+  | { type: 'goto'; floor: number }
   | { type: 'leave' }
   | { type: 'nextCard' }
   | { type: 'prevCard' }
@@ -127,7 +128,7 @@ export function makeReducer(spire: Spire) {
         returnTo: undefined,
       },
       session: newSession(to, 'learn'),
-      transition: { kind: 'climb', from, to },
+      transition: { kind: 'climb', from, to, won: true },
     };
   }
 
@@ -162,6 +163,19 @@ export function makeReducer(spire: Spire) {
             ? s
             : newSession(p.currentFloor, p.mode === 'warmup' ? 'warmup' : 'learn');
         return { ...state, view: 'floor', session };
+      }
+
+      // Back to a floor he has already reached, to play it again from the lesson.
+      case 'goto': {
+        const to = action.floor;
+        if (!Number.isInteger(to) || to < 0 || to > state.progress.highestFloor || to > spire.topFloor) return state;
+        if (to === state.progress.currentFloor) return { ...state, view: 'floor', session: s && s.floorId === to ? s : newSession(to, 'learn') };
+        return {
+          ...state,
+          view: 'floor',
+          progress: { ...state.progress, currentFloor: to, mode: 'normal', returnTo: undefined },
+          session: newSession(to, 'learn'),
+        };
       }
 
       case 'leave':
@@ -200,7 +214,7 @@ export function makeReducer(spire: Spire) {
       }
 
       case 'showLessonAgain':
-        if (!s || s.stage !== 'warmup') return state;
+        if (!s || (s.stage !== 'warmup' && s.stage !== 'practice')) return state;
         return { ...state, session: { ...s, reviewing: true, card: 0 } };
 
       case 'answer': {

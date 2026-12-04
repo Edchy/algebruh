@@ -5,3 +5,6 @@ dist
 .impeccable/shots
 .impeccable/review
 .impeccable/questions
+
+# the child's saved progress and its backups
+data/

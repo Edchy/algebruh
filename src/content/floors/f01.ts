@@ -24,4 +24,8 @@ export const f01: Floor = {
   ],
   worked: { kind: 'riddle', x: [4, 4], a: [3, 3] },
   generator: { kind: 'riddle', x: [1, 9], a: [1, 9] },
+  harder: [
+    { kind: 'riddle', x: [5, 20], a: [3, 12] },
+    { kind: 'riddle', x: [10, 40], a: [6, 25] },
+  ],
 };

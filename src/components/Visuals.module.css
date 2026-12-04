@@ -100,21 +100,20 @@
 @keyframes wobble { 20% { transform: rotate(-5deg); } 45% { transform: rotate(4deg); } 70% { transform: rotate(-2deg); } }
 @media (prefers-reduced-motion: reduce) { .settle, .wobble { animation: none; } }
 
-/* trading cards (floor 1) */
+/* gold coins and the treasure chest (floor 1) */
 .cardRow { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
 .cardSign { font: 600 36px var(--font); color: var(--ink); }
-.cardFront { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
-.cardBack { fill: var(--surface); stroke: var(--ink); stroke-width: 3; }
-.cardWindow { fill: var(--warm); stroke: none; }
-.cardStar { fill: var(--accent); }
-.cardLine { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
-.cardQ { font: 600 30px var(--font); fill: var(--accent); text-anchor: middle; }
+.coin { fill: var(--gold); stroke: var(--ink); stroke-width: 3; }
+.coinRim { fill: none; stroke: var(--gold-ink); stroke-width: 2.5; opacity: 0.55; }
+.coinUnseen { fill: var(--surface); stroke: var(--ink-faint); stroke-width: 3; stroke-dasharray: 5 5; }
+.coinQ { font: 600 36px var(--font); fill: var(--accent); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
 .gone { opacity: 0.28; animation: fadeAway 320ms ease both; }
 @keyframes fadeAway { from { opacity: 1; transform: translateY(0); } to { opacity: 0.28; transform: translateY(10px); } }
-.pack { fill: var(--surface); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
-.packSeam { stroke: var(--ink); stroke-width: 2; opacity: 0.5; }
-.packQ { font: 600 38px var(--font); fill: var(--accent); text-anchor: middle; }
-.packNumber { font: 600 38px var(--font); fill: var(--ink); text-anchor: middle; }
+.chest { fill: var(--gold-soft); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.chestBand { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0.45; }
+.chestLock { fill: var(--gold); stroke: var(--ink); stroke-width: 3; }
+.chestQ { font: 600 36px var(--font); fill: var(--accent); text-anchor: middle; }
+.chestNumber { font: 600 36px var(--font); fill: var(--ink); text-anchor: middle; }
 
 /* al-Khwarizmi and the House of Wisdom */
 .face { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }

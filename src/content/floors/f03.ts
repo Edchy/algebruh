@@ -13,4 +13,8 @@ export const f03: Floor = {
   ],
   worked: { kind: 'xPick', x: [5, 5], a: [2, 2] },
   generator: { kind: 'xPick', x: [1, 10], a: [1, 9] },
+  harder: [
+    { kind: 'xPick', x: [5, 20], a: [5, 15] },
+    { kind: 'xPick', x: [12, 50], a: [12, 40] },
+  ],
 };

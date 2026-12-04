@@ -125,11 +125,11 @@ describe('answer classification', () => {
   });
 });
 
-describe.each(FLOORS.map((f) => [f.id, f] as const))('floor %i generator', (_id, floor) => {
+describe.each(FLOORS.flatMap((f) => [f.generator, ...f.harder].map((g, level) => [f.id, level, f, g] as const)))('floor %i level %i generator', (_id, _level, floor, config) => {
   const N = 1000;
   const rng = seededRng(1234 + floor.id);
-  const problems = Array.from({ length: N }, () => generate(floor.generator, rng));
-  const [lo, hi] = answerRange(floor.generator);
+  const problems = Array.from({ length: N }, () => generate(config, rng));
+  const [lo, hi] = answerRange(config);
 
   it('gives whole-number answers inside the range', () => {
     for (const p of problems) {
@@ -195,9 +195,9 @@ describe.each(FLOORS.map((f) => [f.id, f] as const))('floor %i generator', (_id,
 
   it('never repeats a problem twice in a row', () => {
     const r = seededRng(99 + floor.id);
-    let prev = generate(floor.generator, r);
+    let prev = generate(config, r);
     for (let i = 0; i < N; i++) {
-      const next = generate(floor.generator, r, prev.key);
+      const next = generate(config, r, prev.key);
       expect(next.key).not.toBe(prev.key);
       prev = next;
     }
@@ -206,5 +206,142 @@ describe.each(FLOORS.map((f) => [f.id, f] as const))('floor %i generator', (_id,
   it('has a worked example that matches its lesson', () => {
     const w = generate(floor.worked, seededRng(1));
     expect(w.steps.length).toBeGreaterThan(1);
+  });
+});
+
+describe('the first level keeps to the form the lesson shows', () => {
+  const many = (floorId: number, n = 200) => {
+    const rng = seededRng(4242 + floorId);
+    return Array.from({ length: n }, () => generate(FLOORS[floorId].generator, rng));
+  };
+  const shown = (p: ReturnType<typeof generate>) => formatEquation(p.equation).split('=')[0];
+
+  it('two layers: plus only at first, minus from the second level', () => {
+    expect(many(10).every((p) => !shown(p).includes('−'))).toBe(true);
+    const rng = seededRng(7);
+    expect(Array.from({ length: 200 }, () => generate(FLOORS[10].harder[0], rng)).some((p) => shown(p).includes('−'))).toBe(true);
+  });
+  it('collecting boxes and bags: plus only at first', () => {
+    expect(many(11).every((p) => !shown(p).includes('−'))).toBe(true);
+    expect(many(13).every((p) => !shown(p).includes('−'))).toBe(true);
+  });
+  it('below zero: always starts above zero and steps down', () => {
+    expect(many(15).every((p) => /^\d+ − \d+ $/.test(shown(p)) && p.answer < 0)).toBe(true);
+  });
+  it('minus a minus: starts above zero', () => {
+    expect(many(16).every((p) => /^\d/.test(shown(p)))).toBe(true);
+  });
+  it('the worked example is the same every time', () => {
+    // Floor 11 is left out: its example may put the loose number between the boxes, which the lesson also shows.
+    for (const id of [10, 13, 15, 16]) {
+      const keys = new Set(Array.from({ length: 30 }, (_, i) => generate(FLOORS[id].worked, seededRng(i)).key));
+      expect(keys.size, `floor ${id}`).toBe(1);
+    }
+  });
+});
+
+describe('dividing with signs', () => {
+  it('turns up on the second level of the signs floor, with whole answers and the right sign', () => {
+    const rng = seededRng(31);
+    const ps = Array.from({ length: 300 }, () => generate(FLOORS[17].harder[0], rng));
+    const divs = ps.filter((p) => formatEquation(p.equation).includes('÷'));
+    expect(divs.length).toBeGreaterThan(50);
+    expect(ps.length - divs.length).toBeGreaterThan(50);
+    for (const p of divs) {
+      expect(Number.isInteger(p.answer)).toBe(true);
+      const [a, b] = formatEquation(p.equation).replace(/[()]/g, '').split('=')[0].split('÷').map((n) => Number(n.trim().replace('−', '-')));
+      expect(a / b).toBe(p.answer);
+    }
+  });
+  it('never divides on the first level', () => {
+    const rng = seededRng(32);
+    expect(Array.from({ length: 200 }, () => generate(FLOORS[17].generator, rng)).every((p) => !formatEquation(p.equation).includes('÷'))).toBe(true);
+  });
+});
+
+describe('boxes gathered on the right', () => {
+  const moves = (text: string) => solve(parseEquation(text)).flatMap((s) => (s.kind === 'move' ? [formatMove(s.move)] : []));
+  const answer = (text: string) => {
+    const last = solve(parseEquation(text)).at(-1)!;
+    return last.kind === 'check' ? last.x : NaN;
+  };
+
+  it('takes the smaller pile off both pans, whichever pan it lies in', () => {
+    expect(moves('3x + 10 = 5x + 2')).toEqual(['− 3x', '− 2', '÷ 2']);
+    expect(answer('3x + 10 = 5x + 2')).toBe(4);
+    expect(moves('5x + 2 = 3x + 10')).toEqual(['− 3x', '− 2', '÷ 2']);
+  });
+  it('puts back a box that was taken away', () => {
+    expect(moves('10 − x = 4')).toEqual(['+ x', '− 4']);
+    expect(answer('10 − x = 4')).toBe(6);
+  });
+  it('still divides by the negative number when there are only boxes', () => {
+    expect(moves('−3x = 18')).toEqual(['÷ (−3)']);
+    expect(answer('−3x = 18')).toBe(-6);
+  });
+  it('never needs a negative number of boxes on the both-sides floor', () => {
+    const rng = seededRng(77);
+    for (const c of [FLOORS[12].generator, ...FLOORS[12].harder]) {
+      for (let i = 0; i < 300; i++) {
+        const p = generate(c, rng);
+        for (const s of p.steps) {
+          if (s.kind !== 'move') continue;
+          expect(s.move.op === '/' && s.move.n < 0, p.key).toBe(false);
+          expect(formatEquation(s.result), p.key).not.toMatch(/(^|= )−\d*x/);
+        }
+        const last = p.steps.at(-1)!;
+        expect(last.kind === 'check' && last.x, p.key).toBe(p.answer);
+      }
+    }
+  });
+  it('the second level brings the new forms, the first level does not', () => {
+    const forms = (c: (typeof FLOORS)[number]['generator']) => {
+      const rng = seededRng(5);
+      const keys = Array.from({ length: 300 }, () => generate(c, rng).key);
+      const xs = (side: string) => Number((side.match(/(\d*)x/) ?? [, '0'])[1] || 1) * (side.includes('x') ? 1 : 0);
+      return {
+        right: keys.some((k) => xs(k.split('=')[1]) > xs(k.split('=')[0])),
+        minusX: keys.some((k) => /\d − x/.test(k)),
+      };
+    };
+    expect(forms(FLOORS[12].generator)).toEqual({ right: false, minusX: false });
+    expect(forms(FLOORS[12].harder[0])).toEqual({ right: true, minusX: false });
+    expect(forms(FLOORS[12].harder[1]).minusX).toBe(true);
+  });
+});
+
+describe('story problems on the solve floors', () => {
+  it.each([10, 14])('floor %i tells some problems as a story from the second level', (id) => {
+    const rng = seededRng(900 + id);
+    const first = Array.from({ length: 200 }, () => generate(FLOORS[id].generator, rng));
+    expect(first.every((p) => !p.story)).toBe(true);
+    const second = Array.from({ length: 300 }, () => generate(FLOORS[id].harder[0], rng));
+    const told = second.filter((p) => p.story);
+    expect(told.length).toBeGreaterThan(40);
+    expect(second.length - told.length).toBeGreaterThan(40);
+    for (const p of told) {
+      expect(p.write).toBe(true);
+      // The numbers in the story are the numbers in the equation.
+      const inEq = numbersOf(p.equation);
+      for (const n of Object.values(p.story!.params)) expect(inEq, p.key).toContain(n);
+      const last = p.steps.at(-1)!;
+      expect(last.kind === 'check' && last.x).toBe(p.answer);
+    }
+  });
+});
+
+describe('bags with x last', () => {
+  it('2(5 − x) empties to 10 − 2x, only on the top level', () => {
+    const rng = seededRng(12);
+    const flipped = (c: (typeof FLOORS)[number]['generator']) => Array.from({ length: 300 }, () => generate(c, rng)).filter((p) => /\(\d+ − x\)/.test(p.expr ?? ''));
+    expect(flipped(FLOORS[13].generator).length).toBe(0);
+    expect(flipped(FLOORS[13].harder[0]).length).toBe(0);
+    const top = flipped(FLOORS[13].harder[1]);
+    expect(top.length).toBeGreaterThan(50);
+    for (const p of top) {
+      const [, a, b] = p.expr!.match(/^(\d+)\((\d+) − x\)$/)!;
+      expect(p.choices![p.answer]).toBe(`${+a * +b} − ${a}x`);
+      expect(new Set(p.choices).size).toBe(p.choices!.length);
+    }
   });
 });

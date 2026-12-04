@@ -18,7 +18,7 @@ export type BikesText = {
 };
 
 export const bikesSv: BikesText = {
-  link: 'Extra: Cyklarna',
+  link: 'Gåtan: Cyklarna',
   title: 'Cyklarna',
   chapters: ['Räkna hjul', 'Under skynket', 'Kalla det x', 'Hjulen med x', 'Lös ekvationen'],
   chapterOf: 'Steg {n} av {total}: {title}',
@@ -128,7 +128,7 @@ export const bikesSv: BikesText = {
 };
 
 export const bikesEn: BikesText = {
-  link: 'Extra: The bikes',
+  link: 'Riddle: The bikes',
   title: 'The bikes',
   chapters: ['Count wheels', 'Under the cover', 'Call it x', 'The wheels with x', 'Solve the equation'],
   chapterOf: 'Step {n} of {total}: {title}',

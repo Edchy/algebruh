@@ -15,4 +15,8 @@ export const f05: Floor = {
   ],
   worked: { kind: 'sameBothSides', a: [5, 5], b: [3, 3] },
   generator: { kind: 'sameBothSides', a: [1, 9], b: [1, 9] },
+  harder: [
+    { kind: 'sameBothSides', a: [5, 15], b: [5, 15] },
+    { kind: 'sameBothSides', a: [10, 30], b: [10, 30] },
+  ],
 };

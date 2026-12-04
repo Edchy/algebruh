@@ -117,7 +117,8 @@ export function format(e: Expr, o: FormatOptions = {}): string {
       return `${left} · ${rightNeedsParen ? paren(e.b) : f(e.b)}`;
     }
     case 'div': {
-      const left = isSum(e.a) ? paren(e.a) : f(e.a);
+      // (−12) ÷ 3, like (−4) · 2
+      const left = isSum(e.a) || isNegNum(e.a) ? paren(e.a) : f(e.a);
       const rightNeedsParen = e.b.k !== 'num' || isNegNum(e.b);
       return `${left} ÷ ${rightNeedsParen ? paren(e.b) : f(e.b)}`;
     }

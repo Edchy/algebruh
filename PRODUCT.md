@@ -16,14 +16,14 @@ Teach algebra from "a hidden number" up to equations with negative numbers and b
 Every idea is shown as a concrete picture first (a scale, boxes, marbles, bags, a number line, bikes) and the symbols grow out of that picture. The child acts on the picture and types every answer himself; nothing is picked from a list when it can be typed.
 
 ## Operating Context
-A tower map with 20 floors. Each floor runs lesson cards, a worked example, practice, and a door of five problems; passing the door climbs one floor and wins a collectible creature card. A separate extra module ("Cyklarna") can be started at any time. Equations are solved on a balance scale by choosing an operation and typing a number. There is an "Ask" sheet for help and a grown-ups page with results per floor.
+A tower map with 20 floors. Each floor runs lesson cards, a worked example, practice, and a door of five problems; passing the door climbs one floor and drops one collectible card by chance (30 cards in six rarities, rarer ones more likely on higher floors, plus one secret card at 1 in 10,000). Cleared floors can be played again from the map. A separate extra module ("Cyklarna") can be started at any time. Equations are solved on a balance scale by choosing an operation and typing a number. There is an "Ask" sheet for help and a grown-ups page with results per floor.
 
 ## Capabilities and Constraints
 - React + Vite + TypeScript, CSS modules; runs locally in a browser.
 - Swedish by default, English as an option.
 - Answers are typed on on-screen keypads (numbers, expressions, equations); a physical keyboard also works.
 - Terms the app uses: "ta bort" (never "ångra"), "få x ensamt", "låda" for x, "påse" for brackets, "gångra" for multiply.
-- No read-aloud voice (removed on request; do not add back).
+- No read-aloud voice for lesson text (removed on request; do not add back). Two short recorded clips are wanted as jokes (asked for 2026-12-04): "bruh" on a wrong answer and "Välkommen till Algebruh!" on the welcome screen; files in `public/sounds`, same off switch.
 - Small quiet sound effects are wanted (soft taps, a gentle tone on a right answer) with an off switch (built: `src/lib/sound.ts`, switch on the map).
 - Creatures on the cards are original drawings, not existing characters.
 
