@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Hud } from '../components/Effects';
-import { BikeIcon, CardsIcon, ChartIcon, CheckIcon, LockIcon, RestartIcon, SoundIcon } from '../components/Icons';
+import { BikeIcon, CardsIcon, CheckIcon, LockIcon, RestartIcon, SoundIcon } from '../components/Icons';
+import { Creature } from '../components/Creature';
 import { setSound, soundOn } from '../lib/sound';
 import { FLOORS } from '../content/floors';
 import type { Progress } from '../state/floorLoop';
@@ -8,7 +9,11 @@ import { FloorIcon } from '../components/FloorIcon';
 import { useStrings } from '../i18n';
 import css from './Spire.module.css';
 
-// The map is the tower itself: twenty storeys stacked on the ground, a roof and a flag on top.
+// The map is the tower itself: twenty storeys of stone, from the grass up into the night sky.
+// Windows light up as floors are cleared; the creature he last won waits in the window of the floor he is on.
+
+// A few fixed stars near the top: [left %, top px, size px].
+const STARS: [number, number, number][] = [[8, 90, 3], [17, 210, 2], [26, 60, 2], [33, 300, 3], [71, 120, 2], [79, 260, 3], [88, 70, 2], [93, 380, 2], [12, 430, 2], [64, 420, 2], [45, 30, 2], [84, 520, 3], [22, 560, 2]];
 
 type Props = {
   progress: Progress;
@@ -17,11 +22,10 @@ type Props = {
   onToggleLang: () => void;
   onReset: () => void;
   onCollection: () => void;
-  onParents: () => void;
   onBikes: () => void;
 };
 
-export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onCollection, onParents, onBikes }: Props) {
+export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onCollection, onBikes }: Props) {
   const t = useStrings();
   const currentRef = useRef<HTMLLIElement>(null);
   const [preview, setPreview] = useState<number | null>(null);
@@ -52,9 +56,6 @@ export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onC
           <button type="button" className={css.tool} onClick={onCollection} title={t.ui.collection} aria-label={t.ui.collection}>
             <CardsIcon size={22} />
           </button>
-          <button type="button" className={css.tool} onClick={onParents} title={t.ui.forParents} aria-label={t.ui.forParents}>
-            <ChartIcon size={22} />
-          </button>
           <button
             type="button"
             className={css.tool}
@@ -78,19 +79,37 @@ export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onC
       </header>
 
       <div className={css.sky} aria-hidden>
-        <i className={css.cloud} style={{ left: '8%', top: 120 }} />
-        <i className={css.cloud} style={{ right: '10%', top: 260, transform: 'scale(0.7)' }} />
-        <i className={css.cloud} style={{ left: '16%', top: 620, transform: 'scale(0.8)' }} />
-        <i className={css.cloud} style={{ right: '14%', top: 980 }} />
-        <i className={css.cloud} style={{ left: '10%', top: 1380, transform: 'scale(0.75)' }} />
+        <i className={css.moon} />
+        {STARS.map(([x, y, r], i) => (
+          <i key={i} className={css.star} style={{ left: `${x}%`, top: y, width: r, height: r }} />
+        ))}
+        <i className={css.cloud} style={{ left: '6%', top: 760 }} />
+        <i className={css.cloud} style={{ right: '8%', top: 940, scale: '0.7' }} />
+        <i className={css.cloud} style={{ left: '14%', top: 1240, scale: '0.8' }} />
+        <i className={css.cloud} style={{ right: '12%', top: 1480 }} />
+        <i className={css.cloud} style={{ left: '9%', top: 1800, scale: '0.75' }} />
       </div>
 
       <div className={css.tower}>
-        <svg viewBox="0 0 520 150" className={`${css.roof} ${allClear ? css.roofDone : ''}`} aria-hidden>
-          <line x1="260" y1="46" x2="260" y2="6" className={css.pole} />
-          <path d="M260 6l40 13-40 13z" className={css.flag} />
-          <path d="M150 112L260 44l110 68z" className={css.cone} />
-          <path d="M40 150v-40h44v18h44v-18h44v18h44v-18h88v18h44v-18h44v18h44v-18h44v40z" className={css.battlement} />
+        <svg viewBox="0 0 340 190" className={`${css.roof} ${allClear ? css.roofDone : ''}`} aria-hidden>
+          <defs>
+            <linearGradient id="roofShade" x1="0" x2="1">
+              <stop offset="0" stopColor="#b8402f" />
+              <stop offset="0.4" stopColor="#e8644f" />
+              <stop offset="1" stopColor="#a83a2b" />
+            </linearGradient>
+            <linearGradient id="stoneShade" x1="0" x2="1">
+              <stop offset="0" stopColor="#c9bfad" />
+              <stop offset="0.35" stopColor="#f1ebdf" />
+              <stop offset="1" stopColor="#bdb29f" />
+            </linearGradient>
+          </defs>
+          <line x1="170" y1="40" x2="170" y2="6" className={css.pole} />
+          <path d="M170 8c12-6 22 6 36 0v20c-14 6-24-6-36 0z" className={css.flag} />
+          <path d="M44 132L170 36l126 96z" fill="url(#roofShade)" />
+          <path d="M82 104h176M62 118h216M106 88h128M128 72h84M148 56h44" className={css.shingle} />
+          <path d="M8 190v-44h36v16h36v-16h36v16h36v-16h36v16h36v-16h36v16h36v-16h36v44z" fill="url(#stoneShade)" />
+          <path d="M8 190v-44h36v16h36v-16h36v16h36v-16h36v16h36v-16h36v16h36v-16h36v44" className={css.stoneLine} />
         </svg>
         <ol className={css.floors} role="list">
           {FLOORS.map((f) => {
@@ -113,21 +132,32 @@ export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onC
                     }
                   : { 'aria-label': `${t.ui.floor} ${f.id + 1}` })}
               >
-                {isCur && <span className={css.ring} aria-hidden />}
                 <span className={css.no}>{f.id + 1}</span>
-                <span className={css.window}>
-                  <svg viewBox="-20 -20 40 40" width="34" height="34" aria-hidden>
-                    <FloorIcon icon={f.icon} />
-                  </svg>
+                <span className={css.wall}>
+                  <i className={css.shutter} />
+                  <span className={css.window}>
+                    {isCur ? (
+                      <span className={css.dweller}>
+                        <Creature id={Math.max(0, f.id - 1)} size={62} />
+                      </span>
+                    ) : s === 'locked' ? (
+                      <LockIcon size={18} />
+                    ) : (
+                      <svg viewBox="-20 -20 40 40" width="34" height="34" aria-hidden>
+                        <FloorIcon icon={f.icon} />
+                      </svg>
+                    )}
+                  </span>
+                  <i className={css.shutter} />
                 </span>
-                <span className={css.name}>{tappable ? t.floors[f.id].title : '\u00a0'}</span>
-                <span className={css.status}>
+                <span className={css.label}>
+                  {isCur && <span className={css.ring} aria-hidden />}
+                  {tappable && <span className={css.name}>{t.floors[f.id].title}</span>}
                   {s === 'cleared' && (
                     <span className={css.done}>
-                      <CheckIcon size={18} />
+                      <CheckIcon size={15} />
                     </span>
                   )}
-                  {s === 'locked' && <LockIcon size={20} />}
                   {isCur && (
                     <button
                       type="button"
@@ -145,9 +175,15 @@ export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onC
             );
           })}
         </ol>
-        <div className={css.ground} aria-hidden>
+        <div className={css.base} aria-hidden>
           <span className={css.door} />
         </div>
+      </div>
+      <div className={css.ground} aria-hidden>
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path d="M0 120C240 40 420 60 620 110s520 40 820-40v150H0z" fill="#8fd6a4" />
+          <path d="M0 160c300-70 520-30 760 0s460 10 680-40v100H0z" fill="#5fbf80" />
+        </svg>
       </div>
 
       {pf && (

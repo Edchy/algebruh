@@ -69,7 +69,6 @@ export function App() {
         onEnter={() => dispatch({ type: 'enter' })}
         onToggleLang={() => setLang(lang === 'sv' ? 'en' : 'sv')}
         onCollection={() => setPage('collection')}
-        onParents={() => setPage('parents')}
         onBikes={() => setPage('bikes')}
         onReset={() => {
           localStorage.removeItem(WELCOMED);

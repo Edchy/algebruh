@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Hud } from '../components/Effects';
-import { CloseIcon, FlagIcon } from '../components/Icons';
+import { AskIcon, CloseIcon, FlagIcon } from '../components/Icons';
 import { FLOORS, getFloor } from '../content/floors';
 import { generate, type Problem } from '../engine/generators';
 import { type Equation, formatEquation } from '../engine/expr';
@@ -187,10 +187,7 @@ export function FloorScreen({ session, lastKey, lastAttempt, history, dispatch }
         <Hud />
         {canAsk ? (
           <button type="button" className="askBtn" onClick={() => setAsk({})}>
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
-              <path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
-              <path d="M10 9.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9V13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
+            <AskIcon size={20} />
             {t.ui.ask}
           </button>
         ) : (
