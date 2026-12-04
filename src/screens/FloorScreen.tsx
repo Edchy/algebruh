@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { CloseIcon } from '../components/Icons';
+import { Hud } from '../components/Effects';
+import { CloseIcon, FlagIcon } from '../components/Icons';
 import { FLOORS, getFloor } from '../content/floors';
 import { generate, type Problem } from '../engine/generators';
 import { type Equation, formatEquation } from '../engine/expr';
@@ -180,6 +181,10 @@ export function FloorScreen({ session, lastKey, lastAttempt, history, dispatch }
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
           <span style={{ width: `${Math.max(progress, 0.04) * 100}%` }} />
         </div>
+        <span className="progressFlag" aria-hidden>
+          <FlagIcon size={18} />
+        </span>
+        <Hud />
         {canAsk ? (
           <button type="button" className="askBtn" onClick={() => setAsk({})}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
@@ -189,7 +194,7 @@ export function FloorScreen({ session, lastKey, lastAttempt, history, dispatch }
             {t.ui.ask}
           </button>
         ) : (
-          <span className="askSpacer" />
+          <span />
         )}
       </header>
 

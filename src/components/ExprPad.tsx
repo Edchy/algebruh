@@ -57,12 +57,12 @@ export function ExprPad({ onSubmit, equation, answer }: Props) {
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'x', ...SIGNS];
   return (
     <div className={`${css.wrap} ${css.compact} ${css.expr}`} data-expr={import.meta.env.DEV ? answer : undefined}>
-      <output className={css.display} aria-live="polite" aria-label={t.ui.typeAnswer}>
+      <output className={css.display} data-filled={value !== '' || undefined} aria-live="polite" aria-label={t.ui.typeAnswer}>
         {value === '' ? <span className={css.placeholder}>?</span> : pretty(value)}
       </output>
       <div className={css.grid}>
         {keys.map((k) => (
-          <button key={k} type="button" className={`${css.key} ${SIGNS.includes(k) || k === 'x' ? css.sign : ''}`} onClick={() => press(k)}>
+          <button key={k} type="button" className={`${css.key} ${k === 'x' ? css.varKey : SIGNS.includes(k) ? css.sign : ''}`} onClick={() => press(k)}>
             {k}
           </button>
         ))}
@@ -71,7 +71,7 @@ export function ExprPad({ onSubmit, equation, answer }: Props) {
             =
           </button>
         )}
-        <button type="button" className={`${css.key} ${css.last}`} aria-label="delete" onClick={() => press('del')}>
+        <button type="button" className={`${css.key} ${css.delKey} ${css.last}`} aria-label="delete" onClick={() => press('del')}>
           <DeleteIcon />
         </button>
         <button type="button" className={`${css.key} ${css.ok}`} onClick={() => press('ok')} disabled={value === ''}>

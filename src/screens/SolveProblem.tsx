@@ -14,7 +14,7 @@ import type { Attempt } from '../state/floorLoop';
 import { EquationText, Scale, canDraw } from '../components/Visuals';
 import { ExprPad } from '../components/ExprPad';
 import { sameEquation } from '../engine/typed';
-import { play as sound } from '../lib/sound';
+import { reward } from '../lib/rewards';
 import { MovePicker } from '../components/MovePicker';
 import { useStrings } from '../i18n';
 import { CheckLine } from './parts';
@@ -91,7 +91,7 @@ export function SolveProblem({ floor, stage, problem, onAttempt, onNext, onAskWh
     if (!r.ok) {
       setMissed(true);
       attempt(false, [...moves, m], r.mistake);
-      (sound('miss'), setPhase({ kind: 'notYet', mistake: r.mistake }));
+      (reward(false), setPhase({ kind: 'notYet', mistake: r.mistake }));
       return;
     }
     const all = [...moves, m];
@@ -104,7 +104,7 @@ export function SolveProblem({ floor, stage, problem, onAttempt, onNext, onAskWh
       setPickerKey((k) => k + 1);
       if (isSolved(r.next)) {
         attempt(!missed, all);
-        (sound('right'), setPhase({ kind: 'solved' }));
+        (reward(true), setPhase({ kind: 'solved' }));
       } else setPhase({ kind: 'pick' });
     }, reducedMotion() ? 300 : 1300);
   };
@@ -141,7 +141,7 @@ export function SolveProblem({ floor, stage, problem, onAttempt, onNext, onAskWh
               } else {
                 setMissed(true);
                 attempt(false, moves, 'forgotBag');
-                (sound('miss'), setPhase({ kind: 'notYet', mistake: 'forgotBag' }));
+                (reward(false), setPhase({ kind: 'notYet', mistake: 'forgotBag' }));
               }
             }}
           />

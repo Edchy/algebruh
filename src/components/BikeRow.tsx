@@ -23,7 +23,7 @@ function Bike({ wheels, mark }: { wheels: 2 | 3; mark?: boolean }) {
 /** The picture on a card in the bike module. */
 export function BikePicture({ pic }: { pic: BikePic }) {
   const t = useStrings();
-  if (pic.kind === 'eq') return <EquationText text={pic.text} size={pic.text.length > 14 ? 'mid' : 'big'} />;
+  if (pic.kind === 'eq') return <EquationText text={pic.text} size={pic.text.length > 20 ? 'mid' : 'big'} />;
   if (pic.kind === 'cover') {
     const label = fill(t.bikes.tarp, { n: pic.n }) + (pic.w ? `, ${fill(t.bikes.wheels, { w: pic.w })}` : '');
     return (

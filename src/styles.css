@@ -1,6 +1,6 @@
-/* Clean learning-app standard: white, near-black, cool greys and one red.
-   Red means "act here": the main button, the current choice, the thing that changes.
-   A right answer is shown in ink with a check, never in red. */
+/* Clean learning-app standard on white, with colour that rewards.
+   Green is right and go (main buttons, right answers, progress). Blue is for math signs,
+   gold for points and x, red for marbles, the current floor, delete and the thing that changes. */
 @font-face {
   font-family: 'Figtree';
   font-style: normal;
@@ -30,6 +30,18 @@
   --accent: #d93a1e; /* 4.6:1 against white text */
   --accent-soft: #fdece8;
   --on-accent: #ffffff;
+  /* reward colours: green is right and go, blue is for signs, gold is for points and x */
+  --good: #16803c; /* 5.0:1 against white text */
+  --good-deep: #0f6a30;
+  --good-soft: #e6f6ec;
+  --blue: #2563eb;
+  --blue-deep: #1b4bc0;
+  --blue-soft: #e8effe;
+  --blue-edge: #c3d3fb;
+  --gold: #f5a524;
+  --gold-soft: #fff4dc;
+  --gold-edge: #f3d69a;
+  --gold-ink: #8a5a00;
   --warm: #f5f5f4; /* "not yet" panel: neutral, never alarming */
   --warm-edge: #dcdddf;
 
@@ -59,7 +71,7 @@ body {
 ::selection { background: var(--accent-soft); color: var(--ink); }
 button { font: inherit; color: inherit; cursor: pointer; }
 /* A key pressed on the physical keyboard dips like a clicked one. */
-button[data-pressed] { transform: translateY(2px); box-shadow: 0 0 0 var(--line-deep) !important; }
+button[data-pressed] { transform: translateY(3px); box-shadow: 0 0 0 var(--line-deep) !important; }
 button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* ---------- Buttons ---------- */
@@ -76,13 +88,14 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
   transition: transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease), background var(--quick) ease, border-color var(--quick) ease;
 }
 .btn:hover:not(:disabled) { background: var(--surface); }
-.btn-primary { background: var(--accent); border-color: var(--accent); box-shadow: 0 2px 0 #b22d15; color: var(--on-accent); }
-.btn-primary:hover:not(:disabled) { background: #cf3519; }
+.btn-primary { background: var(--good); border-color: var(--good); box-shadow: 0 3px 0 var(--good-deep); color: #fff; font-weight: 700; }
+.btn-primary:hover:not(:disabled) { background: #137336; }
+.btn-primary:disabled { opacity: 1; background: var(--surface); border-color: var(--line); box-shadow: 0 3px 0 var(--line); color: var(--ink-faint); }
 .btn-quiet { border-color: var(--line); }
 .btn-ghost { border-color: transparent; background: none; }
 .btn-small { min-height: 44px; font-size: 16px; padding: 0 14px; }
 .btn-choice { min-height: 64px; min-width: 112px; font-size: 26px; font-weight: 600; }
-.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 var(--line-deep); }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--line-deep); }
 .btn:disabled { opacity: 0.4; cursor: default; }
 .btn-equation { min-height: 64px; width: 100%; }
 .btn-equation:active:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
@@ -111,8 +124,12 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
   flex-direction: column;
 }
 .playTop { display: flex; align-items: center; gap: 16px; min-height: 56px; }
-.progress { flex: 1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
-.progress > span { display: block; height: 100%; border-radius: 3px; background: var(--ink); transition: width var(--slow) var(--ease); }
+/* A chunky bar that fills with green, with a flag at the finish. */
+.progress { position: relative; flex: 1; height: 16px; border-radius: 8px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); }
+.progress > span { position: relative; display: block; height: 100%; min-width: 16px; border-radius: 8px; background: var(--good); transition: width 520ms var(--ease); }
+.progress > span::before { content: ''; position: absolute; left: 7px; right: 7px; top: 3.5px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.35); }
+.progress > span::after { content: ''; position: absolute; right: -3px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #fff; border: 4px solid var(--good); box-shadow: 0 2px 6px rgb(22 128 60 / 0.3); }
+.progressFlag { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); margin-left: -6px; }
 .askBtn {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 40px; padding: 0 14px; border-radius: 20px;
@@ -151,16 +168,27 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
 }
 @keyframes settle { from { opacity: 0; transform: translateY(6px); } }
 
-.intro { text-align: center; color: var(--ink-soft); margin: 10px 0 0; font-size: 15px; font-weight: 500; }
+.intro { align-self: center; margin: 12px 0 0; padding: 6px 16px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-deep); font-size: 14px; font-weight: 700; text-align: center; }
 .visual { min-height: 200px; display: flex; align-items: center; justify-content: center; width: 100%; }
 .body { font-size: 20px; text-align: center; max-width: 32ch; margin: 0; text-wrap: balance; }
+/* the facts in a sentence: numbers bold, x marked like the x key */
+.num { font-weight: 800; font-variant-numeric: tabular-nums; }
+.xMark { font-style: italic; font-weight: 800; color: var(--gold-ink); background: var(--gold-soft); border-radius: 6px; padding: 0 0.28em; }
 .question { font-size: 20px; font-weight: 600; margin: 0; text-align: center; }
 .action { font-size: 19px; margin: 0; text-align: center; max-width: 30ch; }
 .actions { display: flex; justify-content: center; width: 100%; gap: 10px; }
-.navRow { display: flex; justify-content: center; align-items: center; gap: 12px; width: 100%; margin-top: auto; padding: 16px 0 8px; }
+/* The bottom bar: back on the left, the way forward big and green on the right. */
+.navRow { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; margin-top: auto; padding: 18px 0 6px; border-top: 1.5px solid var(--line); }
+.navBack { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); box-shadow: none; }
+.navBack:disabled { visibility: hidden; }
+.navNext { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 220px; min-height: 58px; font-size: 19px; }
+.navArrow { display: grid; transform: scaleX(-1); transition: transform var(--quick) var(--ease); }
+.navNext:hover:not(:disabled) .navArrow { transform: scaleX(-1) translateX(-4px); }
+.navNext:not(:disabled) { animation: ready 520ms var(--ease); }
+@keyframes ready { from { transform: scale(0.94); } 55% { transform: scale(1.04); } }
 .lesson { justify-content: center; }
 .lesson .visual { min-height: 260px; margin-top: auto; }
-.lesson .body { font-size: 24px; font-weight: 500; max-width: 26ch; line-height: 1.4; }
+.lesson .body { font-size: 24px; font-weight: 600; max-width: 26ch; line-height: 1.4; letter-spacing: -0.005em; }
 .stepArea { min-height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; animation: settle var(--slow) var(--ease) both; }
 .story { font-size: 24px; font-weight: 500; text-align: center; max-width: 26ch; margin: 0; line-height: 1.4; }
 .choiceList { display: flex; flex-direction: column; gap: 10px; width: min(380px, 100%); }
@@ -169,7 +197,7 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
 .scaleWrap { width: min(400px, 100%); }
 
 .stepText { margin: 0; text-align: center; font-size: 20px; max-width: 30ch; }
-.checkLine { margin: 0; font-size: 26px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.checkLine { margin: 0; font-size: 26px; font-weight: 700; color: var(--good); font-variant-numeric: tabular-nums; }
 
 /* ---------- Problem ---------- */
 .problemTop { width: 100%; display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
@@ -200,18 +228,21 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
   background: var(--surface);
   animation: slideUp var(--slow) var(--ease) both;
 }
-.feedbackSoft { background: var(--warm); }
-.feedbackTitle { margin: 0; font-size: 20px; font-weight: 600; text-align: center; text-wrap: balance; }
+.feedbackGood { background: var(--good-soft); box-shadow: inset 0 0 0 1.5px #bfe6cd; }
+.feedbackSoft { background: var(--warm); animation: nudge 360ms ease both; }
+@keyframes nudge { 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
+.feedbackTitle { margin: 0; font-size: 22px; font-weight: 800; text-align: center; text-wrap: balance; }
+.feedbackGood .feedbackTitle { color: var(--good-deep); }
 /* A drawn check, so "right" never depends on colour. */
 .feedbackGood .feedbackTitle::before {
   content: '';
   display: block;
-  width: 36px; height: 36px; margin: 0 auto 10px;
+  width: 44px; height: 44px; margin: 0 auto 10px;
   border-radius: 50%;
-  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M11 18.5l5 5 9.5-10.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: var(--good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M11 18.5l5 5 9.5-10.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   animation: pop var(--slow) var(--ease) both;
 }
-@keyframes pop { from { transform: scale(0.6); opacity: 0; } }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.12); } }
 @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } }
 
 /* ---------- Bottom sheet ---------- */
@@ -240,12 +271,12 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
 .quizChoice:disabled { opacity: 1; }
 .quizChoice:disabled:not(.quizRight):not(.quizMiss) { opacity: 0.45; }
 .quizPad { width: 100%; }
-.quizTyped { margin: 0; min-width: 96px; padding: 10px 24px; border-radius: 12px; background: var(--ink); color: var(--bg); font-size: 26px; font-weight: 600; text-align: center; animation: pop var(--slow) var(--ease) both; }
-.quizRight { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.quizTyped { margin: 0; min-width: 120px; padding: 12px 28px; border-radius: 16px; background: var(--good); box-shadow: 0 3px 0 var(--good-deep); color: #fff; font-size: 26px; font-weight: 600; text-align: center; animation: pop var(--slow) var(--ease) both; }
+.quizRight { background: var(--good); border-color: var(--good); box-shadow: 0 3px 0 var(--good-deep); color: #fff; }
 .quizMiss { background: var(--surface); color: var(--ink-soft); text-decoration: line-through; }
 .quizNote { margin: 0; min-height: 3em; max-width: 32ch; font-size: 18px; font-weight: 500; color: var(--ink-soft); text-align: center; text-wrap: balance; }
-.quizNoteGood { color: var(--ink); font-weight: 600; animation: settle var(--slow) var(--ease) both; }
-.quizNoteMiss { color: var(--ink-soft); animation: settle var(--slow) var(--ease) both; }
+.quizNoteGood { color: var(--good-deep); font-weight: 700; font-size: 19px; animation: settle var(--slow) var(--ease) both; }
+.quizNoteMiss { color: var(--ink-soft); animation: nudge 360ms ease both; }
 
 .lessonQuiz .visual { min-height: 120px; }
 .lessonQuiz { gap: 14px; }
@@ -264,10 +295,10 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
     margin: 0; padding: 0; list-style: none;
   }
   .rail li { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
-  .rail li[data-state='done'] { background: var(--ink); }
+  .rail li[data-state='done'] { background: var(--good); }
   .rail li[data-state='now'] {
     width: 28px; height: 28px; display: grid; place-items: center;
-    background: var(--accent); color: var(--on-accent);
+    background: var(--good); color: #fff;
     font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
   }
 
@@ -298,6 +329,8 @@ button:focus-visible, [role='button']:focus-visible { outline: 2px solid var(--i
   .stage:has(> :is(.answerArea, .quiz, .openBags, .feedback)) > :is(.body, .question, .story, .action) { text-align: left; }
   .stage:has(> :is(.answerArea, .quiz, .openBags, .feedback)) .prompt :is(.action, .story) { text-align: left; }
   .stage.lessonQuiz { min-height: 0; }
-  .lessonQuiz .visual { min-height: 220px; margin-top: 0; }
+  /* the picture sits on its own board */
+  .lessonQuiz .visual { min-height: 0; margin-top: 0; padding: 40px 32px; border-radius: 20px; background: var(--surface); justify-content: center !important; }
+  .stage.lessonQuiz > .body { font-size: 23px; font-weight: 600; max-width: 30ch; line-height: 1.4; }
   .stage.solve .scaleWrap { width: min(420px, 100%); }
 }

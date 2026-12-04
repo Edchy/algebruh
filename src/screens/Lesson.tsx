@@ -2,11 +2,11 @@ import { useState } from 'react';
 import type { LessonCard } from '../content/types';
 import { ExprPad } from '../components/ExprPad';
 import { sameExpr, isExprChoice } from '../engine/typed';
-import { play } from '../lib/sound';
+import { reward } from '../lib/rewards';
 import { NumberPad } from '../components/NumberPad';
 import { VisualView } from '../components/Visuals';
 import { useStrings } from '../i18n';
-import { NavRow } from './parts';
+import { NavRow, Rich } from './parts';
 
 type Props = {
   card: LessonCard;
@@ -40,7 +40,7 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
   const solved = !quiz || (typing || exprTyping ? typedRight !== null : tried.includes(quiz.answer));
   const missed = quiz && !solved && (typing || exprTyping ? typedMisses > 0 : tried.length > 0);
   const submitTyped = (v: string) => {
-    play(Number(v) === want ? 'right' : 'miss');
+    reward(Number(v) === want);
     if (Number(v) === want) setTypedRight(v);
     else {
       setTypedMisses(typedMisses + 1);
@@ -52,7 +52,9 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
       <div className="visual">
         <VisualView v={card.visual} bubbles={bubbles} />
       </div>
-      <p className="body">{text}</p>
+      <p className="body">
+        <Rich text={text} />
+      </p>
       {quiz && choices && (
         <div className="quiz">
           {typing && !solved && (
@@ -64,7 +66,7 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
             <div className="quizPad">
               <ExprPad answer={choices[quiz.answer]} onSubmit={(v) => {
                   const ok = sameExpr(v, choices[quiz.answer]);
-                  play(ok ? 'right' : 'miss');
+                  reward(ok);
                   if (ok) setTypedRight(v);
                   else setTypedMisses(typedMisses + 1);
                 }} />
@@ -82,7 +84,7 @@ export function Lesson({ card, text, bubbles, choices, praise, miss, canGoBack, 
                   className={`btn quizChoice ${state}`}
                   disabled={solved || tried.includes(i)}
                   onClick={() => {
-                    play(i === quiz.answer ? 'right' : 'miss');
+                    reward(i === quiz.answer);
                     setTried([...tried, i]);
                   }}
                 >

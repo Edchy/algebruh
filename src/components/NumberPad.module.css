@@ -1,55 +1,71 @@
 .wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
 
+/* The answer box: what he has typed, with a blinking caret. */
 .display {
-  min-width: 140px;
-  min-height: 60px;
-  padding: 4px 20px;
-  border: 0;
-  border-bottom: 2px solid var(--ink);
-  font-size: 40px;
-  font-weight: 600;
-  text-align: center;
+  width: min(300px, 100%);
+  min-height: 68px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 4px 18px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  font-size: 38px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  background: none;
+  transition: border-color var(--quick) ease, background var(--quick) ease;
 }
+.display[data-filled] { border-color: var(--blue); background: var(--paper); }
+.display[data-filled]::after { content: ''; width: 2.5px; height: 0.9em; margin-left: 4px; border-radius: 2px; background: var(--blue); animation: caret 1.1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
 .placeholder { color: var(--line-deep); }
 
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(300px, 100%); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; width: min(300px, 100%); }
 
 .key {
-  min-height: 54px;
-  font-size: 22px;
-  font-weight: 500;
-  border-radius: 12px;
+  min-height: 58px;
+  display: grid; place-items: center;
+  font-size: 24px;
+  font-weight: 600;
+  border-radius: 14px;
   border: 1.5px solid var(--line);
-  box-shadow: 0 2px 0 var(--line-deep);
+  box-shadow: 0 3px 0 var(--line-deep);
   background: var(--paper);
   color: var(--ink);
   transition: transform var(--quick) var(--ease), box-shadow var(--quick) var(--ease), background var(--quick) ease;
 }
 .key:hover:not(:disabled) { background: var(--surface); }
-.key:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 var(--line-deep); background: var(--surface); }
+.key:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--line-deep); }
+
+/* Each kind of key has its own colour: numbers white, signs blue, x gold, delete red, OK green. */
+.sign { background: var(--blue-soft); border-color: var(--blue-edge); box-shadow: 0 3px 0 var(--blue-edge); color: var(--blue); font-size: 26px; font-weight: 700; }
+.sign:hover:not(:disabled) { background: #dbe6fd; }
+.varKey { background: var(--gold-soft); border-color: var(--gold-edge); box-shadow: 0 3px 0 var(--gold-edge); color: var(--gold-ink); font-style: italic; font-weight: 800; }
+.varKey:hover:not(:disabled) { background: #ffecc2; }
+.delKey { background: var(--accent-soft); border-color: #f6c9bf; box-shadow: 0 3px 0 #f0b5a8; color: var(--accent); }
+.delKey:hover:not(:disabled) { background: #fbdcd5; }
 
 .ok {
   grid-column: 1 / -1;
   margin-top: 6px;
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 2px 0 #b22d15;
-  color: var(--on-accent);
-  font-size: 17px;
-  font-weight: 600;
+  min-height: 60px;
+  background: var(--good);
+  border-color: var(--good);
+  box-shadow: 0 3px 0 var(--good-deep);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
-.ok:hover:not(:disabled) { background: #cf3519; }
-.ok:active:not(:disabled) { background: #cf3519; }
-.ok:disabled { opacity: 0.35; }
+.ok:hover:not(:disabled) { background: #137336; }
+.ok:disabled { background: var(--surface); border-color: var(--line); box-shadow: 0 3px 0 var(--line); color: var(--ink-faint); }
 
-.compact { gap: 10px; }
-.compact .display { min-width: 120px; min-height: 52px; font-size: 32px; }
-.compact .grid { width: min(280px, 100%); }
-.compact .key { min-height: 48px; font-size: 20px; }
+.compact .display { min-height: 62px; font-size: 32px; }
+.compact .grid { width: min(300px, 100%); }
+.compact .key { min-height: 54px; font-size: 22px; }
 
-.expr .display { min-width: 200px; font-size: 28px; white-space: nowrap; }
-.expr .grid { grid-template-columns: repeat(5, 1fr); width: min(340px, 100%); }
-.sign { background: var(--surface); font-weight: 600; }
-.last { grid-column: 5; }
+.expr .display { width: min(360px, 100%); font-size: 28px; white-space: nowrap; }
+.expr .grid { grid-template-columns: repeat(5, 1fr); width: min(360px, 100%); }
+/* delete and OK share the last row */
+.expr .last { grid-column: span 2; }
+.expr .ok { grid-column: span 3; margin-top: 0; }
+.expr .key:not(.ok) { min-height: 56px; }

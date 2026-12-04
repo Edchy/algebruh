@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Hud } from '../components/Effects';
 import { CheckIcon, SoundIcon } from '../components/Icons';
 import { setSound, soundOn } from '../lib/sound';
 import { FLOORS } from '../content/floors';
@@ -69,6 +70,7 @@ export function Spire({ progress, canResume, onEnter, onToggleLang, onReset, onC
       <header className={css.top}>
         <h1 className={css.title}>{t.ui.appName}</h1>
         <div className={css.topActions}>
+          <Hud />
           <button type="button" className={`${css.link} ${css.extra}`} onClick={onBikes}>
             {t.bikes.link}
           </button>

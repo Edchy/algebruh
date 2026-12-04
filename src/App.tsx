@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Effects } from './components/Effects';
+import { resetRewards } from './lib/rewards';
 import { LangContext, STRINGS } from './i18n';
 import { useLang, useSpire } from './state/store';
 import type { Action } from './state/floorLoop';
@@ -74,6 +76,7 @@ export function App() {
           localStorage.removeItem(TOPPED);
           localStorage.removeItem(REVIEWED);
           localStorage.removeItem(BIKES_KEY);
+          resetRewards();
           setTopped(false);
           setWelcomed(false);
           dispatch({ type: 'reset' });
@@ -82,5 +85,10 @@ export function App() {
     );
   }
 
-  return <LangContext.Provider value={STRINGS[lang]}>{screen}</LangContext.Provider>;
+  return (
+    <LangContext.Provider value={STRINGS[lang]}>
+      {screen}
+      <Effects />
+    </LangContext.Provider>
+  );
 }

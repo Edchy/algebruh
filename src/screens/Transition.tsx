@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { play } from '../lib/sound';
+import { celebrate } from '../lib/rewards';
 import type { Transition as T } from '../state/floorLoop';
 import { fill, useStrings } from '../i18n';
 import css from './Transition.module.css';
@@ -10,7 +11,10 @@ export function Transition({ transition, onDone }: { transition: T; onDone: () =
   const t = useStrings();
   // Climbing gets three quiet notes; a step down stays silent.
   useEffect(() => {
-    if (transition.kind === 'climb' || transition.kind === 'top') play('climb');
+    if (transition.kind === 'climb' || transition.kind === 'top') {
+      play('climb');
+      celebrate();
+    }
   }, [transition.kind]);
   let line: string;
   let floors: [number, number] | null = null;

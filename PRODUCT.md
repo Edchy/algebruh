@@ -30,7 +30,7 @@ A tower map with 20 floors. Each floor runs lesson cards, a worked example, prac
 ## Brand Commitments
 Name: Algebratornet (Swedish), Algebra Spire (English). The tower, the balance scale and the al-Khwarizmi history cards stay. Voice: plain, exact, encouraging; one or two short sentences per card; names the exact numbers and why.
 
-Look (chosen 2026-12-03): the familiar clean learning-app standard, at the level of Brilliant; white, near-black and one red; small, quiet and minimal. Loud, large or many-coloured designs were rejected.
+Look (chosen 2026-12-03): the familiar clean learning-app standard, at the level of Brilliant; white, near-black and one red; small, quiet and minimal. Loud, large designs were rejected. On 2026-12-04 the user asked for more colour with a job: green for right and go, blue for math signs, gold for points and x, red for delete and marbles.
 
 ## Evidence on Hand
 The full running app: 20 floors of lesson content in two languages, the bike module, 20 creature drawings, and a self-play script that climbs the whole tower. No test data from other children.
@@ -39,7 +39,7 @@ The full running app: 20 floors of lesson content in two languages, the bike mod
 1. Clear at every step: say what happens to the exact numbers on screen, never a bare rule.
 2. Concrete first: the picture comes before the symbol, and the rule comes after the child has done it.
 3. Effort is real: he types answers; feedback is specific on a right answer and gives one constructive nudge on a miss.
-4. Calm, never pressure: no points, streaks, timers or flashing rewards.
+4. Fun and rewarding to click (changed by the user 2026-12-04, replacing the earlier "calm, no points" rule): points, a streak counter, sparks on a right answer, green for right, confetti when a floor is cleared. Still no timers and no punishment for a miss.
 5. Not childish, not school-like, not busy: it should feel made for him, with one thing to do per screen.
 
 ## Accessibility & Inclusion

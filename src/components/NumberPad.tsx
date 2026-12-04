@@ -55,7 +55,7 @@ export function NumberPad({ value, onChange, onSubmit, negatives, disabled, comp
 
   return (
     <div className={`${css.wrap} ${compact ? css.compact : ''}`}>
-      <output className={css.display} aria-live="polite" aria-label={t.ui.typeAnswer}>
+      <output className={css.display} data-filled={value !== '' || undefined} aria-live="polite" aria-label={t.ui.typeAnswer}>
         {value === '' ? <span className={css.placeholder}>?</span> : value.replace('-', MINUS)}
       </output>
       <div className={css.grid}>
@@ -63,7 +63,7 @@ export function NumberPad({ value, onChange, onSubmit, negatives, disabled, comp
           k === '' ? (
             <span key={i} />
           ) : (
-            <button key={i} type="button" className={css.key} onClick={() => press(k)} disabled={disabled} aria-label={k === 'del' ? 'delete' : k === '-' ? 'minus' : k}>
+            <button key={i} type="button" className={`${css.key} ${k === 'del' ? css.delKey : k === '-' ? css.sign : ''}`} onClick={() => press(k)} disabled={disabled} aria-label={k === 'del' ? 'delete' : k === '-' ? 'minus' : k}>
               {k === 'del' ? <DeleteIcon /> : k === '-' ? MINUS : k}
             </button>
           ),

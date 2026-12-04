@@ -46,6 +46,6 @@
 }
 
 .won { display: flex; flex-direction: column; align-items: center; gap: 12px; animation: wonIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-.wonLine { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+.wonLine { margin: 0; font-size: 20px; font-weight: 800; color: var(--good); }
 @keyframes wonIn { from { transform: translateY(24px) scale(0.9); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .won { animation: none; } }

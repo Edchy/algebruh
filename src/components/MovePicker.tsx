@@ -68,7 +68,7 @@ export function MovePicker({ equation, onMove }: Props) {
           </button>
         ))}
       </div>
-      <output className={css.typed} aria-live="polite">
+      <output className={css.typed} data-filled={(op !== null && typed !== '') || undefined} aria-live="polite">
         <span className={op ? '' : css.blank}>{op ? OP_SYMBOL[op] : '?'}</span>{' '}
         <span className={typed ? '' : css.blank}>{typed || '?'}</span>
       </output>
@@ -79,16 +79,16 @@ export function MovePicker({ equation, onMove }: Props) {
           </button>
         ))}
         {canNeg && (
-          <button type="button" className={`${css.key} ${neg ? css.on : ''}`} aria-pressed={neg} aria-label="minus" onClick={() => press('neg')}>
+          <button type="button" className={`${css.key} ${css.signKey} ${neg ? css.on : ''}`} aria-pressed={neg} aria-label="minus" onClick={() => press('neg')}>
             ({MINUS})
           </button>
         )}
         {canX && (
-          <button type="button" className={`${css.key} ${withX ? css.on : ''}`} aria-pressed={withX} onClick={() => press('x')}>
+          <button type="button" className={`${css.key} ${css.varKey} ${withX ? css.onVar : ''}`} aria-pressed={withX} onClick={() => press('x')}>
             x
           </button>
         )}
-        <button type="button" className={`${css.key} ${css.del}`} aria-label="delete" onClick={() => press('del')}>
+        <button type="button" className={`${css.key} ${css.delKey} ${css.del}`} aria-label="delete" onClick={() => press('del')}>
           <DeleteIcon />
         </button>
       </div>

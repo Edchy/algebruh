@@ -6,7 +6,7 @@ import { type Equation, formatEquation } from '../engine/expr';
 import type { Attempt } from '../state/floorLoop';
 import { ExprPad } from '../components/ExprPad';
 import { whichChoice } from '../engine/typed';
-import { play } from '../lib/sound';
+import { reward } from '../lib/rewards';
 import { NumberPad } from '../components/NumberPad';
 import { EquationText } from '../components/Visuals';
 import { useStrings } from '../i18n';
@@ -43,7 +43,7 @@ function AnswerProblem({ floor, stage, problem, onAttempt, onNext, onAskWhy, pra
 
   const submit = (given: number) => {
     const result = classifyAnswer(problem, given);
-    play(result.correct ? 'right' : 'miss');
+    reward(result.correct);
     setFeedback(result.correct ? { correct: true } : { correct: false, mistake: result.mistake });
     onAttempt({
       floorId: floor.id,

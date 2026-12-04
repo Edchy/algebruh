@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import { CloseIcon } from '../components/Icons';
+import { CloseIcon, FlagIcon } from '../components/Icons';
 import { BikePicture } from '../components/BikeRow';
 import { ExprPad } from '../components/ExprPad';
 import { NumberPad } from '../components/NumberPad';
 import { type BikeStep, bikeScript, moreRiddles } from '../content/bikes';
 import { sameExpr } from '../engine/typed';
 import { fill, useStrings } from '../i18n';
-import { play } from '../lib/sound';
-import { NavRow } from './parts';
+import { celebrate, reward } from '../lib/rewards';
+import { Hud } from '../components/Effects';
+import { NavRow, Rich } from './parts';
 
 export const BIKES_KEY = 'algebra-spire/bikes';
 
@@ -32,6 +33,10 @@ export function Bikes({ onClose }: { onClose: () => void }) {
   const say = (s: string) => fill(s, step.params);
   const solved = !step.ask || i < reached;
   const last = i === script.length - 1;
+  // Reaching the last card is the module's finish line.
+  useEffect(() => {
+    if (last) celebrate();
+  }, [last]);
 
   const go = (to: number) => {
     setI(to);
@@ -39,11 +44,11 @@ export function Bikes({ onClose }: { onClose: () => void }) {
     setMisses(0);
   };
   const right = () => {
-    play('right');
+    reward(true);
     setReached(Math.max(reached, i + 1));
   };
   const miss = () => {
-    play('miss');
+    reward(false);
     setMisses(misses + 1);
     setInput('');
   };
@@ -65,7 +70,10 @@ export function Bikes({ onClose }: { onClose: () => void }) {
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((i / (script.length - 1)) * 100)}>
           <span style={{ width: `${Math.max(i / (script.length - 1), 0.04) * 100}%` }} />
         </div>
-        <span className="askSpacer" />
+        <span className="progressFlag" aria-hidden>
+          <FlagIcon size={18} />
+        </span>
+        <Hud />
       </header>
       <p className="intro">{fill(t.bikes.chapterOf, { n: step.chapter + 1, total: t.bikes.chapters.length, title: t.bikes.chapters[step.chapter] })}</p>
 
@@ -73,7 +81,9 @@ export function Bikes({ onClose }: { onClose: () => void }) {
         <div className="visual">
           <BikePicture pic={step.pic} />
         </div>
-        <p className="body">{say(card.text)}</p>
+        <p className="body">
+          <Rich text={say(card.text)} />
+        </p>
         {step.ask && (
           <div className="quiz">
             {!solved && 'num' in step.ask && (

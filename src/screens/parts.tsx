@@ -133,6 +133,16 @@ export function CheckLine({ problemEquation, x }: { problemEquation: Problem['eq
 }
 
 /** A small round Back button and one big Next button. */
+/** A sentence with its numbers in bold and x marked like the x key, so the facts stand out. */
+export function Rich({ text }: { text: string }) {
+  const parts = text.split(/(\d+(?:[.,:]\d+)?|(?<![\p{L}\d])x(?![\p{L}\d]))/u);
+  return (
+    <>
+      {parts.map((p, i) => (i % 2 === 0 ? p : p === 'x' ? <b key={i} className="xMark">x</b> : <b key={i} className="num">{p}</b>))}
+    </>
+  );
+}
+
 export function NavRow({
   canGoBack,
   onPrev,
@@ -149,11 +159,15 @@ export function NavRow({
   const t = useStrings();
   return (
     <div className="navRow">
-      <button type="button" className="iconBtn iconBtnRound" onClick={onPrev} disabled={!canGoBack} aria-label={t.ui.prev}>
-        <BackIcon />
+      <button type="button" className="btn btn-ghost navBack" onClick={onPrev} disabled={!canGoBack}>
+        <BackIcon size={18} />
+        {t.ui.prev}
       </button>
-      <button type="button" className="btn btn-primary btn-wide" onClick={onNext} disabled={nextDisabled}>
+      <button type="button" className="btn btn-primary navNext" onClick={onNext} disabled={nextDisabled}>
         {nextLabel}
+        <span className="navArrow" aria-hidden>
+          <BackIcon size={18} />
+        </span>
       </button>
     </div>
   );

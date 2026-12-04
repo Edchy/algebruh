@@ -35,7 +35,7 @@
 .spireDone .flag { fill: var(--accent); stroke: none; }
 
 .pathAhead { fill: none; stroke: var(--ink-faint); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.1 14; }
-.pathWalked { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.pathWalked { fill: none; stroke: var(--good); stroke-width: 4; stroke-linecap: round; }
 
 .hill { fill: var(--surface); stroke: none; }
 .startDot { fill: var(--accent); }
@@ -46,11 +46,11 @@
 .icon { pointer-events: none; }
 
 .current { cursor: pointer; }
-.current .disc { fill: var(--accent); stroke: var(--accent); }
+.current .disc { fill: var(--good); stroke: var(--good); }
 .current .icon { color: var(--on-accent); }
 .ring {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--good);
   stroke-width: 3;
   opacity: 0.35;
   transform-box: fill-box;
@@ -65,7 +65,7 @@
 .cleared, .open { cursor: pointer; }
 .cleared .disc, .open .disc { fill: var(--paper); stroke: var(--ink); }
 .cleared .icon, .open .icon { color: var(--ink); }
-.badge { fill: var(--ink); stroke: var(--bg); stroke-width: 3; }
+.badge { fill: var(--good); stroke: var(--bg); stroke-width: 3; }
 .badgeCheck { fill: none; stroke: var(--on-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
 .locked .disc { fill: var(--bg); stroke: var(--line); stroke-dasharray: 5 6; }
@@ -81,7 +81,7 @@
 .previewNumber { margin: 0; font-size: 15px; color: var(--ink-soft); font-weight: 500; }
 .previewTitle { margin: 2px 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
 .previewIdea { margin: 0 0 20px; font-size: 18px; color: var(--ink-soft); }
-.previewCleared { margin: 0; font-weight: 600; color: var(--ink); min-height: 0; }
+.previewCleared { margin: 0; font-weight: 700; color: var(--good); min-height: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .ring { animation: none; }
