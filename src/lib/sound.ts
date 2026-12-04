@@ -1,4 +1,4 @@
-// Small quiet sounds, made in the browser, plus two short voice clips from public/sounds.
+// Small quiet sounds, made in the browser, plus one short voice clip from public/sounds.
 // Off switch on the map.
 
 const KEY = 'algebra-spire/sound';
@@ -145,9 +145,9 @@ export function babble(letter: string) {
   }
 }
 
-// ---------- voice clips ----------
-// Swap the files in public/sounds for your own recordings; the names stay the same.
-export type Clip = 'bruh' | 'welcome';
+// ---------- voice clip ----------
+// Swap the file in public/sounds for your own recording; the name stays the same.
+export type Clip = 'bruh';
 const clips = new Map<Clip, HTMLAudioElement>();
 
 /** Plays a recorded clip. Resolves false if the browser will not play it yet (no click so far) or the file is missing. */

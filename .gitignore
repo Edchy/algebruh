@@ -8,3 +8,6 @@ dist
 
 # the child's saved progress and its backups
 data/
+
+# tool cache: holds local paths
+.impeccable/hook.cache.json

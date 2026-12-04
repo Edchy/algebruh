@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { say } from '../lib/sound';
+import { useState } from 'react';
 import { useStrings } from '../i18n';
 import { FLOORS } from '../content/floors';
 import { AskIcon, BackIcon } from '../components/Icons';
@@ -13,13 +12,6 @@ export function Welcome({ onStart }: { onStart: () => void }) {
   // Dev only: ?card=2 opens on the third card.
   const [i, setI] = useState(() => (import.meta.env.DEV ? Math.min(cards.length - 1, Number(new URLSearchParams(location.search).get('card')) || 0) : 0));
   const last = i === cards.length - 1;
-  // "Välkommen till Algebruh!" A browser stays silent until the first click, so try now and else on that click.
-  useEffect(() => {
-    let waiting = true;
-    const onClick = () => waiting && ((waiting = false), void say('welcome'));
-    void say('welcome').then((ok) => (ok ? (waiting = false) : document.addEventListener('pointerdown', onClick, { once: true })));
-    return () => document.removeEventListener('pointerdown', onClick);
-  }, []);
   return (
     <main className={css.screen}>
       <div className={css.column}>
